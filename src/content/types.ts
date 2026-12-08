@@ -34,3 +34,44 @@ export type Project = {
   links?: { label: string; href: string }[];
   sections: Section[];
 };
+
+// Product Concepts: one entry per weekly concept package from
+// portfolio-handoff/concepts/<slug>/concept.json. Field names match that file.
+export type ConceptOnePager = {
+  focus: string;
+  // Original PNG name in the package, kept for traceability.
+  file: string;
+  alt: string;
+  // Site copies in /public/images/concepts/<slug>/
+  image: string; // 1280px webp for tiles and the hero
+  full: string; // full-size webp for the click-to-open view
+  og: string; // 1200x630 jpg crop for link previews
+};
+
+export type ConceptRoadmapPhase = {
+  phase: string;
+  name: string;
+  build: string;
+  problem: string;
+  userValue: string;
+  howIdKnow: string;
+};
+
+export type Concept = {
+  slug: string;
+  company: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  postedOn: string; // ISO date, YYYY-MM-DD
+  linkedinPosts: { label: string; url: string }[];
+  disclaimer: string;
+  onePagers: ConceptOnePager[];
+  problem?: string;
+  alreadyHas?: { label: string; text: string }[];
+  sampleData?: { note: string; items: { label: string; value: string; detail?: string }[] };
+  roadmap?: ConceptRoadmapPhase[];
+  wouldntBuild?: string[];
+  whyTheyShouldCare?: string;
+  sources?: { label: string; url: string }[];
+};

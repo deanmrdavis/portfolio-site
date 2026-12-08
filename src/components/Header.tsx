@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 
 const nav = [
   { href: "/projects", label: "Projects" },
+  { href: "/concepts", label: "Concepts" },
   { href: "/about", label: "About" },
   { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
 ];
 
-const projectSlugs = ["/visionpro", "/tandem", "/calendarcloud", "/smartplanner"];
+const projectSlugs = ["/nick", "/visionpro", "/tandem", "/calendarcloud", "/smartplanner"];
 
 export function Header() {
   const pathname = usePathname();
@@ -19,7 +20,9 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (href: string) =>
-    pathname === href || (href === "/projects" && projectSlugs.includes(pathname));
+    pathname === href ||
+    (href === "/projects" && projectSlugs.includes(pathname)) ||
+    (href === "/concepts" && pathname.startsWith("/concepts/"));
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">

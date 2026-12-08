@@ -2,8 +2,11 @@ import Link from "next/link";
 import { home } from "@/content/site";
 import { projects } from "@/content/projects";
 import { ProjectTile } from "@/components/ProjectTile";
+import { concepts, conceptsIntro } from "@/content/concepts";
+import { ConceptTile } from "@/components/ConceptTile";
 
 export default function Home() {
+  const latestConcept = concepts[0];
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
@@ -47,6 +50,17 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {latestConcept && (
+        <section aria-labelledby="concepts" className="mx-auto mt-32 grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-12">
+          <div className="text-center md:text-left">
+            <h2 id="concepts" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Product concepts.</h2>
+            <p className="mx-auto mt-3 max-w-[40ch] text-[1.15rem] text-steel md:mx-0">{conceptsIntro}</p>
+            <Link href="/concepts" className="btn btn-secondary mt-8">See all concepts</Link>
+          </div>
+          <ConceptTile concept={latestConcept} />
+        </section>
+      )}
 
       <section aria-labelledby="approach" className="mx-auto mt-32 max-w-4xl px-6 text-center">
         <h2 id="approach" className="text-[1.05rem] text-steel">How I work</h2>

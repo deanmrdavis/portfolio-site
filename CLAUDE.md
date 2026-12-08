@@ -47,6 +47,8 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 | `/calendarcloud` | Calendar Cloud case study + walkthrough video |
 | `/smartplanner` | Smart Planner case study + walkthrough video |
 | `/nick` | Nick case study (beta, no outcome metrics yet); first on the homepage and /projects |
+| `/concepts` | Product Concepts index: weekly product pitches to companies Dean would love to work for, newest first |
+| `/concepts/<slug>` | One concept: one-pager hero (focus toggle when there are several), sample data strip, problem, what the company has, Now/Next/Later roadmap, what I wouldn't build, why they should care, sources, LinkedIn post links. Content in `src/content/concepts.ts` |
 | `/certifications` | 7 certificates (old URL `/projects-1` redirects) |
 | `/contact` | Netlify form + email + LinkedIn |
 
@@ -58,8 +60,29 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 5. Cancel the Squarespace **website** subscription only. Keep the domain.
 6. Transfer the domain to Cloudflare Registrar (~$11/yr at cost): done 2026-11-18.
 
+## Adding a new concept
+Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projects/Dean-LinkedIn-System/portfolio-handoff/concepts/<slug>/` (`concept.json` plus one `onepager-<focus>.png` per focus version, 2160x2700). When Dean says "add the new concept":
+
+1. **Read** `portfolio-handoff/concepts/<slug>/concept.json`. It is the only source of copy. Use its wording exactly, add no facts, keep the disclaimer and the sample data note as given. If a field is missing, leave it out (every section on the page is optional).
+2. **Add it to `src/content/concepts.ts`**: copy the fields into a new entry in `all` (order doesn't matter, the list sorts newest first by `postedOn`). For each `onePagers` item, keep `focus`, `file` and `alt`, and add `image`, `full` and `og` paths under `/images/concepts/<slug>/`.
+3. **Convert and copy the images** into `public/images/concepts/<slug>/`, one set per PNG (`<name>` is the PNG name without `.png`):
+   - `<name>.webp`: 1280px wide, quality 85 (tiles and hero)
+   - `<name>-full.webp`: original size, quality 90 (click-to-open view)
+   - `og-<focus>.jpg`: top 1200x630 crop at full width, quality 88 (link previews)
+   ```python
+   from PIL import Image
+   im = Image.open(src).convert("RGB"); w, h = im.size
+   im.resize((1280, round(h * 1280 / w)), Image.LANCZOS).save(f"{out}/{name}.webp", "WEBP", quality=85, method=6)
+   im.save(f"{out}/{name}-full.webp", "WEBP", quality=90, method=6)
+   im.crop((0, 0, w, round(w * 630 / 1200))).resize((1200, 630), Image.LANCZOS).save(f"{out}/og-{focus}.jpg", "JPEG", quality=88, optimize=True)
+   ```
+4. **New focus version of an existing concept** (same slug, new PNG): convert the new PNG as above and add it to that concept's `onePagers` only (plus any new `linkedinPosts` entry the package added). The first item in `onePagers` is the tile cover and OG image; append new focuses after it. Two or more focuses turn on the toggle automatically.
+5. **Check**: `npm run build` passes; no em dashes in the new copy; every claim on the page appears in `concept.json`.
+6. **Commit and push** to `main`, then add a dated line to the status log below.
+
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-08: Product Concepts section launched. `/concepts` index and `/concepts/netflix-recap` (first weekly concept, posted 2026-12-08), content in `src/content/concepts.ts` from the LinkedIn system's concept package. "Concepts" added to the header nav (between Projects and About) and footer; homepage teaser (latest concept tile plus link to all) sits under Selected work. Per-concept OG image is a 1200x630 crop of the one-pager. Also fixed: Projects nav item now shows as active on `/nick`.
 - 2026-11-18: Domain transfer COMPLETE. Registry (RDAP) shows registrar Cloudflare, Inc., status clientTransferProhibited (locked), expiry 2028-03-30. dean-davis.com still serves over HTTPS. Remaining: Dean confirms auto-renew in Cloudflare Registrations and that Squarespace Billing shows nothing active.
 - 2026-11-16: Project order set to Nick, Calendar Cloud, Smart Planner, Project Ed, Tandem (shipped work ahead of concepts).
 - 2026-11-16: Nick (the returns tracker) added as the first project at `/nick`, content in `src/content/nick.ts`. Tiles take an optional `tileLabel`; Nick's reads "Consumer beta". Homepage and /projects intros now mention the first launched consumer product.

@@ -17,6 +17,7 @@ export function Footer() {
           <nav aria-label="Footer" className="md:col-span-4 md:col-start-9">
             <ul className="grid grid-cols-2 gap-y-2 text-[0.9rem] text-steel">
               <li><Link className="hover:text-ink" href="/projects">Projects</Link></li>
+              <li><Link className="hover:text-ink" href="/concepts">Concepts</Link></li>
               <li><Link className="hover:text-ink" href="/about">About</Link></li>
               <li><Link className="hover:text-ink" href="/certifications">Certifications</Link></li>
               <li><Link className="hover:text-ink" href="/contact">Contact</Link></li>
