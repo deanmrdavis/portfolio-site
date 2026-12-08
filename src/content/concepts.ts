@@ -4,7 +4,7 @@ import type { Concept } from "./types";
 // Do not rewrite claims or add facts. See "Adding a new concept" in CLAUDE.md.
 
 export const conceptsIntro =
-  "Product ideas I'd pitch to companies I'd love to work for, one a week. Each one covers the problem, a roadmap, and what I wouldn't build.";
+  "Product ideas I'd pitch to companies I'd love to work for.";
 
 const all: Concept[] = [
   {
