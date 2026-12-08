@@ -132,3 +132,14 @@
     animation: none;
   }
 }
+@keyframes proto-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.proto-shake {
+  animation: proto-shake 260ms ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-shake { animation: none; }
+}

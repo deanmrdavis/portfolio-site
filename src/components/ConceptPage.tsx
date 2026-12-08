@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Concept } from "@/content/types";
 import { concepts, formatPostedOn } from "@/content/concepts";
 import { OnePagerViewer } from "./OnePagerViewer";
-import { RecapPrototype } from "./RecapPrototype";
+import { ConceptPrototype } from "./ConceptPrototype";
 
 function LinkedInButtons({ concept, className = "" }: { concept: Concept; className?: string }) {
   if (!concept.linkedinPosts.length) return null;
@@ -155,7 +155,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
               <h2 id="prototype-title" className="display text-[clamp(1.75rem,3vw,2.25rem)]">Try the prototype.</h2>
             </div>
             <div className="mt-8">
-              <RecapPrototype concept={c} />
+              <ConceptPrototype concept={c} />
             </div>
           </section>
         ) : c.sampleData?.items.length ? (
