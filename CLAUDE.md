@@ -80,8 +80,11 @@ Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projec
 5. **Check**: `npm run build` passes; no em dashes in the new copy; every claim on the page appears in `concept.json`.
 6. **Commit and push** to `main`, then add a dated line to the status log below.
 
+**Optional prototype.** A concept can show a tap-through, story-style prototype (in a phone frame) in place of the sample data strip by setting `prototype: "recap-story"` on its entry in `concepts.ts`. It is built only from the concept's `title`, `tagline` and `sampleData`, so it needs no new copy. This is a site-only flag, not part of `concept.json`. Use it for the concepts Dean is proudest of, not every week, and only when Dean asks for it. Component: `src/components/RecapPrototype.tsx`.
+
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-08: Netflix Recap gets a tap-through prototype ("Try the prototype" on `/concepts/netflix-recap`), built from its sample data, replacing the sample data strip there. Opt-in per concept via `prototype: "recap-story"`. (A site-wide page-transition animation was also previewed the same day and rejected by Dean: not smooth enough, no clear value. Don't revisit unless he asks.)
 - 2026-12-08: Dean's Mac folder `Portfolio Website/site` replaced with a git clone of GitHub `main` (the old Nov 12 snapshot moved to `_to_delete/site-old-2026-11-12`). Sync rule added under "Keeping Dean's Mac copy in sync".
 - 2026-12-08: Product Concepts section launched. `/concepts` index and `/concepts/netflix-recap` (first weekly concept, posted 2026-12-08), content in `src/content/concepts.ts` from the LinkedIn system's concept package. "Concepts" added to the header nav (between Projects and About) and footer; homepage teaser (latest concept tile plus link to all) sits under Selected work. Per-concept OG image is a 1200x630 crop of the one-pager. Also fixed: Projects nav item now shows as active on `/nick`.
 - 2026-11-18: Domain transfer COMPLETE. Registry (RDAP) shows registrar Cloudflare, Inc., status clientTransferProhibited (locked), expiry 2028-03-30. dean-davis.com still serves over HTTPS. Remaining: Dean confirms auto-renew in Cloudflare Registrations and that Squarespace Billing shows nothing active.
