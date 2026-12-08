@@ -25,7 +25,7 @@ export function Header() {
     (href === "/concepts" && pathname.startsWith("/concepts/"));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
+    <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-1.5 focus:text-white">
         Skip to content
       </a>

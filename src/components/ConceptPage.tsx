@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Concept } from "@/content/types";
 import { concepts, formatPostedOn } from "@/content/concepts";
 import { OnePagerViewer } from "./OnePagerViewer";
@@ -58,8 +59,8 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       title: "The roadmap",
       body: (
         <ol className="grid gap-4 lg:grid-cols-3">
-          {c.roadmap.map((r) => (
-            <li key={r.phase} className="rounded-3xl bg-mist p-7">
+          {c.roadmap.map((r, i) => (
+            <li key={r.phase} data-reveal style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties} className="rounded-3xl bg-mist p-7">
               <p className="text-[0.85rem] text-steel">{r.phase}</p>
               <h3 className="display-md mt-1 text-[1.35rem]">{r.name}</h3>
               <dl className="mt-5 space-y-4 text-[0.98rem] leading-[1.55]">
@@ -126,8 +127,16 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         <Link href="/concepts" className="text-[0.9rem] text-steel hover:text-ink">
           Product concepts
         </Link>
-        <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">{c.title}</h1>
-        <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">{c.tagline}</p>
+        <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
+          <ViewTransition name={`concept-title-${c.slug}`} share="morph-text">
+            <span className="inline-block">{c.title}</span>
+          </ViewTransition>
+        </h1>
+        <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">
+          <ViewTransition name={`concept-tagline-${c.slug}`} share="morph-text">
+            <span className="inline-block">{c.tagline}</span>
+          </ViewTransition>
+        </p>
         <p className="mx-auto mt-5 max-w-[60ch] text-[0.85rem] text-steel">
           {c.disclaimer} Posted {formatPostedOn(c.postedOn)}.
         </p>
@@ -135,10 +144,10 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       </header>
 
       <div className="mx-auto mt-14 max-w-6xl px-6">
-        <OnePagerViewer onePagers={c.onePagers} title={c.title} />
+        <OnePagerViewer onePagers={c.onePagers} title={c.title} slug={c.slug} />
 
         {c.sampleData?.items.length ? (
-          <section aria-labelledby="sample-data" className="mt-12">
+          <section aria-labelledby="sample-data" data-reveal className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2 px-5">
               <h2 id="sample-data" className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">Sample data</h2>
               <p className="text-[0.85rem] text-steel">{c.sampleData.note}</p>
@@ -170,7 +179,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         </nav>
         <div className="space-y-20 lg:col-span-9">
           {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24">
+            <section key={s.id} id={s.id} data-reveal={s.id === "roadmap" ? undefined : ""} className="scroll-mt-24">
               <h2 className="display mb-7 text-[clamp(1.75rem,3vw,2.25rem)]">{s.title}</h2>
               {s.body}
             </section>
@@ -179,7 +188,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         </div>
       </div>
 
-      <div className="mx-auto mt-28 max-w-6xl px-6">
+      <div data-reveal className="mx-auto mt-28 max-w-6xl px-6">
         {next ? (
           <Link href={`/concepts/${next.slug}`} className="group block rounded-[28px] bg-mist px-8 py-14 text-center transition-colors hover:bg-[#ececef]">
             <span className="text-[0.9rem] text-steel">Next concept</span>

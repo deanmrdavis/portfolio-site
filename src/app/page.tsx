@@ -38,7 +38,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="work" className="mx-auto mt-20 max-w-6xl px-6 sm:mt-32">
-        <div className="text-center">
+        <div data-reveal className="text-center">
           <h2 id="work" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Selected work.</h2>
           <p className="mx-auto mt-3 max-w-[48ch] text-[1.15rem] text-steel">
             Platforms I took from research to production, my first launched consumer product, and concepts I've prototyped on my own.
@@ -53,7 +53,7 @@ export default function Home() {
 
       {latestConcept && (
         <section aria-labelledby="concepts" className="mx-auto mt-32 grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-12">
-          <div className="text-center md:text-left">
+          <div data-reveal className="text-center md:text-left">
             <h2 id="concepts" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Product concepts.</h2>
             <p className="mx-auto mt-3 max-w-[40ch] text-[1.15rem] text-steel md:mx-0">{conceptsIntro}</p>
             <Link href="/concepts" className="btn btn-secondary mt-8">See all concepts</Link>
@@ -62,7 +62,7 @@ export default function Home() {
         </section>
       )}
 
-      <section aria-labelledby="approach" className="mx-auto mt-32 max-w-4xl px-6 text-center">
+      <section aria-labelledby="approach" data-reveal className="mx-auto mt-32 max-w-4xl px-6 text-center">
         <h2 id="approach" className="text-[1.05rem] text-steel">How I work</h2>
         <p className="display mt-4 text-[clamp(1.6rem,3vw,2.25rem)]">{home.belief}</p>
         <Link href="/about" className="btn btn-secondary mt-10">Read my story</Link>

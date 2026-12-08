@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Project } from "@/content/types";
 import { projects } from "@/content/projects";
 import { SpecTag } from "./SpecTag";
@@ -15,8 +16,16 @@ export function CaseStudy({ project }: { project: Project }) {
         <Link href="/projects" className="text-[0.9rem] text-steel hover:text-ink">
           Projects
         </Link>
-        <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">{project.title}</h1>
-        <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">{project.tagline}</p>
+        <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
+          <ViewTransition name={`title-${project.slug}`} share="morph-text">
+            <span className="inline-block">{project.title}</span>
+          </ViewTransition>
+        </h1>
+        <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">
+          <ViewTransition name={`tagline-${project.slug}`} share="morph-text">
+            <span className="inline-block">{project.tagline}</span>
+          </ViewTransition>
+        </p>
         {(hasVideo || project.links?.length) && (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {hasVideo && (
@@ -33,14 +42,16 @@ export function CaseStudy({ project }: { project: Project }) {
 
       <div className="mx-auto mt-14 max-w-6xl px-6">
         <div className="overflow-hidden rounded-[28px] bg-mist px-6 pt-10 sm:px-14 sm:pt-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            className="w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
-          />
+          <ViewTransition name={`image-${project.slug}`} share="morph-image">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              className="w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
+            />
+          </ViewTransition>
         </div>
-        <SpecTag project={project} className="mt-12" />
+        <div data-reveal><SpecTag project={project} className="mt-12" /></div>
       </div>
 
       <div className="mx-auto mt-20 grid max-w-6xl gap-10 px-6 lg:grid-cols-12">
@@ -57,7 +68,7 @@ export function CaseStudy({ project }: { project: Project }) {
         </nav>
         <div className="space-y-20 lg:col-span-9">
           {project.sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24">
+            <section key={s.id} id={s.id} data-reveal className="scroll-mt-24">
               <h2 className="display mb-7 text-[clamp(1.75rem,3vw,2.25rem)]">{s.title}</h2>
               <Blocks blocks={s.blocks} />
             </section>
@@ -65,7 +76,7 @@ export function CaseStudy({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="mx-auto mt-28 max-w-6xl px-6">
+      <div data-reveal className="mx-auto mt-28 max-w-6xl px-6">
         <Link href={`/${next.slug}`} className="group block rounded-[28px] bg-mist px-8 py-14 text-center transition-colors hover:bg-[#ececef]">
           <span className="text-[0.9rem] text-steel">Next project</span>
           <span className="display mt-2 block text-[clamp(1.75rem,3.5vw,2.5rem)]">{next.title}</span>
