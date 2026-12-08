@@ -82,6 +82,7 @@ Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projec
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-08: Dean's Mac folder `Portfolio Website/site` replaced with a git clone of GitHub `main` (the old Nov 12 snapshot moved to `_to_delete/site-old-2026-11-12`). Sync rule added under "Keeping Dean's Mac copy in sync".
 - 2026-12-08: Product Concepts section launched. `/concepts` index and `/concepts/netflix-recap` (first weekly concept, posted 2026-12-08), content in `src/content/concepts.ts` from the LinkedIn system's concept package. "Concepts" added to the header nav (between Projects and About) and footer; homepage teaser (latest concept tile plus link to all) sits under Selected work. Per-concept OG image is a 1200x630 crop of the one-pager. Also fixed: Projects nav item now shows as active on `/nick`.
 - 2026-11-18: Domain transfer COMPLETE. Registry (RDAP) shows registrar Cloudflare, Inc., status clientTransferProhibited (locked), expiry 2028-03-30. dean-davis.com still serves over HTTPS. Remaining: Dean confirms auto-renew in Cloudflare Registrations and that Squarespace Billing shows nothing active.
 - 2026-11-16: Project order set to Nick, Calendar Cloud, Smart Planner, Project Ed, Tandem (shipped work ahead of concepts).
@@ -104,4 +105,10 @@ Append a dated line here whenever a milestone lands.
 
 ## How to deploy changes
 Edit content in `src/content/`, commit, and push to `main`; Netlify rebuilds and publishes in about a minute. Local preview: `npm install && npm run dev`.
+
+## Keeping Dean's Mac copy in sync
+GitHub (`deanmrdavis/portfolio-site`, branch `main`) is the source of truth. Dean's Mac copy at `~/Documents/Claude/Projects/Portfolio Website/site` is a git clone of it (set up 2026-12-08).
+- **Start of every session:** if working in the Mac folder, run `git pull` there first. If working in a cloud clone, clone fresh from GitHub.
+- **End of every session that pushes to `main`:** run `git pull` in the Mac folder so it matches what's live. Git there needs delete permission for the `Portfolio Website` folder; ask for it once per session.
+- Never copy files into the Mac folder by hand, and never edit it without committing and pushing, or the two copies drift apart again.
 
