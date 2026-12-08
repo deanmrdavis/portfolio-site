@@ -35,7 +35,7 @@ export function ConceptPrototype({ concept }: { concept: Concept }) {
               role="tab"
               aria-selected={i === active}
               onClick={() => setActive(i)}
-              className={`rounded-full px-4 py-1.5 text-[0.9rem] transition-colors ${i === active ? "bg-ink text-white" : "text-steel hover:text-ink"}`}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[0.82rem] transition-colors sm:px-4 sm:text-[0.9rem] ${i === active ? "bg-ink text-white" : "text-steel hover:text-ink"}`}
             >
               <span className={i === active ? "text-white/60" : "text-steel/70"}>{t.phase!.phase}:</span> {t.phase!.name}
             </button>
