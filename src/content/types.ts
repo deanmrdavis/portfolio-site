@@ -74,4 +74,7 @@ export type Concept = {
   wouldntBuild?: string[];
   whyTheyShouldCare?: string;
   sources?: { label: string; url: string }[];
+  // Site-only, not from concept.json: show a tap-through prototype built from sampleData
+  // in place of the sample data strip. Used for selected concepts, not every week.
+  prototype?: "recap-story";
 };

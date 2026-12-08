@@ -15,6 +15,7 @@ const all: Concept[] = [
     summary:
       "A personal year in review for Netflix that grows into a spoiler-safe community and a layer of play, built from pieces Netflix already has.",
     postedOn: "2026-12-08",
+    prototype: "recap-story",
     linkedinPosts: [
       { label: "Netflix Recap (series kickoff)", url: "https://www.linkedin.com/feed/update/urn:li:activity:7536172325185171457/" },
     ],

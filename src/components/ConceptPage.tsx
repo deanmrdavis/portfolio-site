@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Concept } from "@/content/types";
 import { concepts, formatPostedOn } from "@/content/concepts";
 import { OnePagerViewer } from "./OnePagerViewer";
+import { RecapPrototype } from "./RecapPrototype";
 
 function LinkedInButtons({ concept, className = "" }: { concept: Concept; className?: string }) {
   if (!concept.linkedinPosts.length) return null;
@@ -131,13 +132,33 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         <p className="mx-auto mt-5 max-w-[60ch] text-[0.85rem] text-steel">
           {c.disclaimer} Posted {formatPostedOn(c.postedOn)}.
         </p>
-        <LinkedInButtons concept={c} className="mt-8" />
+        {c.prototype && c.sampleData?.items.length ? (
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#prototype" className="btn btn-primary">Try the prototype</a>
+            {c.linkedinPosts[0] && (
+              <a href={c.linkedinPosts[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                Read the LinkedIn post
+              </a>
+            )}
+          </div>
+        ) : (
+          <LinkedInButtons concept={c} className="mt-8" />
+        )}
       </header>
 
       <div className="mx-auto mt-14 max-w-6xl px-6">
         <OnePagerViewer onePagers={c.onePagers} title={c.title} />
 
-        {c.sampleData?.items.length ? (
+        {c.prototype && c.sampleData?.items.length ? (
+          <section id="prototype" aria-labelledby="prototype-title" className="mt-12 scroll-mt-16 rounded-[28px] bg-mist px-6 py-10 sm:py-12">
+            <div className="text-center">
+              <h2 id="prototype-title" className="display text-[clamp(1.75rem,3vw,2.25rem)]">Try the prototype.</h2>
+            </div>
+            <div className="mt-8">
+              <RecapPrototype concept={c} />
+            </div>
+          </section>
+        ) : c.sampleData?.items.length ? (
           <section aria-labelledby="sample-data" className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2 px-5">
               <h2 id="sample-data" className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">Sample data</h2>
