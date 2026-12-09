@@ -86,6 +86,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Fixed the concept prototype phone rendering tiny on real phones. Its height-fit sizing (meant for desktop) shrank it to ~170px wide in mobile Safari, where toolbars leave a short viewport. Phones now get a fixed `min(300px, 82vw)` width; the height-fit applies from `md` up only. Test mobile at a real Safari viewport (e.g. 390x664), not 390x844.
 - 2026-12-08: Homepage Selected work trimmed to 4 tiles (even two-column grid, no lone last tile before the concepts teaser) with a "See all projects" button. Tandem stays on `/projects`.
 - 2026-12-08: Netflix Recap prototype gains Now / Next / Later tabs: Community (spoiler-safe episode rooms plus opt-in taste matching) and Play ("which Wednesday character are you" quiz with a share card). Sample content in `src/content/prototypes.ts`, approved by Dean on the preview.
 - 2026-12-08: Netflix Recap gets a tap-through prototype ("Try the prototype" on `/concepts/netflix-recap`), built from its sample data, replacing the sample data strip there. Opt-in per concept via `prototype: "recap-story"`. (A site-wide page-transition animation was also previewed the same day and rejected by Dean: not smooth enough, no clear value. Don't revisit unless he asks.)
