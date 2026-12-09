@@ -80,10 +80,13 @@ Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projec
 5. **Check**: `npm run build` passes; no em dashes in the new copy; every claim on the page appears in `concept.json`.
 6. **Commit and push** to `main`, then add a dated line to the status log below.
 
-**Optional prototype.** A concept can show a tap-through, story-style prototype (in a phone frame) in place of the sample data strip by setting `prototype: "recap-story"` on its entry in `concepts.ts`. It is built only from the concept's `title`, `tagline` and `sampleData`, so it needs no new copy. This is a site-only flag, not part of `concept.json`. Use it for the concepts Dean is proudest of, not every week, and only when Dean asks for it. Component: `src/components/RecapPrototype.tsx`.
+**Optional prototype.** A concept can show a tap-through, story-style prototype (in a phone frame) in place of the sample data strip by setting `prototype: "recap-story"` on its entry in `concepts.ts`. It is built only from the concept's `title`, `tagline` and `sampleData`, so it needs no new copy. This is a site-only flag, not part of `concept.json`. Use it for the concepts Dean is proudest of, not every week, and only when Dean asks for it. Components: `ConceptPrototype.tsx` (wrapper), `RecapPrototype.tsx` (Now).
+
+Later roadmap phases can get their own screens as Next / Later tabs above the phone (Netflix Recap has Community and Play: `CommunityPrototype.tsx`, `PlayPrototype.tsx`). Their sample content lives in `src/content/prototypes.ts` and is wired up per slug in `ConceptPrototype.tsx`. That content goes beyond `concept.json`, so draft it, label it as sample on screen, get Dean's approval on a preview before it goes live, and ask Dean to mirror it into the concept's `concept.json` in the LinkedIn system.
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-08: Netflix Recap prototype gains Now / Next / Later tabs: Community (spoiler-safe episode rooms plus opt-in taste matching) and Play ("which Wednesday character are you" quiz with a share card). Sample content in `src/content/prototypes.ts`, approved by Dean on the preview.
 - 2026-12-08: Netflix Recap gets a tap-through prototype ("Try the prototype" on `/concepts/netflix-recap`), built from its sample data, replacing the sample data strip there. Opt-in per concept via `prototype: "recap-story"`. (A site-wide page-transition animation was also previewed the same day and rejected by Dean: not smooth enough, no clear value. Don't revisit unless he asks.)
 - 2026-12-08: Dean's Mac folder `Portfolio Website/site` replaced with a git clone of GitHub `main` (the old Nov 12 snapshot moved to `_to_delete/site-old-2026-11-12`). Sync rule added under "Keeping Dean's Mac copy in sync".
 - 2026-12-08: Product Concepts section launched. `/concepts` index and `/concepts/netflix-recap` (first weekly concept, posted 2026-12-08), content in `src/content/concepts.ts` from the LinkedIn system's concept package. "Concepts" added to the header nav (between Projects and About) and footer; homepage teaser (latest concept tile plus link to all) sits under Selected work. Per-concept OG image is a 1200x630 crop of the one-pager. Also fixed: Projects nav item now shows as active on `/nick`.
@@ -103,6 +106,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
+- Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.
 - Dean to confirm: Cloudflare Registrations shows auto-renew on for dean-davis.com, and Squarespace Billing has no active subscriptions (then optionally close the Squarespace account).
 
