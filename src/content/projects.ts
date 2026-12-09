@@ -466,4 +466,11 @@ export const projects: Project[] = [
   },
 ];
 
+// Homepage "Selected work": four tiles for an even two-column grid.
+// Tandem stays on /projects (concept with mock results; the Concepts section covers that ground now).
+const homeSlugs = ["nick", "calendarcloud", "smartplanner", "visionpro"];
+export const featuredProjects = homeSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
+
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

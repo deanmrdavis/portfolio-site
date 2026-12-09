@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { home } from "@/content/site";
-import { projects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import { ProjectTile } from "@/components/ProjectTile";
 import { concepts, conceptsIntro } from "@/content/concepts";
 import { ConceptTile } from "@/components/ConceptTile";
@@ -45,9 +45,12 @@ export default function Home() {
           </p>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {projects.map((p) => (
+          {featuredProjects.map((p) => (
             <ProjectTile key={p.slug} project={p} />
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link href="/projects" className="btn btn-secondary">See all projects</Link>
         </div>
       </section>
 

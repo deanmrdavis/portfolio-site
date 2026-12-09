@@ -39,7 +39,7 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 ## Site map
 | Path | Content |
 |---|---|
-| `/` | Hero, featured projects, short about, CTA |
+| `/` | Hero, Selected work (4 featured tiles: Nick, Calendar Cloud, Smart Planner, Project Ed; set in `featuredProjects` in `src/content/projects.ts`) + See all projects, Product concepts teaser, How I work |
 | `/about` | My Story + photo |
 | `/projects` | All projects grid |
 | `/visionpro` | Apple Vision Pro: Project Ed (Gamma deck + Google Doc embeds) |
@@ -86,6 +86,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-08: Homepage Selected work trimmed to 4 tiles (even two-column grid, no lone last tile before the concepts teaser) with a "See all projects" button. Tandem stays on `/projects`.
 - 2026-12-08: Netflix Recap prototype gains Now / Next / Later tabs: Community (spoiler-safe episode rooms plus opt-in taste matching) and Play ("which Wednesday character are you" quiz with a share card). Sample content in `src/content/prototypes.ts`, approved by Dean on the preview.
 - 2026-12-08: Netflix Recap gets a tap-through prototype ("Try the prototype" on `/concepts/netflix-recap`), built from its sample data, replacing the sample data strip there. Opt-in per concept via `prototype: "recap-story"`. (A site-wide page-transition animation was also previewed the same day and rejected by Dean: not smooth enough, no clear value. Don't revisit unless he asks.)
 - 2026-12-08: Dean's Mac folder `Portfolio Website/site` replaced with a git clone of GitHub `main` (the old Nov 12 snapshot moved to `_to_delete/site-old-2026-11-12`). Sync rule added under "Keeping Dean's Mac copy in sync".
