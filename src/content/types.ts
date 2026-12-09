@@ -55,6 +55,9 @@ export type ConceptRoadmapPhase = {
   problem: string;
   userValue: string;
   howIdKnow: string;
+  // Short description of the feature's example screen. Used as the prototype screen's
+  // accessible description, never as visible body copy.
+  mockup?: string;
 };
 
 export type Concept = {
@@ -63,11 +66,21 @@ export type Concept = {
   title: string;
   tagline: string;
   summary: string;
-  postedOn: string; // ISO date, YYYY-MM-DD
+  postedOn?: string; // ISO date, YYYY-MM-DD. Missing until the LinkedIn post goes out.
+  // Site-only: page is built (reachable by URL, noindex) but kept off /concepts and the
+  // homepage. Remove it and set postedOn when Dean sends the post date.
+  draft?: boolean;
   linkedinPosts: { label: string; url: string }[];
   disclaimer: string;
   onePagers: ConceptOnePager[];
   problem?: string;
+  howItWorks?: string;
+  userValue?: string; // shown with problem and businessImpact as three columns
+  businessImpact?: string;
+  whyItWorks?: string;
+  toSolve?: string[]; // "What I'd have to solve"
+  exampleNote?: string; // shown next to the prototype
+  taglineIdea?: string; // kept for reference, not rendered
   alreadyHas?: { label: string; text: string }[];
   sampleData?: { note: string; items: { label: string; value: string; detail?: string }[] };
   roadmap?: ConceptRoadmapPhase[];
@@ -76,5 +89,5 @@ export type Concept = {
   sources?: { label: string; url: string }[];
   // Site-only, not from concept.json: show a tap-through prototype built from sampleData
   // in place of the sample data strip. Used for selected concepts, not every week.
-  prototype?: "recap-story";
+  prototype?: "recap-story" | "learn-story";
 };

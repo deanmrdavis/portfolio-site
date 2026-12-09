@@ -80,12 +80,17 @@ Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projec
 5. **Check**: `npm run build` passes; no em dashes in the new copy; every claim on the page appears in `concept.json`.
 6. **Commit and push** to `main`, then add a dated line to the status log below.
 
-**Optional prototype.** A concept can show a tap-through, story-style prototype (in a phone frame) in place of the sample data strip by setting `prototype: "recap-story"` on its entry in `concepts.ts`. It is built only from the concept's `title`, `tagline` and `sampleData`, so it needs no new copy. This is a site-only flag, not part of `concept.json`. Use it for the concepts Dean is proudest of, not every week, and only when Dean asks for it. Components: `ConceptPrototype.tsx` (wrapper), `RecapPrototype.tsx` (Now).
+**Unposted concepts (`draft: true`).** When a package has no `postedOn` (the LinkedIn post hasn't gone out), add the entry with `draft: true`. The page is built at `/concepts/<slug>` (reachable by URL, `noindex`) but stays off `/concepts` and the homepage. When Dean sends the post date: set `postedOn`, add the post to `linkedinPosts`, remove `draft`, push.
+
+**Optional fields.** `howItWorks`, `userValue`, `businessImpact`, `whyItWorks`, `toSolve`, `exampleNote`, `roadmap[].mockup` (prototype screen description, never visible body copy) and `taglineIdea` (not rendered) render only when present. With `userValue` or `businessImpact`, the page shows Problem / User value / Business impact as three columns near the top. A four-phase roadmap lays out two by two.
+
+**Optional prototype.** A concept can show a tap-through, story-style prototype (in a phone frame) in place of the sample data strip by setting `prototype: "recap-story"` on its entry in `concepts.ts`. It is built only from the concept's `title`, `tagline` and `sampleData`, so it needs no new copy. This is a site-only flag, not part of `concept.json`. Use it for the concepts Dean is proudest of, not every week, and only when Dean asks for it. Components: `ConceptPrototype.tsx` (wrapper), `RecapPrototype.tsx` (Now). A second style, `prototype: "learn-story"` (`LearnPrototype.tsx`), shows one interactive screen per roadmap feature with numbered tabs; its sample content is in `src/content/prototypes.ts` (`netflixLearn`).
 
 Later roadmap phases can get their own screens as Next / Later tabs above the phone (Netflix Recap has Community and Play: `CommunityPrototype.tsx`, `PlayPrototype.tsx`). Their sample content lives in `src/content/prototypes.ts` and is wired up per slug in `ConceptPrototype.tsx`. That content goes beyond `concept.json`, so draft it, label it as sample on screen, get Dean's approval on a preview before it goes live, and ask Dean to mirror it into the concept's `concept.json` in the LinkedIn system.
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Netflix & Learn added at `/concepts/netflix-and-learn` as a draft (no post date yet): new optional content fields, three-column Problem / User value / Business impact block, 2x2 roadmap, and a four-screen `learn-story` prototype (switching subtitles, pre-episode quiz, ready nudge, NetFLEXERS leaderboard). Hidden from `/concepts` and the homepage, noindex, until it posts. Recap page verified unchanged.
 - 2026-12-09: Homepage Product concepts section now mirrors Selected work: centered heading and line, the two newest concept tiles (one centered tile until a second company concept exists), "See all concepts" centered below. Previously a split layout whose button came before the tile on phones.
 - 2026-12-09: Fixed the concept prototype phone rendering tiny on real phones. Its height-fit sizing (meant for desktop) shrank it to ~170px wide in mobile Safari, where toolbars leave a short viewport. Phones now get a fixed `min(300px, 82vw)` width; the height-fit applies from `md` up only. Test mobile at a real Safari viewport (e.g. 390x664), not 390x844.
 - 2026-12-08: Homepage Selected work trimmed to 4 tiles (even two-column grid, no lone last tile before the concepts teaser) with a "See all projects" button. Tandem stays on `/projects`.
@@ -109,6 +114,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
+- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Draft prototype sample content (English versions of the subtitle lines, quiz questions 2 and 3) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
 - Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.
 - Dean to confirm: Cloudflare Registrations shows auto-renew on for dean-davis.com, and Squarespace Billing has no active subscriptions (then optionally close the Squarespace account).

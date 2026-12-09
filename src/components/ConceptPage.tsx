@@ -29,8 +29,17 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
   const next = concepts.length > 1 ? concepts[(idx + 1) % concepts.length] : null;
 
   const sections: { id: string; title: string; body: React.ReactNode }[] = [];
+  const hasPrototype = c.prototype === "learn-story" || Boolean(c.prototype && c.sampleData?.items.length);
+  // Problem / User value / Business impact render as one three-column block near the top.
+  const triple = [
+    { label: "Problem", text: c.problem },
+    { label: "User value", text: c.userValue },
+    { label: "Business impact", text: c.businessImpact },
+  ].filter((t): t is { label: string; text: string } => Boolean(t.text));
+  const showTriple = Boolean(c.userValue || c.businessImpact);
+  const roadmapCols = c.roadmap?.length === 4 ? "md:grid-cols-2" : "lg:grid-cols-3";
 
-  if (c.problem)
+  if (c.problem && !showTriple)
     sections.push({
       id: "problem",
       title: "The problem",
@@ -58,9 +67,9 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       id: "roadmap",
       title: "The roadmap",
       body: (
-        <ol className="grid gap-4 lg:grid-cols-3">
-          {c.roadmap.map((r) => (
-            <li key={r.phase} className="rounded-3xl bg-mist p-7">
+        <ol className={`grid gap-4 ${roadmapCols}`}>
+          {c.roadmap.map((r, i) => (
+            <li key={`${r.phase}-${i}`} className="rounded-3xl bg-mist p-7">
               <p className="text-[0.85rem] text-steel">{r.phase}</p>
               <h3 className="display-md mt-1 text-[1.35rem]">{r.name}</h3>
               <dl className="mt-5 space-y-4 text-[0.98rem] leading-[1.55]">
@@ -79,6 +88,28 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             </li>
           ))}
         </ol>
+      ),
+    });
+
+  if (c.whyItWorks)
+    sections.push({
+      id: "why-it-works",
+      title: "Why it works",
+      body: <p className="max-w-[66ch] text-[1.0625rem] leading-[1.65]">{c.whyItWorks}</p>,
+    });
+
+  if (c.toSolve?.length)
+    sections.push({
+      id: "to-solve",
+      title: "What I'd have to solve",
+      body: (
+        <ul className="max-w-[66ch] space-y-3.5 leading-[1.6]">
+          {c.toSolve.map((t) => (
+            <li key={t} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-steel/60">
+              {t}
+            </li>
+          ))}
+        </ul>
       ),
     });
 
@@ -110,8 +141,8 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       title: "Sources",
       body: (
         <ul className="max-w-[66ch] space-y-2.5">
-          {c.sources.map((s) => (
-            <li key={s.url}>
+          {c.sources.map((s, i) => (
+            <li key={`${s.url}-${i}`}>
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="prose-link">
                 {s.label}
               </a>
@@ -130,9 +161,10 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">{c.title}</h1>
         <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">{c.tagline}</p>
         <p className="mx-auto mt-5 max-w-[60ch] text-[0.85rem] text-steel">
-          {c.disclaimer} Posted {formatPostedOn(c.postedOn)}.
+          {c.disclaimer}
+          {c.postedOn ? ` Posted ${formatPostedOn(c.postedOn)}.` : ""}
         </p>
-        {c.prototype && c.sampleData?.items.length ? (
+        {hasPrototype ? (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#prototype" className="btn btn-primary">Try the prototype</a>
             {c.linkedinPosts[0] && (
@@ -149,10 +181,31 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       <div className="mx-auto mt-14 max-w-6xl px-6">
         <OnePagerViewer onePagers={c.onePagers} title={c.title} />
 
-        {c.prototype && c.sampleData?.items.length ? (
+        {c.howItWorks && (
+          <section aria-labelledby="how-it-works" className="mx-auto mt-20 max-w-3xl text-center">
+            <h2 id="how-it-works" className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">How it works</h2>
+            <p className="display-md mt-4 text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.35]">{c.howItWorks}</p>
+          </section>
+        )}
+
+        {showTriple && (
+          <section aria-label="Problem, user value and business impact" className="mt-16">
+            <dl className="grid gap-4 md:grid-cols-3">
+              {triple.map((t) => (
+                <div key={t.label} className="rounded-3xl bg-mist p-7">
+                  <dt className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">{t.label}</dt>
+                  <dd className="mt-3 text-[1.02rem] leading-[1.6]">{t.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {hasPrototype ? (
           <section id="prototype" aria-labelledby="prototype-title" className="mt-12 scroll-mt-16 rounded-[28px] bg-mist px-6 py-10 sm:py-12">
             <div className="text-center">
               <h2 id="prototype-title" className="display text-[clamp(1.75rem,3vw,2.25rem)]">Try the prototype.</h2>
+              {c.exampleNote && <p className="mx-auto mt-3 max-w-[52ch] text-[0.95rem] text-steel">{c.exampleNote}</p>}
             </div>
             <div className="mt-8">
               <ConceptPrototype concept={c} />

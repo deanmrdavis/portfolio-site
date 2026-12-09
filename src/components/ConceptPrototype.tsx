@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import type { Concept } from "@/content/types";
-import { netflixCommunity, netflixPlay } from "@/content/prototypes";
+import { netflixCommunity, netflixPlay, netflixLearn } from "@/content/prototypes";
 import { RecapPrototype } from "./RecapPrototype";
 import { CommunityPrototype } from "./CommunityPrototype";
 import { PlayPrototype } from "./PlayPrototype";
+import { LearnPrototype } from "./LearnPrototype";
+
+// Sample content for "learn-story" prototypes, by slug.
+const learnSamples = { "netflix-and-learn": netflixLearn } as Record<string, typeof netflixLearn>;
 
 // One phone per roadmap phase: Now (the story-style recap), Next (Community), Later (Play).
 // Community and Play only appear for concepts that have sample content for them.
@@ -14,6 +18,14 @@ const extras: Record<string, { community?: typeof netflixCommunity; play?: typeo
 };
 
 export function ConceptPrototype({ concept }: { concept: Concept }) {
+  if (concept.prototype === "learn-story") {
+    const sample = learnSamples[concept.slug];
+    return sample ? <LearnPrototype concept={concept} sample={sample} /> : null;
+  }
+  return <RecapSuite concept={concept} />;
+}
+
+function RecapSuite({ concept }: { concept: Concept }) {
   const x = extras[concept.slug] ?? {};
   const phases = (concept.roadmap ?? []).slice(0, 3);
   const tabs = [

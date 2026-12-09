@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { concepts, getConcept } from "@/content/concepts";
+import { allConcepts, getConcept } from "@/content/concepts";
 import { ConceptPage } from "@/components/ConceptPage";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return concepts.map((c) => ({ slug: c.slug }));
+  return allConcepts.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...(cover ? { images: [{ url: cover.og, width: 1200, height: 630, alt: cover.alt }] } : {}),
     },
     twitter: { card: "summary_large_image" },
+    // Drafts are reachable by URL for review but stay out of search until they post.
+    ...(c.draft || !c.postedOn ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

@@ -87,12 +87,99 @@ const all: Concept[] = [
       { label: "BGR: Netflix doesn't have its own Wrapped", url: "https://bgr.com/entertainment/netflix-doesnt-have-its-own-version-of-spotify-wrapped-but-heres-what-you-can-do-instead/" },
     ],
   },
+  {
+    slug: "netflix-and-learn",
+    // Unpublished: no post date yet. Remove draft and add postedOn when Dean sends the date.
+    draft: true,
+    prototype: "learn-story",
+    company: "Netflix",
+    title: "Netflix & Learn",
+    tagline: "Learn a new language from the shows you already watch.",
+    summary: "Subtitles that switch into the language you're learning, one known word at a time, in any language a show has subtitles in.",
+    linkedinPosts: [],
+    disclaimer: "A concept by Dean Davis. Not a real Netflix feature. Not affiliated with Netflix. The scene and dialogue are illustrative.",
+    onePagers: [
+      {
+        focus: "Netflix & Learn",
+        file: "onepager.png",
+        alt: "Netflix & Learn concept one-pager: how it works; problem, user value and business impact; a four-step roadmap, each with an example screen plus build, problem, user value and how I'd know (switching subtitles, a 20-second warm-up, a 'you're ready to drop English' nudge, badges and NetFLEXERS); why it works; what I'd have to solve; what I wouldn't build.",
+        image: "/images/concepts/netflix-and-learn/onepager.webp",
+        full: "/images/concepts/netflix-and-learn/onepager-full.webp",
+        og: "/images/concepts/netflix-and-learn/og-onepager.jpg",
+      },
+    ],
+    howItWorks: "You hear the show in the language you're learning, with subtitles in yours. As you learn words, they switch into the new language, in any show that has subtitles in it.",
+    problem: "Learning from shows means pausing to look words up. About 2 million people use one browser add-on built for learning languages on Netflix and YouTube (Language Reactor, Chrome Web Store).",
+    userValue: "Learn a language from shows you already love, on any screen, without hitting pause, and watch your progress grow.",
+    businessImpact: "Netflix has 325M+ paid memberships. Duolingo alone averages about 65M daily users (Q3 2026). Netflix & Learn gives learners a reason to choose Netflix and members a reason to stay. Test it in a few countries first.",
+    exampleNote: "Example screens show Spanish; the concept works for any language a show has subtitles in.",
+    roadmap: [
+      {
+        phase: "Now",
+        name: "Subtitles that switch as you learn",
+        build: "Subtitles in your language over audio in the one you're learning. It starts with a few common words switched. As you keep watching, Netflix switches the words you've seen most, in every show.",
+        problem: "Stopping to look words up breaks the show.",
+        userValue: "You learn while you watch, no pausing.",
+        howIdKnow: "Hours watched with it on, and how many words have switched into the new language for each viewer over time.",
+        mockup: "Player with learning Spanish; subtitle \"Gracias, I'll call you mañana.\"",
+      },
+      {
+        phase: "Next",
+        name: "A 20-second word quiz before each episode",
+        build: "Before the next episode plays, three quick questions on words from the last one. You can skip it.",
+        problem: "New words fade between episodes.",
+        userValue: "Words stick, without sitting down to study.",
+        howIdKnow: "How many people take the quiz, and how many words they get right.",
+        mockup: "Before Episode 10: \"What does gracias mean?\" Thank you / Please / Goodbye, Skip.",
+      },
+      {
+        phase: "Later",
+        name: "A nudge when you're ready to drop your own subtitles",
+        build: "A label on a show when you already know most of the words it uses. Netflix can tell from the show's subtitles.",
+        problem: "Learners can't tell when they're ready for subtitles only in the new language.",
+        userValue: "A clear moment to level up, and proof of how far you've come.",
+        howIdKnow: "Shows started with new-language subtitles only, and how many get finished.",
+        mockup: "Show tile: \"You're ready. You know most of the words in this show.\" Watch with Spanish subtitles.",
+      },
+      {
+        phase: "Later",
+        name: "Badges and a NetFLEXERS leaderboard",
+        build: "Badges for milestones, like your first 50 words, and a weekly leaderboard of words learned with the other profiles in your home or friends you invite.",
+        problem: "Learning alone, it's easy to quit.",
+        userValue: "Progress you can see, share and compete on, without guilt.",
+        howIdKnow: "How often people come back, and how many invite someone to compete.",
+        mockup: "This week at home: You 18 words, Alex 12, Sam 7 (sample). Badges: 50 words, First show in Spanish.",
+      },
+    ],
+    whyItWorks: "People pick up words from subtitled video, seeing words again days later beats cramming, and answering a quiz question pulls a word back out of memory, which makes it stick.",
+    toSolve: [
+      "Some shows don't have subtitles in the language you're learning yet, so there's nothing to mix in.",
+      "On dubbed shows, that language's audio and subtitles are often written separately, so the switched words might not match what you hear.",
+    ],
+    wouldntBuild: [
+      "Quizzes in the middle of a show, streaks that punish a missed day, or anything that's on by default.",
+    ],
+    sources: [
+      { label: "Language Reactor, Chrome Web Store", url: "https://chromewebstore.google.com/detail/language-reactor/hoombieeljmmljlkjmnheibnpciblicm?hl=en" },
+      { label: "Duolingo Q3 2026 shareholder letter (SEC)", url: "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm" },
+      { label: "Reynolds et al. 2022, captioned and subtitled video and vocabulary", url: "https://mdpi.com/2079-8954/10/5/133" },
+      { label: "Peters & Webb 2018, vocabulary from viewing L2 TV", url: "https://resolve.cambridge.org/core/journals/studies-in-second-language-acquisition/article/incidental-vocabulary-acquisition-through-viewing-l2-television-and-factors-that-affect-learning/0E45A630F37C48A5BDB6CC3F725ADDC9" },
+      { label: "Carpenter & Pan 2022, Nature Reviews Psychology", url: "https://www.nature.com/articles/s44159-022-00089-1" },
+      { label: "Netflix Help: language availability by title", url: "https://help.netflix.com/en-us/node/101798" },
+      { label: "Netflix partner help: dub captions", url: "https://backlothelp.netflix.com/hc/en-us/articles/217350977" },
+      { label: "Carpenter & Pan 2022, retrieval and spacing", url: "https://www.nature.com/articles/s44159-022-00089-1" },
+    ],
+    taglineIdea: "Are you still learning?",
+  },
 ];
 
-// Newest first.
-export const concepts: Concept[] = [...all].sort((a, b) => b.postedOn.localeCompare(a.postedOn));
+// Every concept, drafts included: each gets a page (drafts are noindex and unlisted).
+export const allConcepts: Concept[] = [...all].sort((a, b) => (b.postedOn ?? "").localeCompare(a.postedOn ?? ""));
 
-export const getConcept = (slug: string) => concepts.find((c) => c.slug === slug);
+// Published concepts only (posted, not draft), newest first. Used by /concepts and the homepage.
+export const concepts: Concept[] = allConcepts.filter((c) => !c.draft && c.postedOn);
+
+export const getConcept = (slug: string) => allConcepts.find((c) => c.slug === slug);
 
 export const formatPostedOn = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
