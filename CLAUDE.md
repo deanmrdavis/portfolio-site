@@ -39,7 +39,7 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 ## Site map
 | Path | Content |
 |---|---|
-| `/` | Hero, Selected work (4 featured tiles: Nick, Calendar Cloud, Smart Planner, Project Ed; set in `featuredProjects` in `src/content/projects.ts`) + See all projects, Product concepts teaser, How I work |
+| `/` | Hero, Selected work (4 featured tiles: Nick, Calendar Cloud, Smart Planner, Project Ed; set in `featuredProjects` in `src/content/projects.ts`) + See all projects, Product concepts (two newest concept tiles, centered single tile until a second company exists) + See all concepts, How I work |
 | `/about` | My Story + photo |
 | `/projects` | All projects grid |
 | `/visionpro` | Apple Vision Pro: Project Ed (Gamma deck + Google Doc embeds) |
@@ -86,6 +86,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Homepage Product concepts section now mirrors Selected work: centered heading and line, the two newest concept tiles (one centered tile until a second company concept exists), "See all concepts" centered below. Previously a split layout whose button came before the tile on phones.
 - 2026-12-09: Fixed the concept prototype phone rendering tiny on real phones. Its height-fit sizing (meant for desktop) shrank it to ~170px wide in mobile Safari, where toolbars leave a short viewport. Phones now get a fixed `min(300px, 82vw)` width; the height-fit applies from `md` up only. Test mobile at a real Safari viewport (e.g. 390x664), not 390x844.
 - 2026-12-08: Homepage Selected work trimmed to 4 tiles (even two-column grid, no lone last tile before the concepts teaser) with a "See all projects" button. Tandem stays on `/projects`.
 - 2026-12-08: Netflix Recap prototype gains Now / Next / Later tabs: Community (spoiler-safe episode rooms plus opt-in taste matching) and Play ("which Wednesday character are you" quiz with a share card). Sample content in `src/content/prototypes.ts`, approved by Dean on the preview.

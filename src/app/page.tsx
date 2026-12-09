@@ -6,7 +6,8 @@ import { concepts, conceptsIntro } from "@/content/concepts";
 import { ConceptTile } from "@/components/ConceptTile";
 
 export default function Home() {
-  const latestConcept = concepts[0];
+  // Two newest concepts, matching the Selected work grid. One tile centers until a second exists.
+  const latestConcepts = concepts.slice(0, 2);
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
@@ -54,14 +55,20 @@ export default function Home() {
         </div>
       </section>
 
-      {latestConcept && (
-        <section aria-labelledby="concepts" className="mx-auto mt-32 grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-12">
-          <div className="text-center md:text-left">
+      {latestConcepts.length > 0 && (
+        <section aria-labelledby="concepts" className="mx-auto mt-32 max-w-6xl px-6">
+          <div className="text-center">
             <h2 id="concepts" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Product concepts.</h2>
-            <p className="mx-auto mt-3 max-w-[40ch] text-[1.15rem] text-steel md:mx-0">{conceptsIntro}</p>
-            <Link href="/concepts" className="btn btn-secondary mt-8">See all concepts</Link>
+            <p className="mx-auto mt-3 max-w-[48ch] text-[1.15rem] text-steel">{conceptsIntro}</p>
           </div>
-          <ConceptTile concept={latestConcept} />
+          <div className={`mt-14 grid gap-5 ${latestConcepts.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-xl"}`}>
+            {latestConcepts.map((c) => (
+              <ConceptTile key={c.slug} concept={c} />
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/concepts" className="btn btn-secondary">See all concepts</Link>
+          </div>
         </section>
       )}
 
