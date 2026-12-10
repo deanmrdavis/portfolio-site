@@ -89,8 +89,7 @@ const all: Concept[] = [
   },
   {
     slug: "netflix-and-learn",
-    // Phases renamed from Now / Next / Later / Later to Phase 1-4 at Dean's request (2026-12-09);
-    // concept.json and the one-pager still say Now / Next / Later.
+    // Image paths carry ?v=2 because /images/* is cached for a year; bump it when the one-pager changes.
     // Unpublished: no post date yet. Remove draft and add postedOn when Dean sends the date.
     draft: true,
     prototype: "learn-story",
@@ -105,9 +104,9 @@ const all: Concept[] = [
         focus: "Netflix & Learn",
         file: "onepager.png",
         alt: "Netflix & Learn concept one-pager: how it works; problem, user value and business impact; a four-step roadmap, each with an example screen plus build, problem, user value and how I'd know (switching subtitles, a 20-second warm-up, a 'you're ready to drop English' nudge, badges and NetFLEXERS); why it works; what I'd have to solve; what I wouldn't build.",
-        image: "/images/concepts/netflix-and-learn/onepager.webp",
-        full: "/images/concepts/netflix-and-learn/onepager-full.webp",
-        og: "/images/concepts/netflix-and-learn/og-onepager.jpg",
+        image: "/images/concepts/netflix-and-learn/onepager.webp?v=2",
+        full: "/images/concepts/netflix-and-learn/onepager-full.webp?v=2",
+        og: "/images/concepts/netflix-and-learn/og-onepager.jpg?v=2",
       },
     ],
     howItWorks: "You hear the show in the language you're learning, with subtitles in yours. As you learn words, they switch into the new language, in any show that has subtitles in it.",

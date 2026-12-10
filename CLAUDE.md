@@ -76,6 +76,7 @@ Concept packages come from Dean's LinkedIn system, in `~/Documents/Claude/Projec
    im.save(f"{out}/{name}-full.webp", "WEBP", quality=90, method=6)
    im.crop((0, 0, w, round(w * 630 / 1200))).resize((1200, 630), Image.LANCZOS).save(f"{out}/og-{focus}.jpg", "JPEG", quality=88, optimize=True)
    ```
+   - **Replacing a one-pager** that's already on the site (same file name, new image): `/images/*` is cached for a year, so add or bump `?v=N` on that concept's `image`, `full` and `og` paths in `concepts.ts`, or browsers keep showing the old one.
 4. **New focus version of an existing concept** (same slug, new PNG): convert the new PNG as above and add it to that concept's `onePagers` only (plus any new `linkedinPosts` entry the package added). The first item in `onePagers` is the tile cover and OG image; append new focuses after it. Two or more focuses turn on the toggle automatically.
 5. **Check**: `npm run build` passes; no em dashes in the new copy; every claim on the page appears in `concept.json`.
 6. **Commit and push** to `main`, then add a dated line to the status log below.
@@ -90,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Netflix & Learn one-pager replaced with Dean's Phase 1-4 version (concept.json now also says Phase 1-4); image paths versioned `?v=2` to get past the one-year image cache.
 - 2026-12-09: Netflix & Learn added at `/concepts/netflix-and-learn` as a draft (no post date yet): new optional content fields, three-column Problem / User value / Business impact block, 2x2 roadmap, and a four-screen `learn-story` prototype (switching subtitles, pre-episode quiz, ready nudge, NetFLEXERS leaderboard). Hidden from `/concepts` and the homepage, noindex, until it posts. Recap page verified unchanged.
 - 2026-12-09: Homepage Product concepts section now mirrors Selected work: centered heading and line, the two newest concept tiles (one centered tile until a second company concept exists), "See all concepts" centered below. Previously a split layout whose button came before the tile on phones.
 - 2026-12-09: Fixed the concept prototype phone rendering tiny on real phones. Its height-fit sizing (meant for desktop) shrank it to ~170px wide in mobile Safari, where toolbars leave a short viewport. Phones now get a fixed `min(300px, 82vw)` width; the height-fit applies from `md` up only. Test mobile at a real Safari viewport (e.g. 390x664), not 390x844.
@@ -114,7 +116,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
-- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Roadmap phases renamed Now / Next / Later / Later to Phase 1-4 on the site at Dean's request; the one-pager PNG and `concept.json` still need the same change in the LinkedIn system. Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
+- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
 - Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.
 - Dean to confirm: Cloudflare Registrations shows auto-renew on for dean-davis.com, and Squarespace Billing has no active subscriptions (then optionally close the Squarespace account).
