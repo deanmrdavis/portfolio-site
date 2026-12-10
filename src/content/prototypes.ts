@@ -123,7 +123,7 @@ export const netflixLearn: LearnSample = {
     {
       wordsKnown: 60,
       episode: 20,
-      learning: "[Gracias, amigo. Nos vemos mañana.]",
+      learning: "[Gracias], [amigo]. [Nos vemos] [mañana].",
       newWords: [
         { word: "amigo", meaning: "friend" },
         { word: "nos vemos", meaning: "see you" },

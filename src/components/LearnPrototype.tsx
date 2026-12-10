@@ -50,7 +50,7 @@ function useInView<T extends Element>() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -88,8 +88,13 @@ function Sample() {
 
 // 1. Subtitles that switch as you learn. Plays through the show on its own: a different
 // line from a later episode at each stop, more words switched, and the meaning of each
-// newly switched word as it appears.
-const STOP_MS = 4200;
+// newly switched word as it appears. Stops crossfade instead of cutting, and a playback
+// bar under the player shows the episode running.
+const STOP_MS = 4500;
+// Fade-through: the outgoing stop fades out fast, then the incoming one fades in, so two
+// lines are never on screen at once.
+const FADE = "transition-opacity ease-out motion-reduce:transition-none";
+const fadeState = (on: boolean) => (on ? "opacity-100 duration-300 delay-[220ms]" : "opacity-0 duration-200");
 
 function SubtitlesScreen({ sample }: { sample: LearnSample }) {
   const stops = sample.subtitles;
@@ -99,22 +104,28 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [cycle, setCycle] = useState(0); // bumps on Replay so the counter restarts cleanly
   const stop = stops[step];
-  const words = useCountUp(stop.wordsKnown, !reduce, 900, stops[0].wordsKnown);
+  const running = !reduce && playing && inView && step < last;
 
   useEffect(() => {
-    if (reduce || !playing || !inView || step >= last) return;
+    if (!running) return;
     const t = setTimeout(() => setStep((n) => n + 1), STOP_MS);
     return () => clearTimeout(t);
-  }, [reduce, playing, inView, step, last]);
+  }, [running, step]);
 
+  const replay = () => {
+    setCycle((c) => c + 1);
+    setStep(0);
+    setPlaying(true);
+  };
   const atEnd = step >= last;
   const control = reduce
     ? atEnd
-      ? { label: "Start over", act: () => setStep(0) }
+      ? { label: "Start over", act: replay }
       : { label: "Next episode", act: () => setStep(step + 1) }
     : atEnd
-      ? { label: "Replay", act: () => { setStep(0); setPlaying(true); } }
+      ? { label: "Replay", act: replay }
       : playing
         ? { label: "Pause", act: () => setPlaying(false) }
         : { label: "Play", act: () => setPlaying(true) };
@@ -129,43 +140,62 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
       </div>
 
       <div className="flex flex-1 flex-col justify-center">
-        {/* Player */}
+        {/* Player: every stop is rendered and crossfaded, so nothing jumps. */}
         <div
           className="relative aspect-video w-full overflow-hidden rounded-xl"
           style={{ background: "radial-gradient(120% 90% at 30% 20%, #3a3a40 0%, #141416 55%, #050505 100%)" }}
         >
-          <span key={`ep-${step}`} className="proto-in absolute left-3 top-2.5 text-[0.62rem] font-semibold text-white/75">
-            Episode {stop.episode}
-          </span>
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
-          <p key={`line-${step}`} className="proto-in absolute inset-x-2 bottom-3 text-center text-[0.92rem] font-semibold leading-snug text-white">
-            <Line text={stop.learning} highlight />
+          {stops.map((st, i) => (
+            <div key={st.episode} aria-hidden={i !== step} className={`${FADE} ${fadeState(i === step)}`}>
+              <span className="absolute left-3 top-2.5 text-[0.62rem] font-semibold text-white/75">Episode {st.episode}</span>
+              <p className="absolute inset-x-2 bottom-4 text-center text-[0.92rem] font-semibold leading-snug text-white">
+                <Line text={st.learning} highlight />
+              </p>
+            </div>
+          ))}
+          {/* Playback bar for the current episode */}
+          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/15" aria-hidden="true">
+            {!reduce && (
+              <div
+                key={`${cycle}-${step}`}
+                className="h-full"
+                style={{
+                  background: RED,
+                  width: atEnd ? "100%" : undefined,
+                  animation: atEnd ? undefined : `proto-fill ${STOP_MS}ms linear forwards`,
+                  animationPlayState: running ? "running" : "paused",
+                }}
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Meanings of the words that just switched, crossfaded per stop */}
+        <div className="relative mt-3 h-[5.5rem]">
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white/50">New words</p>
+          {stops.map((st, i) => (
+            <ul
+              key={st.episode}
+              aria-hidden={i !== step}
+              className={`absolute inset-x-0 top-5 flex flex-wrap gap-1.5 ${FADE} ${fadeState(i === step)}`}
+            >
+              {st.newWords.map((w) => (
+                <li key={w.word} className="flex items-baseline gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[0.8rem]">
+                  <span className="font-bold underline decoration-[#E50914] decoration-2 underline-offset-[4px]">{w.word}</span>
+                  <span className="text-white/70">{w.meaning}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+          <p className="sr-only" aria-live="polite">
+            Episode {stop.episode}. {stop.wordsKnown} words you know. New: {stop.newWords.map((w) => `${w.word}, ${w.meaning}`).join("; ")}.
           </p>
         </div>
 
-        {/* Meanings of the words that just switched */}
-        <div className="mt-3 min-h-[5.5rem]" aria-live="polite">
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white/50">New words</p>
-          <ul key={`new-${step}`} className="mt-1.5 flex flex-wrap gap-1.5">
-            {stop.newWords.map((w, i) => (
-              <li
-                key={w.word}
-                className="proto-pop flex items-baseline gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[0.8rem]"
-                style={{ animationDelay: `${250 + i * 140}ms` }}
-              >
-                <span className="font-bold underline decoration-[#E50914] decoration-2 underline-offset-[4px]">{w.word}</span>
-                <span className="text-white/70">{w.meaning}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* Progress through the show */}
-        <div className="mt-2 rounded-2xl bg-white/10 px-4 pb-4 pt-3.5">
-          <div className="flex items-baseline gap-2">
-            <span className="text-[2rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{words}</span>
-            <span className="text-[0.8rem] text-white/70">words you know</span>
-          </div>
+        <div className="mt-1 rounded-2xl bg-white/10 px-4 pb-4 pt-3.5">
+          <WordsKnown key={cycle} target={stop.wordsKnown} from={stops[0].wordsKnown} animate={!reduce} />
           <div className="relative mx-1 mt-4 h-1 rounded-full bg-white/15" aria-hidden="true">
             <div
               className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none"
@@ -174,7 +204,7 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
             {stops.map((st, i) => (
               <span
                 key={st.episode}
-                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors"
+                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500"
                 style={{
                   left: `${(st.episode / maxEp) * 100}%`,
                   background: i <= step ? RED : "#2a2a2d",
@@ -187,7 +217,7 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
             {stops.map((st, i) => (
               <span
                 key={st.episode}
-                className={`absolute whitespace-nowrap ${i === last ? "-translate-x-full" : "-translate-x-1/2"} ${i === step ? "font-semibold text-white" : ""}`}
+                className={`absolute whitespace-nowrap transition-colors duration-500 ${i === last ? "-translate-x-full" : "-translate-x-1/2"} ${i === step ? "font-semibold text-white" : ""}`}
                 style={{ left: `${(st.episode / maxEp) * 100}%` }}
               >
                 Ep {st.episode}
@@ -199,11 +229,21 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
         <button
           type="button"
           onClick={control.act}
-          className="mt-3 self-center rounded-full bg-white px-5 py-1.5 text-[0.82rem] font-semibold text-[#141414] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="mt-3 min-w-[6.5rem] self-center rounded-full bg-white px-5 py-1.5 text-[0.82rem] font-semibold text-[#141414] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {control.label}
         </button>
       </div>
+    </div>
+  );
+}
+
+function WordsKnown({ target, from, animate }: { target: number; from: number; animate: boolean }) {
+  const words = useCountUp(target, animate, 900, from);
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="text-[2rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{words}</span>
+      <span className="text-[0.8rem] text-white/70">words you know</span>
     </div>
   );
 }
