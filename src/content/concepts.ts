@@ -89,6 +89,8 @@ const all: Concept[] = [
   },
   {
     slug: "netflix-and-learn",
+    // Phases renamed from Now / Next / Later / Later to Phase 1-4 at Dean's request (2026-12-09);
+    // concept.json and the one-pager still say Now / Next / Later.
     // Unpublished: no post date yet. Remove draft and add postedOn when Dean sends the date.
     draft: true,
     prototype: "learn-story",
@@ -115,7 +117,7 @@ const all: Concept[] = [
     exampleNote: "Example screens show Spanish; the concept works for any language a show has subtitles in.",
     roadmap: [
       {
-        phase: "Now",
+        phase: "Phase 1",
         name: "Subtitles that switch as you learn",
         build: "Subtitles in your language over audio in the one you're learning. It starts with a few common words switched. As you keep watching, Netflix switches the words you've seen most, in every show.",
         problem: "Stopping to look words up breaks the show.",
@@ -124,7 +126,7 @@ const all: Concept[] = [
         mockup: "Player with learning Spanish; subtitle \"Gracias, I'll call you mañana.\"",
       },
       {
-        phase: "Next",
+        phase: "Phase 2",
         name: "A 20-second word quiz before each episode",
         build: "Before the next episode plays, three quick questions on words from the last one. You can skip it.",
         problem: "New words fade between episodes.",
@@ -133,7 +135,7 @@ const all: Concept[] = [
         mockup: "Before Episode 10: \"What does gracias mean?\" Thank you / Please / Goodbye, Skip.",
       },
       {
-        phase: "Later",
+        phase: "Phase 3",
         name: "A nudge when you're ready to drop your own subtitles",
         build: "A label on a show when you already know most of the words it uses. Netflix can tell from the show's subtitles.",
         problem: "Learners can't tell when they're ready for subtitles only in the new language.",
@@ -142,7 +144,7 @@ const all: Concept[] = [
         mockup: "Show tile: \"You're ready. You know most of the words in this show.\" Watch with Spanish subtitles.",
       },
       {
-        phase: "Later",
+        phase: "Phase 4",
         name: "Badges and a NetFLEXERS leaderboard",
         build: "Badges for milestones, like your first 50 words, and a weekly leaderboard of words learned with the other profiles in your home or friends you invite.",
         problem: "Learning alone, it's easy to quit.",

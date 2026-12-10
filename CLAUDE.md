@@ -114,7 +114,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
-- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Draft prototype sample content (English versions of the subtitle lines, quiz questions 2 and 3) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
+- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Roadmap phases renamed Now / Next / Later / Later to Phase 1-4 on the site at Dean's request; the one-pager PNG and `concept.json` still need the same change in the LinkedIn system. Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
 - Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.
 - Dean to confirm: Cloudflare Registrations shows auto-renew on for dean-davis.com, and Squarespace Billing has no active subscriptions (then optionally close the Squarespace account).

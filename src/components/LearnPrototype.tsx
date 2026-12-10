@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Concept } from "@/content/types";
 import type { LearnSample } from "@/content/prototypes";
 import { phoneFrameClass } from "./Phone";
@@ -10,6 +10,52 @@ import { phoneFrameClass } from "./Phone";
 // and white with one red accent. All names, numbers, lines and quiz content are sample.
 
 const RED = "#E50914";
+
+
+function useReducedMotion() {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  return reduce;
+}
+
+// Counts from the previous value to the new one. Jumps straight there with reduced motion.
+function useCountUp(target: number, animate: boolean, ms = 900, from?: number) {
+  const [value, setValue] = useState(from ?? target);
+  const start = useRef(from ?? target);
+  useEffect(() => {
+    if (!animate) {
+      setValue(target);
+      start.current = target;
+      return;
+    }
+    const a = start.current;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / ms);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setValue(Math.round(a + (target - a) * eased));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else start.current = target;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, animate, ms]);
+  return value;
+}
+
+function useInView<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, inView] as const;
+}
 
 // "[word]" segments render as switched words, underlined in red.
 function Line({ text, highlight }: { text: string; highlight: boolean }) {
@@ -40,31 +86,41 @@ function Sample() {
   );
 }
 
-function Switch({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      aria-label={label}
-      onClick={onChange}
-      className="relative h-6 w-10 shrink-0 overflow-hidden rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      style={{ background: on ? RED : "rgba(255,255,255,0.25)" }}
-    >
-      <span
-        className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white transition-transform motion-reduce:transition-none ${on ? "translate-x-[18px]" : "translate-x-0.5"}`}
-      />
-    </button>
-  );
-}
+// 1. Subtitles that switch as you learn. Plays through the show on its own: a different
+// line from a later episode at each stop, more words switched, and the meaning of each
+// newly switched word as it appears.
+const STOP_MS = 4200;
 
-// 1. Subtitles that switch as you learn.
 function SubtitlesScreen({ sample }: { sample: LearnSample }) {
-  const [step, setStep] = useState(1);
-  const [learning, setLearning] = useState(true);
-  const line = sample.subtitles[step];
+  const stops = sample.subtitles;
+  const last = stops.length - 1;
+  const maxEp = stops[last].episode;
+  const reduce = useReducedMotion();
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const stop = stops[step];
+  const words = useCountUp(stop.wordsKnown, !reduce, 900, stops[0].wordsKnown);
+
+  useEffect(() => {
+    if (reduce || !playing || !inView || step >= last) return;
+    const t = setTimeout(() => setStep((n) => n + 1), STOP_MS);
+    return () => clearTimeout(t);
+  }, [reduce, playing, inView, step, last]);
+
+  const atEnd = step >= last;
+  const control = reduce
+    ? atEnd
+      ? { label: "Start over", act: () => setStep(0) }
+      : { label: "Next episode", act: () => setStep(step + 1) }
+    : atEnd
+      ? { label: "Replay", act: () => { setStep(0); setPlaying(true); } }
+      : playing
+        ? { label: "Pause", act: () => setPlaying(false) }
+        : { label: "Play", act: () => setPlaying(true) };
+
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-8">
+    <div ref={ref} className="absolute inset-0 flex flex-col px-5 pb-6 pt-8">
       <div className="flex items-center justify-between">
         <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em]" style={{ color: RED }}>
           Now playing
@@ -73,48 +129,80 @@ function SubtitlesScreen({ sample }: { sample: LearnSample }) {
       </div>
 
       <div className="flex flex-1 flex-col justify-center">
-      {/* Player */}
-      <div
-        className="relative aspect-video w-full overflow-hidden rounded-xl"
-        style={{ background: "radial-gradient(120% 90% at 30% 20%, #3a3a40 0%, #141416 55%, #050505 100%)" }}
-      >
-        <span className="absolute left-3 top-2.5 text-[0.62rem] font-semibold text-white/70">Episode {line.episode}</span>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
-        <p
-          key={`${step}-${learning}`}
-          aria-live="polite"
-          className="proto-in absolute inset-x-2 bottom-3 text-center text-[0.92rem] font-semibold leading-snug text-white"
+        {/* Player */}
+        <div
+          className="relative aspect-video w-full overflow-hidden rounded-xl"
+          style={{ background: "radial-gradient(120% 90% at 30% 20%, #3a3a40 0%, #141416 55%, #050505 100%)" }}
         >
-          {learning ? <Line text={line.learning} highlight /> : line.original}
-        </p>
-      </div>
-
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-3.5 py-3">
-        <p className="text-[0.85rem] font-semibold">Learning {sample.language}</p>
-        <Switch on={learning} onChange={() => setLearning((v) => !v)} label={`Learning ${sample.language}`} />
-      </div>
-
-      <div className="mt-3 rounded-2xl bg-white/10 px-3.5 py-3">
-        <p id="words-known" className="text-[0.85rem] font-semibold">Words you know</p>
-        <div role="group" aria-labelledby="words-known" className="mt-2.5 grid grid-cols-3 gap-1.5">
-          {sample.subtitles.map((s, i) => (
-            <button
-              key={s.wordsKnown}
-              type="button"
-              aria-pressed={i === step}
-              onClick={() => setStep(i)}
-              className={`rounded-xl py-2 text-[0.95rem] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
-                i === step ? "bg-white text-[#141414]" : "bg-white/10 text-white hover:bg-white/20"
-              }`}
-            >
-              {s.wordsKnown}
-            </button>
-          ))}
+          <span key={`ep-${step}`} className="proto-in absolute left-3 top-2.5 text-[0.62rem] font-semibold text-white/75">
+            Episode {stop.episode}
+          </span>
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
+          <p key={`line-${step}`} className="proto-in absolute inset-x-2 bottom-3 text-center text-[0.92rem] font-semibold leading-snug text-white">
+            <Line text={stop.learning} highlight />
+          </p>
         </div>
-        <p className="mt-2.5 text-[0.72rem] leading-snug text-white/60">
-          {learning ? "Words you know switch into " + sample.language + ", underlined in red." : "Turn on learning to switch words you know."}
-        </p>
-      </div>
+
+        {/* Meanings of the words that just switched */}
+        <div className="mt-3 min-h-[5.5rem]" aria-live="polite">
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white/50">New words</p>
+          <ul key={`new-${step}`} className="mt-1.5 flex flex-wrap gap-1.5">
+            {stop.newWords.map((w, i) => (
+              <li
+                key={w.word}
+                className="proto-pop flex items-baseline gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[0.8rem]"
+                style={{ animationDelay: `${250 + i * 140}ms` }}
+              >
+                <span className="font-bold underline decoration-[#E50914] decoration-2 underline-offset-[4px]">{w.word}</span>
+                <span className="text-white/70">{w.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Progress through the show */}
+        <div className="mt-2 rounded-2xl bg-white/10 px-4 pb-4 pt-3.5">
+          <div className="flex items-baseline gap-2">
+            <span className="text-[2rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{words}</span>
+            <span className="text-[0.8rem] text-white/70">words you know</span>
+          </div>
+          <div className="relative mx-1 mt-4 h-1 rounded-full bg-white/15" aria-hidden="true">
+            <div
+              className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none"
+              style={{ width: `${(stop.episode / maxEp) * 100}%`, background: RED }}
+            />
+            {stops.map((st, i) => (
+              <span
+                key={st.episode}
+                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors"
+                style={{
+                  left: `${(st.episode / maxEp) * 100}%`,
+                  background: i <= step ? RED : "#2a2a2d",
+                  borderColor: i <= step ? RED : "rgba(255,255,255,0.35)",
+                }}
+              />
+            ))}
+          </div>
+          <div className="relative mx-1 mt-2 h-4 text-[0.62rem] text-white/60" aria-hidden="true">
+            {stops.map((st, i) => (
+              <span
+                key={st.episode}
+                className={`absolute whitespace-nowrap ${i === last ? "-translate-x-full" : "-translate-x-1/2"} ${i === step ? "font-semibold text-white" : ""}`}
+                style={{ left: `${(st.episode / maxEp) * 100}%` }}
+              >
+                Ep {st.episode}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={control.act}
+          className="mt-3 self-center rounded-full bg-white px-5 py-1.5 text-[0.82rem] font-semibold text-[#141414] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {control.label}
+        </button>
       </div>
     </div>
   );
@@ -265,12 +353,104 @@ function NudgeScreen({ sample }: { sample: LearnSample }) {
   );
 }
 
-// 4. Badges and a NetFLEXERS leaderboard.
+// 4. Badges and a NetFLEXERS leaderboard: a weekly podium race for the home.
+function Crown() {
+  return (
+    <svg viewBox="0 0 24 16" className="h-4 w-6" aria-hidden="true">
+      <path d="M2 14 L4 4 L9 9 L12 2 L15 9 L20 4 L22 14 Z" fill="#F5C518" stroke="#b8901a" strokeWidth="0.8" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Medal({ name, earned, progress }: { name: string; earned: boolean; progress?: { have: number; need: number } }) {
+  const r = 22;
+  const c = 2 * Math.PI * r;
+  const pct = progress ? progress.have / progress.need : 1;
+  return (
+    <li className="flex w-[30%] flex-col items-center text-center">
+      <span className="relative grid h-14 w-14 place-items-center">
+        <svg viewBox="0 0 50 50" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+          <circle cx="25" cy="25" r={r} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="4" />
+          <circle
+            cx="25"
+            cy="25"
+            r={r}
+            fill="none"
+            stroke={earned ? RED : "rgba(255,255,255,0.75)"}
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={`${c * pct} ${c}`}
+          />
+        </svg>
+        <span
+          className="grid h-10 w-10 place-items-center rounded-full text-[0.95rem] font-extrabold"
+          style={earned ? { background: RED, color: "#fff" } : { background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)" }}
+          aria-hidden="true"
+        >
+          {earned ? "\u2605" : `${Math.round(pct * 100)}%`}
+        </span>
+      </span>
+      <span className={`mt-1.5 text-[0.66rem] font-bold leading-tight ${earned ? "text-white" : "text-white/60"}`}>{name}</span>
+      <span className="sr-only">{earned ? "Earned." : progress ? `${progress.have} of ${progress.need} words.` : ""}</span>
+      {!earned && progress && (
+        <span className="text-[0.6rem] text-white/50" aria-hidden="true">
+          {progress.need - progress.have} to go
+        </span>
+      )}
+    </li>
+  );
+}
+
+function PodiumColumn({ row, rank, top, run, reduce }: { row: { name: string; initial: string; words: number }; rank: number; top: number; run: boolean; reduce: boolean }) {
+  const words = useCountUp(run ? row.words : 0, !reduce, 1100, 0);
+  const lead = rank === 1;
+  const height = run || reduce ? Math.max(28, (row.words / top) * 96) : 0;
+  return (
+    <li className="flex w-[30%] flex-col items-center">
+      <span className="h-4">{lead && <Crown />}</span>
+      <span
+        className="mt-1 grid h-10 w-10 place-items-center rounded-full text-[0.9rem] font-extrabold"
+        style={lead ? { background: "#fff", color: "#141414", boxShadow: `0 0 0 3px ${RED}` } : { background: "rgba(255,255,255,0.14)", color: "#fff" }}
+        aria-hidden="true"
+      >
+        {row.initial}
+      </span>
+      <span className={`mt-1.5 text-[0.8rem] ${lead ? "font-bold" : "text-white/80"}`}>{row.name}</span>
+      <span className="text-[0.75rem] tabular-nums text-white/70">
+        <span className={lead ? "font-bold text-white" : ""}>{words}</span> words
+      </span>
+      <span
+        className="mt-1.5 flex w-full items-start justify-center rounded-t-lg pt-1.5 text-[1.1rem] font-extrabold transition-[height] duration-[900ms] ease-out motion-reduce:transition-none"
+        style={{ height, background: lead ? RED : "rgba(255,255,255,0.14)" }}
+        aria-hidden="true"
+      >
+        {rank}
+      </span>
+    </li>
+  );
+}
+
 function LeaderboardScreen({ sample }: { sample: LearnSample }) {
   const lb = sample.leaderboard;
-  const top = Math.max(...lb.rows.map((r) => r.words));
+  const reduce = useReducedMotion();
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [run, setRun] = useState(false);
+  useEffect(() => {
+    if (inView) setRun(true);
+  }, [inView]);
+
+  const ranked = [...lb.rows].sort((x, y) => y.words - x.words);
+  const top = ranked[0].words;
+  const youIdx = ranked.findIndex((r) => r.name === "You");
+  const callout =
+    youIdx === 0
+      ? `You lead ${ranked[1].name} by ${ranked[0].words - ranked[1].words} words.`
+      : `${ranked[youIdx - 1].words - ranked[youIdx].words} words to pass ${ranked[youIdx - 1].name}.`;
+  // Podium order: 2nd, 1st, 3rd.
+  const podium = [ranked[1], ranked[0], ranked[2]].map((row) => ({ row, rank: ranked.indexOf(row) + 1 }));
+
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-8">
+    <div ref={ref} className="absolute inset-0 flex flex-col px-5 pb-6 pt-8">
       <div className="flex items-center justify-between">
         <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em]" style={{ color: RED }}>
           NetFLEXERS
@@ -278,32 +458,28 @@ function LeaderboardScreen({ sample }: { sample: LearnSample }) {
         <Sample />
       </div>
       <div className="flex flex-1 flex-col justify-center">
-        <p className="text-[1.45rem] font-extrabold leading-tight tracking-[-0.03em]">{lb.heading}</p>
-        <ol className="mt-5 space-y-3">
-          {lb.rows.map((r, k) => (
-            <li key={r.name} className="proto-in" style={{ animationDelay: `${k * 90}ms` }}>
-              <div className="flex items-baseline justify-between text-[0.92rem]">
-                <span className={k === 0 ? "font-bold" : "text-white/80"}>
-                  {k + 1}. {r.name}
-                </span>
-                <span className={k === 0 ? "font-bold" : "text-white/80"}>{r.words} words</span>
-              </div>
-              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-                <div className="h-full rounded-full" style={{ width: `${(r.words / top) * 100}%`, background: k === 0 ? RED : "rgba(255,255,255,0.55)" }} />
-              </div>
-            </li>
+        <div className="flex items-end justify-between gap-2">
+          <p className="text-[1.3rem] font-extrabold leading-tight tracking-[-0.03em]">{lb.heading}</p>
+          <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[0.62rem] font-semibold text-white/75">Resets in {lb.resetsIn}</span>
+        </div>
+
+        <ol className="mt-4 flex items-end justify-between" aria-label="Leaderboard">
+          {podium.map(({ row, rank }) => (
+            <PodiumColumn key={row.name} row={row} rank={rank} top={top} run={run} reduce={reduce} />
           ))}
         </ol>
-        <p className="mt-7 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white/60">Badges</p>
-        <ul className="mt-2.5 flex flex-wrap gap-2">
-          {lb.badges.map((b, k) => (
-            <li
-              key={b}
-              className="rounded-full border px-3 py-1.5 text-[0.8rem] font-bold"
-              style={k === 0 ? { borderColor: RED, color: "#fff" } : { borderColor: "rgba(255,255,255,0.35)", color: "rgba(255,255,255,0.85)" }}
-            >
-              {b}
-            </li>
+        <p className="sr-only">
+          {ranked.map((r, i) => `${i + 1}. ${r.name}, ${r.words} words.`).join(" ")}
+        </p>
+
+        <p className="mt-3 rounded-xl px-3 py-2 text-center text-[0.8rem] font-semibold" style={{ background: "rgba(229,9,20,0.16)", color: "#ff8a8f" }}>
+          {callout}
+        </p>
+
+        <p className="mt-5 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white/50">Badges</p>
+        <ul className="mt-2 flex justify-between">
+          {lb.badges.map((b) => (
+            <Medal key={b.name} {...b} />
           ))}
         </ul>
       </div>
@@ -313,10 +489,10 @@ function LeaderboardScreen({ sample }: { sample: LearnSample }) {
 
 const screens = [SubtitlesScreen, QuizScreen, NudgeScreen, LeaderboardScreen];
 const hints = [
-  "Turn learning on and off, and change how many words you know.",
+  "Watch the show play through. More words switch as you go, with their meanings.",
   "Answer, or skip. Three quick questions.",
   "Tap the button to start the show in the new language.",
-  "Your home's week, and the badges you've earned.",
+  "Your home's race this week, and the badges you're chasing.",
 ];
 
 export function LearnPrototype({ concept, sample }: { concept: Concept; sample: LearnSample }) {
@@ -337,7 +513,7 @@ export function LearnPrototype({ concept, sample }: { concept: Concept; sample: 
             id={`learn-tab-${i}`}
             aria-selected={i === active}
             aria-controls="learn-panel"
-            aria-label={`${i + 1}. ${r.phase}: ${r.name}`}
+            aria-label={`${r.phase}: ${r.name}`}
             onClick={() => setActive(i)}
             onKeyDown={(e) => {
               if (e.key === "ArrowRight") setActive((active + 1) % roadmap.length);
@@ -348,7 +524,7 @@ export function LearnPrototype({ concept, sample }: { concept: Concept; sample: 
               i === active ? "bg-ink text-white" : "text-steel hover:text-ink"
             }`}
           >
-            <span className={i === active ? "text-white/60" : "text-steel/70"}>{i + 1}</span> {r.phase}
+            {r.phase}
           </button>
         ))}
       </div>

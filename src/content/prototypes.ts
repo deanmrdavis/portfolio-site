@@ -84,28 +84,51 @@ export const netflixPlay: PlaySample = {
 
 export type LearnSample = {
   language: string;
+  // One stop per point in the show: a different line from a different episode, with
+  // more words switched as you know more. Switched words are in [brackets].
   subtitles: {
     wordsKnown: number;
     episode: number;
-    learning: string; // with [switched] words
-    original: string; // the same line fully in the viewer's language (draft)
+    learning: string;
+    newWords: { word: string; meaning: string }[]; // draft: meanings shown as words switch
   }[];
   quiz: {
     beforeEpisode: number;
     questions: { word: string; options: string[]; answer: number }[];
   };
   nudge: { label: string; line: string; button: string };
-  leaderboard: { heading: string; rows: { name: string; words: number }[]; badges: string[] };
+  leaderboard: {
+    heading: string;
+    rows: { name: string; initial: string; words: number }[];
+    resetsIn: string; // draft
+    badges: { name: string; earned: boolean; progress?: { have: number; need: number } }[];
+  };
 };
 
 export const netflixLearn: LearnSample = {
   language: "Spanish",
   subtitles: [
     // Lines from Dean's brief; the middle one also appears in concept.json.
-    // `original` (the English line shown with the toggle off) is draft.
-    { wordsKnown: 3, episode: 2, learning: "Can I get some [agua]?", original: "Can I get some water?" },
-    { wordsKnown: 25, episode: 9, learning: "[Gracias], I'll call you [mañana].", original: "Thanks, I'll call you tomorrow." },
-    { wordsKnown: 60, episode: 20, learning: "[Gracias, amigo. Nos vemos mañana.]", original: "Thanks, friend. See you tomorrow." },
+    // Draft: the newWords meanings (standard translations).
+    { wordsKnown: 3, episode: 2, learning: "Can I get some [agua]?", newWords: [{ word: "agua", meaning: "water" }] },
+    {
+      wordsKnown: 25,
+      episode: 9,
+      learning: "[Gracias], I'll call you [mañana].",
+      newWords: [
+        { word: "gracias", meaning: "thank you" },
+        { word: "mañana", meaning: "tomorrow" },
+      ],
+    },
+    {
+      wordsKnown: 60,
+      episode: 20,
+      learning: "[Gracias, amigo. Nos vemos mañana.]",
+      newWords: [
+        { word: "amigo", meaning: "friend" },
+        { word: "nos vemos", meaning: "see you" },
+      ],
+    },
   ],
   quiz: {
     beforeEpisode: 10,
@@ -124,13 +147,19 @@ export const netflixLearn: LearnSample = {
     button: "Watch with Spanish subtitles",
   },
   leaderboard: {
-    // From concept.json (roadmap mockup, marked sample there).
+    // Heading, names, weekly counts and the two earned badges: concept.json (marked sample there).
+    // Draft: resetsIn and the locked "100 words" badge, whose 60 matches the Phase 1 screen.
     heading: "This week at home",
     rows: [
-      { name: "You", words: 18 },
-      { name: "Alex", words: 12 },
-      { name: "Sam", words: 7 },
+      { name: "You", initial: "Y", words: 18 },
+      { name: "Alex", initial: "A", words: 12 },
+      { name: "Sam", initial: "S", words: 7 },
     ],
-    badges: ["50 words", "First show in Spanish"],
+    resetsIn: "2 days",
+    badges: [
+      { name: "50 words", earned: true },
+      { name: "First show in Spanish", earned: true },
+      { name: "100 words", earned: false, progress: { have: 60, need: 100 } },
+    ],
   },
 };
