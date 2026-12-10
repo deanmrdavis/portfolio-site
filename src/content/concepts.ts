@@ -90,8 +90,9 @@ const all: Concept[] = [
   {
     slug: "netflix-and-learn",
     // Image paths carry ?v=2 because /images/* is cached for a year; bump it when the one-pager changes.
-    // Unpublished: no post date yet. Remove draft and add postedOn when Dean sends the date.
-    draft: true,
+    // Published on the site 2026-12-09 at Dean's request, before the LinkedIn post.
+    // When it posts: add the link to linkedinPosts, and update postedOn if the date differs.
+    postedOn: "2026-12-09",
     prototype: "learn-story",
     company: "Netflix",
     title: "Netflix & Learn",

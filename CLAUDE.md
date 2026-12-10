@@ -91,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Netflix & Learn published at Dean's request (draft removed, `postedOn` 2026-12-09, ahead of the LinkedIn post): now the newest concept on `/concepts` and the homepage, next to Recap.
 - 2026-12-09: Shipped together: Netflix & Learn (hidden draft), company-grouped `/concepts`, "More from <company>", and the scalable homepage teaser (count on the button, "Also pitched" company line from 3+ companies). Teaser tested with 7 placeholder concepts across 4 companies, not committed.
 - 2026-12-09: `/concepts` grouped by company (helpers `conceptsByCompany`, `moreFromCompany` in `concepts.ts`); concept pages end with "More from <company>". Tiles inside a company section drop the repeated company line. Homepage unchanged (two newest). Tested with placeholder Nike and Spotify concepts that were not committed.
 - 2026-12-09: Netflix & Learn one-pager replaced with Dean's Phase 1-4 version (concept.json now also says Phase 1-4); image paths versioned `?v=2` to get past the one-year image cache.
@@ -118,7 +119,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
-- Netflix & Learn: when Dean sends the post date, set `postedOn`, add the LinkedIn link, remove `draft`. Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
+- Netflix & Learn: published on the site 2026-12-09 ahead of its LinkedIn post. When it posts, add the link to `linkedinPosts` (the button appears automatically) and update `postedOn` if the date differs. Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved. Its `sources` lists the same Carpenter & Pan 2022 URL twice under two labels; Dean to decide in the LinkedIn system.
 - Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.
 - Dean to confirm: Cloudflare Registrations shows auto-renew on for dean-davis.com, and Squarespace Billing has no active subscriptions (then optionally close the Squarespace account).
