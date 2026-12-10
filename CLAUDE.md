@@ -39,7 +39,7 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 ## Site map
 | Path | Content |
 |---|---|
-| `/` | Hero, Selected work (4 featured tiles: Nick, Calendar Cloud, Smart Planner, Project Ed; set in `featuredProjects` in `src/content/projects.ts`) + See all projects, Product concepts (two newest concept tiles, centered single tile until a second company exists) + See all concepts, How I work |
+| `/` | Hero, Selected work (4 featured tiles: Nick, Calendar Cloud, Smart Planner, Project Ed; set in `featuredProjects` in `src/content/projects.ts`) + See all projects, Product concepts: fixed-size teaser (two newest published concept tiles, centered single tile until there are two; from 3+ companies an "Also pitched:" line linking the other companies to their `/concepts` sections; button "See all N concepts" once there are 3+), How I work |
 | `/about` | My Story + photo |
 | `/projects` | All projects grid |
 | `/visionpro` | Apple Vision Pro: Project Ed (Gamma deck + Google Doc embeds) |
@@ -91,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: Shipped together: Netflix & Learn (hidden draft), company-grouped `/concepts`, "More from <company>", and the scalable homepage teaser (count on the button, "Also pitched" company line from 3+ companies). Teaser tested with 7 placeholder concepts across 4 companies, not committed.
 - 2026-12-09: `/concepts` grouped by company (helpers `conceptsByCompany`, `moreFromCompany` in `concepts.ts`); concept pages end with "More from <company>". Tiles inside a company section drop the repeated company line. Homepage unchanged (two newest). Tested with placeholder Nike and Spotify concepts that were not committed.
 - 2026-12-09: Netflix & Learn one-pager replaced with Dean's Phase 1-4 version (concept.json now also says Phase 1-4); image paths versioned `?v=2` to get past the one-year image cache.
 - 2026-12-09: Netflix & Learn added at `/concepts/netflix-and-learn` as a draft (no post date yet): new optional content fields, three-column Problem / User value / Business impact block, 2x2 roadmap, and a four-screen `learn-story` prototype (switching subtitles, pre-episode quiz, ready nudge, NetFLEXERS leaderboard). Hidden from `/concepts` and the homepage, noindex, until it posts. Recap page verified unchanged.

@@ -2,12 +2,17 @@ import Link from "next/link";
 import { home } from "@/content/site";
 import { featuredProjects } from "@/content/projects";
 import { ProjectTile } from "@/components/ProjectTile";
-import { concepts, conceptsIntro } from "@/content/concepts";
+import { concepts, conceptsByCompany, conceptsIntro } from "@/content/concepts";
 import { ConceptTile } from "@/components/ConceptTile";
 
 export default function Home() {
   // Two newest concepts, matching the Selected work grid. One tile centers until a second exists.
   const latestConcepts = concepts.slice(0, 2);
+  // Fixed-size teaser that scales: the count on the button and, from 3+ companies, a one-line
+  // list of the other companies (each linking to its section on /concepts) carry the growth.
+  const companyGroups = conceptsByCompany();
+  const shownCompanies = new Set(latestConcepts.map((c) => c.company));
+  const otherCompanies = companyGroups.length >= 3 ? companyGroups.filter((g) => !shownCompanies.has(g.company)) : [];
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
@@ -66,8 +71,23 @@ export default function Home() {
               <ConceptTile key={c.slug} concept={c} />
             ))}
           </div>
+          {otherCompanies.length > 0 && (
+            <p className="mt-8 text-center text-[0.95rem] text-steel">
+              Also pitched:{" "}
+              {otherCompanies.map((g, i) => (
+                <span key={g.id}>
+                  <Link href={`/concepts#${g.id}`} className="prose-link text-ink">
+                    {g.company}
+                  </Link>
+                  {i < otherCompanies.length - 1 ? ", " : ""}
+                </span>
+              ))}
+            </p>
+          )}
           <div className="mt-10 text-center">
-            <Link href="/concepts" className="btn btn-secondary">See all concepts</Link>
+            <Link href="/concepts" className="btn btn-secondary">
+              {concepts.length > 2 ? `See all ${concepts.length} concepts` : "See all concepts"}
+            </Link>
           </div>
         </section>
       )}
