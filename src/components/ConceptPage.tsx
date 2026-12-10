@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Concept } from "@/content/types";
-import { concepts, formatPostedOn } from "@/content/concepts";
+import { formatPostedOn, moreFromCompany } from "@/content/concepts";
+import { ConceptTile } from "./ConceptTile";
 import { OnePagerViewer } from "./OnePagerViewer";
 import { ConceptPrototype } from "./ConceptPrototype";
 
@@ -25,8 +26,7 @@ function LinkedInButtons({ concept, className = "" }: { concept: Concept; classN
 }
 
 export function ConceptPage({ concept: c }: { concept: Concept }) {
-  const idx = concepts.findIndex((x) => x.slug === c.slug);
-  const next = concepts.length > 1 ? concepts[(idx + 1) % concepts.length] : null;
+  const more = moreFromCompany(c);
 
   const sections: { id: string; title: string; body: React.ReactNode }[] = [];
   const hasPrototype = c.prototype === "learn-story" || Boolean(c.prototype && c.sampleData?.items.length);
@@ -254,12 +254,20 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       </div>
 
       <div className="mx-auto mt-28 max-w-6xl px-6">
-        {next ? (
-          <Link href={`/concepts/${next.slug}`} className="group block rounded-[28px] bg-mist px-8 py-14 text-center transition-colors hover:bg-[#ececef]">
-            <span className="text-[0.9rem] text-steel">Next concept</span>
-            <span className="display mt-2 block text-[clamp(1.75rem,3.5vw,2.5rem)]">{next.title}</span>
-            <span className="mt-3 block text-steel">{next.tagline}</span>
-          </Link>
+        {more.length > 0 ? (
+          <section aria-labelledby="more-from">
+            <h2 id="more-from" className="display text-center text-[clamp(1.75rem,3vw,2.25rem)]">
+              More from {c.company}
+            </h2>
+            <div className={`mt-10 grid gap-5 ${more.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-xl"}`}>
+              {more.slice(0, 2).map((m) => (
+                <ConceptTile key={m.slug} concept={m} headingLevel={3} showCompany={false} />
+              ))}
+            </div>
+            <div className="mt-10 text-center">
+              <Link href="/concepts" className="btn btn-secondary">See all concepts</Link>
+            </div>
+          </section>
         ) : (
           <Link href="/concepts" className="group block rounded-[28px] bg-mist px-8 py-14 text-center transition-colors hover:bg-[#ececef]">
             <span className="text-[0.9rem] text-steel">One a week</span>

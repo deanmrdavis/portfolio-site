@@ -3,7 +3,18 @@ import type { Concept } from "@/content/types";
 
 // Same product-tile language as ProjectTile: gray panel, centered copy,
 // black pill button, the one-pager rising from the bottom edge.
-export function ConceptTile({ concept, size = "md", headingLevel = 3 }: { concept: Concept; size?: "md" | "lg"; headingLevel?: 2 | 3 }) {
+export function ConceptTile({
+  concept,
+  size = "md",
+  headingLevel = 3,
+  showCompany = true,
+}: {
+  concept: Concept;
+  size?: "md" | "lg";
+  headingLevel?: 2 | 3;
+  // Off inside a company section, where the heading already names the company.
+  showCompany?: boolean;
+}) {
   const H = headingLevel === 2 ? "h2" : "h3";
   const lg = size === "lg";
   const cover = concept.onePagers[0];
@@ -11,7 +22,7 @@ export function ConceptTile({ concept, size = "md", headingLevel = 3 }: { concep
   return (
     <article className="group flex flex-col overflow-hidden rounded-[28px] bg-mist text-center">
       <div className={`px-8 ${lg ? "pt-16 sm:pt-20" : "pt-12"}`}>
-        <p className="text-[0.85rem] text-steel">{concept.company}</p>
+        {showCompany && <p className="text-[0.85rem] text-steel">{concept.company}</p>}
         <H className={`display mt-2 ${lg ? "text-[clamp(2rem,4.5vw,3.25rem)]" : "text-[clamp(1.75rem,3vw,2.25rem)]"}`}>
           {concept.title}
         </H>

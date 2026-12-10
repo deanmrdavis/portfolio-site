@@ -184,3 +184,32 @@ export const getConcept = (slug: string) => allConcepts.find((c) => c.slug === s
 
 export const formatPostedOn = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+// ---------------------------------------------------------------------------
+// Grouping by company. Uses the `company` field every package already has.
+
+export type CompanyGroup = { company: string; id: string; concepts: Concept[]; when: string };
+
+const monthYear = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+
+export const companyId = (company: string) =>
+  `company-${company.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+
+// Published concepts grouped by company: newest company first, newest concept first within each.
+export const conceptsByCompany = (list: Concept[] = concepts): CompanyGroup[] => {
+  const groups = new Map<string, Concept[]>();
+  for (const c of list) groups.set(c.company, [...(groups.get(c.company) ?? []), c]);
+  return [...groups.entries()]
+    .map(([company, cs]) => {
+      const dates = cs.map((c) => c.postedOn!).sort();
+      const first = monthYear(dates[0]);
+      const last = monthYear(dates[dates.length - 1]);
+      return { company, id: companyId(company), concepts: cs, when: first === last ? last : `${first} to ${last}` };
+    })
+    .sort((a, b) => b.concepts[0].postedOn!.localeCompare(a.concepts[0].postedOn!));
+};
+
+// Other published concepts from the same company, newest first.
+export const moreFromCompany = (concept: Concept) =>
+  concepts.filter((c) => c.company === concept.company && c.slug !== concept.slug);

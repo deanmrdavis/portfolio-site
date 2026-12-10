@@ -47,8 +47,8 @@ The site should read as **elegant and product-minded, in the spirit of Apple, Ni
 | `/calendarcloud` | Calendar Cloud case study + walkthrough video |
 | `/smartplanner` | Smart Planner case study + walkthrough video |
 | `/nick` | Nick case study (beta, no outcome metrics yet); first on the homepage and /projects |
-| `/concepts` | Product Concepts index: weekly product pitches to companies Dean would love to work for, newest first |
-| `/concepts/<slug>` | One concept: one-pager hero (focus toggle when there are several), sample data strip, problem, what the company has, Now/Next/Later roadmap, what I wouldn't build, why they should care, sources, LinkedIn post links. Content in `src/content/concepts.ts` |
+| `/concepts` | Product Concepts index, grouped by company (`company` field): newest company first, newest concept first within it, heading plus "N concepts · Month Year". Company jump chips appear at 3+ companies. Concept URLs stay `/concepts/<slug>` |
+| `/concepts/<slug>` | One concept: one-pager hero (focus toggle when there are several), sample data strip, problem, what the company has, Now/Next/Later roadmap, what I wouldn't build, why they should care, sources, LinkedIn post links, then "More from <company>" (other published concepts from that company) or an "All product concepts" card. Content in `src/content/concepts.ts` |
 | `/certifications` | 7 certificates (old URL `/projects-1` redirects) |
 | `/contact` | Netlify form + email + LinkedIn |
 
@@ -91,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-09: `/concepts` grouped by company (helpers `conceptsByCompany`, `moreFromCompany` in `concepts.ts`); concept pages end with "More from <company>". Tiles inside a company section drop the repeated company line. Homepage unchanged (two newest). Tested with placeholder Nike and Spotify concepts that were not committed.
 - 2026-12-09: Netflix & Learn one-pager replaced with Dean's Phase 1-4 version (concept.json now also says Phase 1-4); image paths versioned `?v=2` to get past the one-year image cache.
 - 2026-12-09: Netflix & Learn added at `/concepts/netflix-and-learn` as a draft (no post date yet): new optional content fields, three-column Problem / User value / Business impact block, 2x2 roadmap, and a four-screen `learn-story` prototype (switching subtitles, pre-episode quiz, ready nudge, NetFLEXERS leaderboard). Hidden from `/concepts` and the homepage, noindex, until it posts. Recap page verified unchanged.
 - 2026-12-09: Homepage Product concepts section now mirrors Selected work: centered heading and line, the two newest concept tiles (one centered tile until a second company concept exists), "See all concepts" centered below. Previously a split layout whose button came before the tile on phones.
