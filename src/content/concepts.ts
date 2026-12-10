@@ -90,15 +90,15 @@ const all: Concept[] = [
   {
     slug: "netflix-and-learn",
     // Image paths carry ?v=2 because /images/* is cached for a year; bump it when the one-pager changes.
-    // Published on the site 2026-12-09 at Dean's request, before the LinkedIn post.
-    // When it posts: add the link to linkedinPosts, and update postedOn if the date differs.
-    postedOn: "2026-12-09",
+    postedOn: "2026-12-10",
     prototype: "learn-story",
     company: "Netflix",
     title: "Netflix & Learn",
     tagline: "Learn a new language from the shows you already watch.",
     summary: "Subtitles that switch into the language you're learning, one known word at a time, in any language a show has subtitles in.",
-    linkedinPosts: [],
+    linkedinPosts: [
+      { label: "Netflix & Learn on LinkedIn", url: "https://www.linkedin.com/feed/update/urn:li:activity:7536859015792918529/" },
+    ],
     disclaimer: "A concept by Dean Davis. Not a real Netflix feature. Not affiliated with Netflix. The scene and dialogue are illustrative.",
     onePagers: [
       {
@@ -169,7 +169,6 @@ const all: Concept[] = [
       { label: "Carpenter & Pan 2022, Nature Reviews Psychology", url: "https://www.nature.com/articles/s44159-022-00089-1" },
       { label: "Netflix Help: language availability by title", url: "https://help.netflix.com/en-us/node/101798" },
       { label: "Netflix partner help: dub captions", url: "https://backlothelp.netflix.com/hc/en-us/articles/217350977" },
-      { label: "Carpenter & Pan 2022, retrieval and spacing", url: "https://www.nature.com/articles/s44159-022-00089-1" },
     ],
     taglineIdea: "Are you still learning?",
   },
