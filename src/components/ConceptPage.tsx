@@ -25,11 +25,40 @@ function LinkedInButtons({ concept, className = "" }: { concept: Concept; classN
   );
 }
 
+// Audience pill. The concept's filledAudience is the filled (black) pill, the rest are
+// outlined, so pills on roadmap cards match the "Who it's for" row. On an inverted (black)
+// card the colors flip.
+function Pill({ name, filled, onDark = false }: { name: string; filled: boolean; onDark?: boolean }) {
+  const look = onDark
+    ? filled
+      ? "bg-white text-ink"
+      : "text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.9)]"
+    : filled
+      ? "bg-ink text-white"
+      : "text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)]";
+  return (
+    <span className={`inline-flex items-center rounded-full px-3 py-[0.2rem] text-[0.82rem] font-medium tracking-[-0.01em] ${look}`}>
+      {name}
+    </span>
+  );
+}
+
+function ForPills({ names, filled, onDark = false }: { names: string[]; filled?: string; onDark?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className={`mr-1 text-[0.75rem] font-semibold uppercase tracking-[0.06em] ${onDark ? "text-white/60" : "text-steel"}`}>For</span>
+      {names.map((n) => (
+        <Pill key={n} name={n} filled={n === filled} onDark={onDark} />
+      ))}
+    </div>
+  );
+}
+
 export function ConceptPage({ concept: c }: { concept: Concept }) {
   const more = moreFromCompany(c);
 
   const sections: { id: string; title: string; body: React.ReactNode }[] = [];
-  const hasPrototype = c.prototype === "learn-story" || Boolean(c.prototype && c.sampleData?.items.length);
+  const hasPrototype = c.prototype === "learn-story" || c.prototype === "uber-events-story" || Boolean(c.prototype && c.sampleData?.items.length);
   // Problem / User value / Business impact render as one three-column block near the top.
   const triple = [
     { label: "Problem", text: c.problem },
@@ -67,11 +96,36 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       id: "roadmap",
       title: "The roadmap",
       body: (
+        <>
+        {c.roadmapIntro && <p className="-mt-3 mb-7 max-w-[66ch] text-[1.0625rem] leading-[1.6] text-steel">{c.roadmapIntro}</p>}
         <ol className={`grid gap-4 ${roadmapCols}`}>
           {c.roadmap.map((r, i) => (
-            <li key={`${r.phase}-${i}`} className="rounded-3xl bg-mist p-7">
-              <p className="text-[0.85rem] text-steel">{r.phase}</p>
+            <li key={`${r.phase}-${i}`} className={`rounded-3xl ${r.highlight ? "bg-ink text-white" : "bg-mist"} p-7`}>
+              <p className={`text-[0.85rem] ${r.highlight ? "text-white/60" : "text-steel"}`}>{r.phase}</p>
               <h3 className="display-md mt-1 text-[1.35rem]">{r.name}</h3>
+              {r.for?.length ? (
+                <div className="mt-4">
+                  <ForPills names={r.for} filled={c.filledAudience} onDark={r.highlight} />
+                </div>
+              ) : null}
+              {r.screens?.length ? (
+                <ol
+                  aria-label={`Example screens for ${r.name}`}
+                  className={`mt-5 divide-y rounded-2xl px-4 ${r.highlight ? "divide-white/15 bg-white/10" : "divide-line bg-white"}`}
+                >
+                  {r.screens.map((sc, j) => (
+                    <li key={sc.caption} className="flex items-baseline gap-3 py-2.5 text-[0.9rem] font-medium tracking-[-0.01em]">
+                      <span aria-hidden="true" className={`w-3 shrink-0 text-[0.8rem] font-semibold ${r.highlight ? "text-white/60" : "text-steel"}`}>
+                        {j + 1}
+                      </span>
+                      <span>
+                        {sc.caption}
+                        <span className="sr-only">. Example screen: {sc.mockup}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               <dl className="mt-5 space-y-4 text-[0.98rem] leading-[1.55]">
                 {[
                   ["Build", r.build],
@@ -80,7 +134,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
                   ["How I'd know", r.howIdKnow],
                 ].map(([label, text]) => (
                   <div key={label}>
-                    <dt className="text-[0.8rem] font-semibold uppercase tracking-[0.04em] text-steel">{label}</dt>
+                    <dt className={`text-[0.8rem] font-semibold uppercase tracking-[0.04em] ${r.highlight ? "text-white/60" : "text-steel"}`}>{label}</dt>
                     <dd className="mt-1">{text}</dd>
                   </div>
                 ))}
@@ -88,6 +142,27 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             </li>
           ))}
         </ol>
+        </>
+      ),
+    });
+
+  if (c.afterLaunch?.length)
+    sections.push({
+      id: "after-launch",
+      title: "After launch",
+      body: (
+        <ul className="grid gap-4 md:grid-cols-3">
+          {c.afterLaunch.map((a) => (
+            <li key={a.name} className="rounded-3xl p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
+              <h3 className="display-md text-[1.1rem]">{a.name}</h3>
+              <div className="mt-3">
+                <ForPills names={a.for} filled={c.filledAudience} />
+              </div>
+              <p className="mt-4 text-[0.95rem] leading-[1.55]">{a.text}</p>
+              <p className="mt-2 text-[0.9rem] leading-[1.5] text-steel">{a.why}</p>
+            </li>
+          ))}
+        </ul>
       ),
     });
 
@@ -187,6 +262,20 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             <p className="display-md mt-4 text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.35]">{c.howItWorks}</p>
           </section>
         )}
+
+        {c.audiences?.length ? (
+          <section aria-labelledby="who-its-for" className="mt-16">
+            <h2 id="who-its-for" className="text-center text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">Who it&apos;s for</h2>
+            <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              {c.audiences.map((a) => (
+                <li key={a.name} className="rounded-3xl bg-mist p-7">
+                  <Pill name={a.name} filled={a.name === c.filledAudience} />
+                  <p className="mt-3 text-[1.02rem] leading-[1.6]">{a.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {showTriple && (
           <section aria-label="Problem, user value and business impact" className="mt-16">

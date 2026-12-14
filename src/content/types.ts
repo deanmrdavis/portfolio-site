@@ -46,7 +46,15 @@ export type ConceptOnePager = {
   image: string; // 1280px webp for tiles and the hero
   full: string; // full-size webp for the click-to-open view
   og: string; // 1200x630 jpg crop for link previews
+  // Optional PDF of the one-pager, linked as "Download the one-pager (PDF)".
+  pdf?: string;
 };
+
+// A screen in a roadmap card's example strip. The caption shows on the card; the mockup
+// text is used only as accessible description and by the prototype.
+export type ConceptScreen = { caption: string; mockup: string };
+
+export type ConceptAudience = { name: string; description: string };
 
 export type ConceptRoadmapPhase = {
   phase: string;
@@ -58,7 +66,14 @@ export type ConceptRoadmapPhase = {
   // Short description of the feature's example screen. Used as the prototype screen's
   // accessible description, never as visible body copy.
   mockup?: string;
+  // Audience names this card is for, shown as pills matching the "Who it's for" row.
+  for?: string[];
+  // Inverted (black) card.
+  highlight?: boolean;
+  screens?: ConceptScreen[];
 };
+
+export type ConceptAfterLaunch = { name: string; for: string[]; text: string; why: string };
 
 export type Concept = {
   slug: string;
@@ -83,11 +98,16 @@ export type Concept = {
   taglineIdea?: string; // kept for reference, not rendered
   alreadyHas?: { label: string; text: string }[];
   sampleData?: { note: string; items: { label: string; value: string; detail?: string }[] };
+  audiences?: ConceptAudience[]; // "Who it's for" row under How it works
+  // Site-only styling: audience name whose pill is filled (black). The rest are outlined.
+  filledAudience?: string;
+  roadmapIntro?: string; // shown under the roadmap heading
   roadmap?: ConceptRoadmapPhase[];
+  afterLaunch?: ConceptAfterLaunch[]; // smaller "After launch" row after the roadmap
   wouldntBuild?: string[];
   whyTheyShouldCare?: string;
   sources?: { label: string; url: string }[];
   // Site-only, not from concept.json: show a tap-through prototype built from sampleData
   // in place of the sample data strip. Used for selected concepts, not every week.
-  prototype?: "recap-story" | "learn-story";
+  prototype?: "recap-story" | "learn-story" | "uber-events-story";
 };

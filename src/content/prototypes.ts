@@ -163,3 +163,110 @@ export const netflixLearn: LearnSample = {
     ],
   },
 };
+
+// ---------------------------------------------------------------------------
+// Uber Events ("uber-events-story" prototype). DRAFT for Dean's review (2026-12-14).
+// One sample event, Leo's jam session, seen from all three sides. Every name, time,
+// distance and count is sample and labelled as such on screen.
+// Most of this text is already in concept.json (roadmap[].screens[].mockup). Lines
+// marked NEW are not, and need Dean's approval before they go live; once approved,
+// mirror them into concept.json in the LinkedIn system.
+
+export type UberEventsSample = {
+  tabs: [string, string, string]; // NEW (from Dean's brief, not concept.json)
+  hints: [string, string, string]; // NEW: one line under the phone per tab
+  sampleChip: string; // NEW
+  back: string; // NEW: back link on the crew and solo screens
+  find: {
+    heading: string;
+    events: { title: string; when: string; where: string; tappable?: boolean }[];
+    event: { title: string; meta: string; host: string; ride: string; cta: string };
+    going: { heading: string; pickupLabel: string; pickup: string; homeLabel: string; home: string };
+  };
+  host: {
+    post: { heading: string; title: string; when: string; categories: string[]; selected: string; cta: string }; // categories: NEW (from the one-pager image)
+    reach: { heading: string; rows: { label: string; value: string }[]; note: string }; // row labels: NEW (from the one-pager image)
+    event: { heading: string; going: string; goingLabel: string; riding: string; ridingLabel: string; plan: string }; // number labels split from the mockup
+  };
+  together: {
+    choose: { heading: string; options: { key: "crew" | "solo"; title: string; detail: string }[] };
+    crew: { names: string; detail: string; cta: string; done: string }; // done: NEW
+    solo: {
+      heading: string;
+      people: { initial: string; name: string }[];
+      shared: string;
+      verified: string;
+      toggle: string;
+      cta: string;
+      done: string; // NEW
+    };
+  };
+};
+
+export const uberEvents: UberEventsSample = {
+  tabs: ["Rider: find it", "Host: post it", "Rider: get there together"],
+  hints: [
+    "Tap the jam session, then Go.",
+    "Post the event, then see who it reaches and who's going.",
+    "Pick With friends or Solo. Try both.",
+  ],
+  sampleChip: "Sample",
+  back: "Back",
+  find: {
+    heading: "Events near you",
+    events: [
+      { title: "Avengers: Doomsday", when: "Fri 7pm", where: "Theater" },
+      { title: "Happy hour", when: "Today 5pm", where: "Bar" },
+      { title: "Jam session in the park", when: "Sat 4pm", where: "Free", tappable: true },
+    ],
+    event: {
+      title: "Jam session in the park",
+      meta: "Sat 4pm · 0.8 mi · Free",
+      host: "Hosted by Leo · 18 going",
+      ride: "Includes your ride there and back.",
+      cta: "Go",
+    },
+    going: { heading: "You're going", pickupLabel: "Pickup", pickup: "3:45pm", homeLabel: "Home", home: "When you tap" },
+  },
+  host: {
+    post: {
+      heading: "Post an event",
+      title: "Jam session in the park",
+      when: "Sat · 4pm · Free",
+      categories: ["Movies", "Music"],
+      selected: "Music",
+      cta: "Post",
+    },
+    reach: {
+      heading: "Who sees it",
+      rows: [
+        { label: "Where", value: "Within 2 mi" },
+        { label: "Likes", value: "Music" },
+      ],
+      note: "Shown in Events to people who match.",
+    },
+    event: { heading: "Your event", going: "18", goingLabel: "going", riding: "11", ridingLabel: "riding with Uber", plan: "Local host plan · monthly" },
+  },
+  together: {
+    choose: {
+      heading: "How are you going?",
+      options: [
+        { key: "crew", title: "With friends", detail: "Invite your crew" },
+        { key: "solo", title: "Solo", detail: "Ride with others going" },
+      ],
+    },
+    crew: { names: "Alex and Sam are in", detail: "One car, 3 pickups", cta: "Book group ride", done: "Group ride booked (sample)" },
+    solo: {
+      heading: "Also going solo",
+      people: [
+        { initial: "M", name: "Maya" },
+        { initial: "J", name: "Jordan" },
+      ],
+      shared: "You all like live music",
+      verified: "Verified riders",
+      toggle: "Ride with women",
+      cta: "Ride together",
+      done: "Ride booked (sample)",
+    },
+  },
+};

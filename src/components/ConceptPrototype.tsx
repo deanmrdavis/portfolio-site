@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import type { Concept } from "@/content/types";
-import { netflixCommunity, netflixPlay, netflixLearn } from "@/content/prototypes";
+import { netflixCommunity, netflixPlay, netflixLearn, uberEvents } from "@/content/prototypes";
 import { RecapPrototype } from "./RecapPrototype";
 import { CommunityPrototype } from "./CommunityPrototype";
 import { PlayPrototype } from "./PlayPrototype";
 import { LearnPrototype } from "./LearnPrototype";
+import { UberEventsPrototype } from "./UberEventsPrototype";
 
 // Sample content for "learn-story" prototypes, by slug.
 const learnSamples = { "netflix-and-learn": netflixLearn } as Record<string, typeof netflixLearn>;
@@ -17,7 +18,14 @@ const extras: Record<string, { community?: typeof netflixCommunity; play?: typeo
   "netflix-recap": { community: netflixCommunity, play: netflixPlay },
 };
 
+// Sample content for "uber-events-story" prototypes, by slug.
+const uberSamples = { "uber-events": uberEvents } as Record<string, typeof uberEvents>;
+
 export function ConceptPrototype({ concept }: { concept: Concept }) {
+  if (concept.prototype === "uber-events-story") {
+    const sample = uberSamples[concept.slug];
+    return sample ? <UberEventsPrototype concept={concept} sample={sample} /> : null;
+  }
   if (concept.prototype === "learn-story") {
     const sample = learnSamples[concept.slug];
     return sample ? <LearnPrototype concept={concept} sample={sample} /> : null;

@@ -58,6 +58,13 @@ export function OnePagerViewer({ onePagers, title }: { onePagers: ConceptOnePage
           />
         </button>
         <p className="mt-5 text-center text-[0.85rem] text-steel">Open full size</p>
+        {current.pdf && (
+          <p className="mt-2 text-center text-[0.85rem]">
+            <a href={current.pdf} download className="text-steel underline underline-offset-4 hover:text-ink">
+              Download the one-pager (PDF)
+            </a>
+          </p>
+        )}
       </div>
 
       <dialog
