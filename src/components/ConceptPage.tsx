@@ -4,6 +4,7 @@ import { formatPostedOn, moreFromCompany } from "@/content/concepts";
 import { ConceptTile } from "./ConceptTile";
 import { OnePagerViewer } from "./OnePagerViewer";
 import { ConceptPrototype } from "./ConceptPrototype";
+import { ScreenLinks } from "./ScreenLinks";
 
 function LinkedInButtons({ concept, className = "" }: { concept: Concept; className?: string }) {
   if (!concept.linkedinPosts.length) return null;
@@ -91,8 +92,15 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       ),
     });
 
+  // Concepts whose roadmap cards carry audience pills or example screens (Uber Events) show
+  // the roadmap and After launch full width under the prototype, outside the side-nav column,
+  // so three cards have room. Recap and Netflix & Learn keep the column layout.
+  const wide = Boolean(c.roadmap?.some((r) => r.for?.length || r.screens?.length));
+  const wideSections: { id: string; title: string; body: React.ReactNode }[] = [];
+  const place = (sec: { id: string; title: string; body: React.ReactNode }) => (wide ? wideSections : sections).push(sec);
+
   if (c.roadmap?.length)
-    sections.push({
+    place({
       id: "roadmap",
       title: "The roadmap",
       body: (
@@ -108,24 +116,6 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
                   <ForPills names={r.for} filled={c.filledAudience} onDark={r.highlight} />
                 </div>
               ) : null}
-              {r.screens?.length ? (
-                <ol
-                  aria-label={`Example screens for ${r.name}`}
-                  className={`mt-5 divide-y rounded-2xl px-4 ${r.highlight ? "divide-white/15 bg-white/10" : "divide-line bg-white"}`}
-                >
-                  {r.screens.map((sc, j) => (
-                    <li key={sc.caption} className="flex items-baseline gap-3 py-2.5 text-[0.9rem] font-medium tracking-[-0.01em]">
-                      <span aria-hidden="true" className={`w-3 shrink-0 text-[0.8rem] font-semibold ${r.highlight ? "text-white/60" : "text-steel"}`}>
-                        {j + 1}
-                      </span>
-                      <span>
-                        {sc.caption}
-                        <span className="sr-only">. Example screen: {sc.mockup}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
               <dl className="mt-5 space-y-4 text-[0.98rem] leading-[1.55]">
                 {[
                   ["Build", r.build],
@@ -139,6 +129,14 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
                   </div>
                 ))}
               </dl>
+              {r.screens?.length ? (
+                <div className="mt-6">
+                  <p className={`text-[0.8rem] font-semibold uppercase tracking-[0.04em] ${r.highlight ? "text-white/60" : "text-steel"}`}>
+                    Example screens
+                  </p>
+                  <ScreenLinks screens={r.screens} tab={i} dark={r.highlight} label={r.name} />
+                </div>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -147,7 +145,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
     });
 
   if (c.afterLaunch?.length)
-    sections.push({
+    place({
       id: "after-launch",
       title: "After launch",
       body: (
@@ -317,6 +315,13 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             </dl>
           </section>
         ) : null}
+
+        {wideSections.map((s) => (
+          <section key={s.id} id={s.id} className="mt-24 scroll-mt-24">
+            <h2 className="display mb-7 text-[clamp(1.75rem,3vw,2.25rem)]">{s.title}</h2>
+            {s.body}
+          </section>
+        ))}
       </div>
 
       <div className="mx-auto mt-20 grid max-w-6xl gap-10 px-6 lg:grid-cols-12">

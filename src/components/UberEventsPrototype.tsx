@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Concept } from "@/content/types";
 import type { UberEventsSample } from "@/content/prototypes";
 import { phoneFrameClass } from "./Phone";
+import { SHOW_SCREEN_EVENT } from "./ScreenLinks";
 
 // Uber Events ("uber-events-story"): one sample event followed from all three sides.
 // Three tabs, one per launch card, each stepping through that card's three screens.
@@ -338,6 +339,17 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
     const r = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(r);
   }, [tab, step]);
+
+  // Roadmap card "Example screens" links open a given tab and screen here.
+  useEffect(() => {
+    const show = (e: Event) => {
+      const { tab: t, step: n } = (e as CustomEvent<{ tab: number; step: number }>).detail;
+      setTab(t);
+      setStep(n);
+    };
+    window.addEventListener(SHOW_SCREEN_EVENT, show);
+    return () => window.removeEventListener(SHOW_SCREEN_EVENT, show);
+  }, []);
 
   if (roadmap.length < 3 || !phase) return null;
 
