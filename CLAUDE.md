@@ -91,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-15: Uber Events published at Dean's request (draft removed, `postedOn` 2026-12-15) as the LinkedIn post goes out: now the newest concept on `/concepts` and the homepage. LinkedIn post link still to add.
 - 2026-12-14: Uber Events roadmap fix at Dean's request: when roadmap cards use `for` or `screens`, the roadmap and After launch render full width under the prototype (outside the side-nav column), and `screens` show at the bottom of each card under "Example screens" as links that open that tab and screen in the prototype (`ScreenLinks.tsx`, `concept-prototype:show` event). Recap and Netflix & Learn unchanged.
 - 2026-12-14: Uber Events added at `/concepts/uber-events` as a draft (postedOn null; goes live when Dean sends the Dec 15 post date and link, then becomes the newest tile). New optional fields: `audiences` ("Who it's for" row; `filledAudience` is a site-only flag for the filled pill), `roadmapIntro`, `roadmap[].for` / `highlight` / `screens` (numbered caption strip, mockup text as screen-reader text only), `afterLaunch`, and `onePagers[].pdf` ("Download the one-pager (PDF)"). New `uber-events-story` prototype (`UberEventsPrototype.tsx`): three tabs following Leo's jam session (Rider: find it, Host: post it, Rider: get there together, with crew and solo branches); draft sample text in `src/content/prototypes.ts` (`uberEvents`) awaiting Dean's review. Recap, Netflix & Learn, `/concepts` and the homepage verified byte-identical in rendered HTML.
 - 2026-12-10: Netflix & Learn posted on LinkedIn. Synced from its updated package: `postedOn` 2026-12-10, "Read the LinkedIn post" link, duplicate Carpenter & Pan source removed.
@@ -123,7 +124,7 @@ Append a dated line here whenever a milestone lands.
 - 2026-11-12: v3: full restyle to the Apple/Nike/Google/Kith direction above.
 
 ## Open items
-- Uber Events: draft prototype text in `src/content/prototypes.ts` (`uberEvents`: tab names, hints, Sample chip, Back, Movies/Music category chips, "Where"/"Likes" labels, "booked (sample)" confirmations) to approve, then mirror into its `concept.json`. On Dean's post date: set `postedOn`, add `linkedinPosts`, remove `draft`.
+- Uber Events: draft prototype text in `src/content/prototypes.ts` (`uberEvents`: tab names, hints, Sample chip, Back, Movies/Music category chips, "Where"/"Likes" labels, "booked (sample)" confirmations) to approve, then mirror into its `concept.json`. Published 2026-12-15; add the LinkedIn post to `linkedinPosts` when Dean sends the link.
 - Netflix & Learn: Draft prototype sample content (word meanings, quiz questions 2 and 3, leaderboard reset countdown, locked "100 words" badge) to mirror into its `concept.json` once approved.
 - Mirror the Community and Play sample content from `src/content/prototypes.ts` into Netflix Recap's `concept.json` in the LinkedIn system (Dean, ideally with the Dec 11 Community post), so all three sources match.
 - Zellerfeld: pulled from the site at Dean's request (2026-11-12) because it isn't fully built. Content kept in `src/content/drafts.ts`; revisit later.

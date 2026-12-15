@@ -172,14 +172,14 @@ const all: Concept[] = [
     ],
     taglineIdea: "Are you still learning?",
   },
-  // Not posted yet (postedOn is null in concept.json): draft until Dean sends the post date and link.
+  // Published 2026-12-15 at Dean's request, as the LinkedIn post goes out. Add the post to linkedinPosts once he sends the link.
   {
     "slug": "uber-events",
     "company": "Uber",
     "title": "Uber Events",
     "tagline": "What if Uber gave you a reason to go out, and someone to go with?",
     "summary": "Hosts post what's going on near you. Go with your crew in one car, or go solo and meet people on the ride there. Uber gets everyone there and back.",
-    "draft": true,
+    "postedOn": "2026-12-15",
     "prototype": "uber-events-story",
     "linkedinPosts": [],
     "disclaimer": "A concept by Dean Davis. Not a real Uber feature. Not affiliated with Uber. Names, places and numbers on the example screens are illustrative.",
