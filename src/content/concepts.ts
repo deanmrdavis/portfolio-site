@@ -172,7 +172,7 @@ const all: Concept[] = [
     ],
     taglineIdea: "Are you still learning?",
   },
-  // Published 2026-12-15 at Dean's request, as the LinkedIn post goes out. Add the post to linkedinPosts once he sends the link.
+  // Posted on LinkedIn 2026-12-15.
   {
     "slug": "uber-events",
     "company": "Uber",
@@ -181,7 +181,9 @@ const all: Concept[] = [
     "summary": "Hosts post what's going on near you. Go with your crew in one car, or go solo and meet people on the ride there. Uber gets everyone there and back.",
     "postedOn": "2026-12-15",
     "prototype": "uber-events-story",
-    "linkedinPosts": [],
+    "linkedinPosts": [
+      { "label": "Uber Events on LinkedIn", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538660962141159424/" }
+    ],
     "disclaimer": "A concept by Dean Davis. Not a real Uber feature. Not affiliated with Uber. Names, places and numbers on the example screens are illustrative.",
     "onePagers": [
       {
