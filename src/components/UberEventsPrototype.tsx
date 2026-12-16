@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Concept } from "@/content/types";
 import type { UberArt, UberEventsSample } from "@/content/prototypes";
-import { PhoneFit, phoneFrameClass } from "./Phone";
+import { HomeIndicator, PrototypeStage, StatusBar } from "./PrototypeStage";
 import { SHOW_SCREEN_EVENT } from "./ScreenLinks";
 
 // Uber Events ("uber-events-story"), redesigned 2026-12-16.
@@ -21,44 +21,6 @@ type Go = (step: number) => void;
 type ScreenProps = { s: UberEventsSample; go: Go };
 
 // ---- Phone chrome -----------------------------------------------------------
-
-function StatusBar({ label, light = false }: { label: string; light?: boolean }) {
-  const ink = light ? "#fff" : "#000";
-  return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex h-[2.3rem] items-center justify-between px-[1.05rem] pt-[0.15rem]">
-      <span
-        className={`rounded-full px-[0.4rem] py-[0.08rem] text-[0.48rem] font-semibold uppercase tracking-[0.12em] ${
-          light ? "bg-black/30 text-white" : "bg-white/90 text-[#5e5e5e] shadow-[0_0_0_0.06rem_#e3e3e3]"
-        }`}
-      >
-        {label}
-      </span>
-      <span aria-hidden="true" className="absolute left-1/2 top-[0.42rem] h-[1.1rem] w-[4.3rem] -translate-x-1/2 rounded-full bg-black" />
-      <svg aria-hidden="true" viewBox="0 0 44 12" className="h-[0.55rem] w-auto">
-        <g fill={ink}>
-          <rect x="0" y="8" width="2.4" height="4" rx="0.6" />
-          <rect x="3.6" y="6" width="2.4" height="6" rx="0.6" />
-          <rect x="7.2" y="3.5" width="2.4" height="8.5" rx="0.6" />
-          <rect x="10.8" y="1" width="2.4" height="11" rx="0.6" />
-        </g>
-        <path d="M17 5.2a8 8 0 0 1 10 0M19 7.6a4.6 4.6 0 0 1 6 0" stroke={ink} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-        <circle cx="22" cy="10.2" r="1.3" fill={ink} />
-        <rect x="31" y="1.5" width="11" height="9" rx="2.2" stroke={ink} strokeOpacity="0.45" fill="none" />
-        <rect x="32.4" y="2.9" width="7.6" height="6.2" rx="1.2" fill={ink} />
-        <rect x="42.6" y="4.4" width="1.2" height="3.2" rx="0.6" fill={ink} fillOpacity="0.45" />
-      </svg>
-    </div>
-  );
-}
-
-function HomeIndicator() {
-  return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute bottom-[0.32rem] left-1/2 z-40 h-[0.2rem] w-[5.4rem] -translate-x-1/2 rounded-full bg-black"
-    />
-  );
-}
 
 function BackButton({ onClick }: { onClick: () => void }) {
   return (
@@ -113,7 +75,7 @@ function Art({ kind, className = "" }: { kind: UberArt; className?: string }) {
     jam: "linear-gradient(140deg,#ffb36b 0%,#f2766b 50%,#c9457d 100%)",
   }[kind];
   return (
-    <div aria-hidden="true" className={`relative overflow-hidden ${className}`} style={{ background: bg }}>
+    <div aria-hidden="true" className={`overflow-hidden ${className.includes("absolute") ? "" : "relative"} ${className}`} style={{ background: bg }}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         {kind === "movie" && (
           <g fill="#fff">
@@ -673,7 +635,6 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
   const roadmap = (concept.roadmap ?? []).slice(0, 3);
   const [tab, setTab] = useState(0);
   const [step, setStep] = useState(0);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const screenRef = useRef<HTMLDivElement>(null);
   const phase = roadmap[tab];
 
@@ -690,11 +651,6 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
 
   if (roadmap.length < 3 || !phase) return null;
 
-  const pickTab = (i: number, focus = false) => {
-    setTab(i);
-    setStep(0);
-    if (focus) tabRefs.current[i]?.focus();
-  };
   const go = (n: number) => {
     setStep(n);
     // Keep keyboard users inside the phone after an in-screen button changes the screen.
@@ -702,114 +658,33 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
   };
   const Screen = flows[tab][step];
   const screens = phase.screens ?? [];
-  const notes = sample.notes[tab];
-  const lightBar = tab === 0 && step === 1; // status bar sits over the event artwork
+  const tabs = roadmap.map((r, i) => ({
+    label: sample.tabs[i],
+    kicker: r.phase,
+    name: r.name,
+    value: r.userValue,
+    steps: (r.screens ?? []).map((sc, j) => ({ caption: sc.caption, note: sample.notes[i]?.[j] })),
+  }));
 
   return (
-    <div className="flex flex-col items-center">
-      <div
-        role="tablist"
-        aria-label="Follow the sample event"
-        className="flex max-w-full flex-wrap justify-center gap-1 rounded-[22px] bg-white p-1 shadow-[inset_0_0_0_1px_var(--color-line)] sm:rounded-full"
-      >
-        {sample.tabs.map((label, i) => (
-          <button
-            key={label}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`ue-tab-${i}`}
-            aria-selected={i === tab}
-            aria-controls="ue-panel"
-            tabIndex={i === tab ? 0 : -1}
-            onClick={() => pickTab(i)}
-            onKeyDown={(e) => {
-              const n = sample.tabs.length;
-              if (e.key === "ArrowRight") { e.preventDefault(); pickTab((i + 1) % n, true); }
-              if (e.key === "ArrowLeft") { e.preventDefault(); pickTab((i - 1 + n) % n, true); }
-              if (e.key === "Home") { e.preventDefault(); pickTab(0, true); }
-              if (e.key === "End") { e.preventDefault(); pickTab(n - 1, true); }
-            }}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[0.82rem] transition-colors sm:px-4 sm:text-[0.9rem] ${
-              i === tab ? "bg-ink text-white" : "text-steel hover:text-ink"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        id="ue-panel"
-        role="tabpanel"
-        aria-labelledby={`ue-tab-${tab}`}
-        className="mt-8 grid w-full max-w-[52rem] items-center gap-8 md:grid-cols-[auto_minmax(0,22rem)] md:justify-center md:gap-14"
-      >
-        <div className="flex justify-center">
-          <PhoneFit>
-            <div className={phoneFrameClass}>
-              <div
-                ref={screenRef}
-                key={`${tab}-${step}`}
-                tabIndex={-1}
-                role="region"
-                aria-roledescription="prototype screen"
-                aria-label={screens[step]?.caption ?? phase.name}
-                aria-describedby="ue-mockup"
-                className="absolute inset-0 overflow-hidden bg-white text-black focus:outline-none"
-              >
-                <StatusBar label={sample.sampleLabel} light={lightBar} />
-                <Screen s={sample} go={go} />
-                <HomeIndicator />
-              </div>
-            </div>
-          </PhoneFit>
-        </div>
-        {screens[step] && (
-          <p id="ue-mockup" className="sr-only" aria-live="polite">
-            Example screen {step + 1} of {screens.length}: {screens[step].mockup}
-          </p>
-        )}
-
-        <div>
-          <p className="text-[0.8rem] text-steel">{phase.phase}</p>
-          <h3 className="display-md mt-1 text-[1.35rem]">{phase.name}</h3>
-          <p className="mt-2 text-[0.95rem] leading-[1.5] text-ink">{phase.userValue}</p>
-          {screens.length > 0 && (
-            <ol aria-label="Screens" className="mt-5 space-y-2">
-              {screens.map((sc, j) => (
-                <li key={sc.caption}>
-                  <button
-                    type="button"
-                    aria-current={j === step ? "step" : undefined}
-                    onClick={() => setStep(j)}
-                    className={`flex w-full gap-3 rounded-2xl px-4 py-3 text-left transition-colors ${
-                      j === step ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_16px_-6px_rgba(0,0,0,0.12)]" : "hover:bg-white/60"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`mt-[0.1rem] grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.75rem] font-semibold ${
-                        j === step ? "bg-ink text-white" : "bg-white text-steel shadow-[inset_0_0_0_1px_var(--color-line)]"
-                      }`}
-                    >
-                      {j + 1}
-                    </span>
-                    <span>
-                      <span className={`block text-[0.95rem] font-semibold tracking-[-0.01em] ${j === step ? "text-ink" : "text-ink/80"}`}>
-                        {sc.caption}
-                      </span>
-                      {notes[j] && <span className="mt-0.5 block text-[0.85rem] leading-[1.45] text-steel">{notes[j]}</span>}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          )}
-        </div>
-      </div>
-    </div>
+    <PrototypeStage
+      id="ue"
+      tabs={tabs}
+      tab={tab}
+      step={step}
+      onTab={(i) => {
+        setTab(i);
+        setStep(0);
+      }}
+      onStep={setStep}
+      tablistLabel="Follow the sample event"
+      screenLabel={screens[step]?.caption ?? phase.name}
+      description={screens[step] ? `Example screen ${step + 1} of ${screens.length}: ${screens[step].mockup}` : undefined}
+      screenRef={screenRef}
+    >
+      <StatusBar label={sample.sampleLabel} overArt={tab === 0 && step === 1} />
+      <Screen s={sample} go={go} />
+      <HomeIndicator />
+    </PrototypeStage>
   );
 }

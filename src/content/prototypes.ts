@@ -103,6 +103,31 @@ export type LearnSample = {
     resetsIn: string; // draft
     badges: { name: string; earned: boolean; progress?: { have: number; need: number } }[];
   };
+  // Redesign 2026-12-16. NEW, draft for Dean's review: the step list beside the phone
+  // (one caption and note per screen, per phase) and the screen labels below.
+  steps: { caption: string; note: string }[][];
+  labels: {
+    sample: string;
+    show: string; // placeholder title, so no real show is implied
+    learning: string;
+    newInScene: string;
+    wordsKnown: string;
+    nextEpisode: string;
+    quizLength: string;
+    start: string;
+    skip: string;
+    next: string;
+    correct: string;
+    playEpisode: string;
+    continueWatching: string;
+    ready: string;
+    subtitlesOn: string;
+    leads: string;
+    invite: string;
+    badges: string;
+    resetsIn: string;
+    netflexers: string;
+  };
 };
 
 export const netflixLearn: LearnSample = {
@@ -161,6 +186,49 @@ export const netflixLearn: LearnSample = {
       { name: "First show in Spanish", earned: true },
       { name: "100 words", earned: false, progress: { have: 60, need: 100 } },
     ],
+  },
+  steps: [
+    [
+      { caption: "Episode 2: one word switched", note: "A word you've seen a lot is now in Spanish. Tap it for the meaning." },
+      { caption: "Episode 9: more of the line", note: "More words have switched. The line still reads naturally." },
+      { caption: "Episode 20: most of it", note: "Most of the line is Spanish now, and the show never paused." },
+    ],
+    [
+      { caption: "Before Episode 10", note: "A short warm-up before the next episode. Skip is always there." },
+      { caption: "Three quick words", note: "Words from the last episode. Pick an answer to see if you're right." },
+      { caption: "Back to the show", note: "Your score, then the episode starts." },
+    ],
+    [
+      { caption: "A label on the show", note: "Shows where you know most of the words get a label." },
+      { caption: "The nudge", note: "Why you're ready, and one tap to try it." },
+      { caption: "Spanish subtitles on", note: "The same show, with subtitles in Spanish only." },
+    ],
+    [
+      { caption: "This week at home", note: "Words learned this week by each profile in your home." },
+      { caption: "Badges", note: "Milestones you've reached, and progress toward the next one." },
+    ],
+  ],
+  labels: {
+    sample: "Sample",
+    show: "Sample show",
+    learning: "Learning Spanish",
+    newInScene: "New in this scene",
+    wordsKnown: "words you know",
+    nextEpisode: "Next episode",
+    quizLength: "3 quick words · about 20 seconds",
+    start: "Start",
+    skip: "Skip",
+    next: "Next",
+    correct: "correct",
+    playEpisode: "Play Episode 10",
+    continueWatching: "Continue watching",
+    ready: "Ready",
+    subtitlesOn: "Subtitles: Spanish",
+    leads: "You lead Alex by 6 words.",
+    invite: "Invite a friend",
+    badges: "Badges",
+    resetsIn: "Resets in",
+    netflexers: "NetFLEXERS",
   },
 };
 
@@ -295,5 +363,76 @@ export const uberEvents: UberEventsSample = {
       cta: "Ride together",
       done: "Ride booked",
     },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Netflix Recap suite (Recap, Community, Play), redesigned 2026-12-16 on PrototypeStage.
+// The story's words come from concept.json's sampleData; Community and Play keep the
+// sample content Dean approved on 2026-12-08 (netflixCommunity, netflixPlay above).
+// Everything below is NEW, draft for Dean's review: step captions and notes beside the
+// phone, small screen labels, and the shapes behind the story's charts (illustrative).
+
+export type RecapStage = {
+  steps: { caption: string; note: string }[][]; // Now, Next, Later
+  labels: {
+    sample: string;
+    share: string;
+    watchAgain: string;
+    roomOpen: string;
+    locked: string;
+    lockedNudge: string; // {n} = episode number
+    episode: string;
+    alsoFinished: string;
+    tapHint: string;
+  };
+  chart: {
+    weekdays: string[];
+    weekdayShare: number[]; // relative bar heights for "Your night is Sunday"
+    streak: number; // "Longest streak: 9 nights in a row"
+    finished: number; // "31 of the 44 shows"
+    started: number;
+    languages: number; // "You watched in 5 languages"
+  };
+};
+
+export const netflixRecapStage: RecapStage = {
+  steps: [
+    [
+      { caption: "Your year in hours", note: "The headline number, then when you tend to watch." },
+      { caption: "Your viewer type", note: "A read on how you watch, backed by your own numbers." },
+      { caption: "Your top shows", note: "Your top three, the genres behind them, and your comfort show." },
+      { caption: "Ahead of the crowd", note: "Taste worth bragging about, and a way back to your saved scene." },
+      { caption: "Your card", note: "The year on one card, made to share." },
+    ],
+    [
+      { caption: "Episode rooms", note: "One room per episode. Rooms for episodes you've watched are open, the rest stay locked." },
+      { caption: "Inside a room", note: "Talk about the episode with people who have seen it too." },
+      { caption: "Taste matching", note: "Off until you turn it on. Then, people who loved the same shows." },
+    ],
+    [
+      { caption: "The quiz", note: "Three quick questions about a show you love." },
+      { caption: "Three questions", note: "Pick an answer to move on." },
+      { caption: "Your card", note: "Your result as a card to share." },
+    ],
+  ],
+  labels: {
+    sample: "Sample",
+    share: "Share",
+    watchAgain: "Watch again",
+    roomOpen: "Room open",
+    locked: "Locked",
+    lockedNudge: "Watch episode {n} to open its room.",
+    episode: "Episode",
+    alsoFinished: "Also finished",
+    tapHint: "Tap to continue",
+  },
+  chart: {
+    weekdays: ["M", "T", "W", "T", "F", "S", "S"],
+    weekdayShare: [0.35, 0.3, 0.42, 0.38, 0.55, 0.7, 1],
+    streak: 9,
+    finished: 31,
+    started: 44,
+    languages: 5,
   },
 };
