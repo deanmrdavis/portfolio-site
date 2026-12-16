@@ -165,32 +165,40 @@ export const netflixLearn: LearnSample = {
 };
 
 // ---------------------------------------------------------------------------
-// Uber Events ("uber-events-story" prototype). DRAFT for Dean's review (2026-12-14).
+// Uber Events ("uber-events-story" prototype). Redesigned 2026-12-16. DRAFT for Dean's review.
 // One sample event, Leo's jam session, seen from all three sides. Every name, time,
-// distance and count is sample and labelled as such on screen.
-// Most of this text is already in concept.json (roadmap[].screens[].mockup). Lines
-// marked NEW are not, and need Dean's approval before they go live; once approved,
-// mirror them into concept.json in the LinkedIn system.
+// distance and count is sample, and every screen says so in its status bar.
+// Screen text comes from concept.json (roadmap[].screens[].mockup) unless marked NEW.
+// NEW text needs Dean's approval, then a copy in concept.json in the LinkedIn system.
+
+export type UberArt = "movie" | "bar" | "jam";
 
 export type UberEventsSample = {
-  tabs: [string, string, string]; // NEW (from Dean's brief, not concept.json)
-  hints: [string, string, string]; // NEW: one line under the phone per tab
-  sampleChip: string; // NEW
-  back: string; // NEW: back link on the crew and solo screens
+  tabs: [string, string, string]; // NEW (from Dean's brief)
+  sampleLabel: string; // NEW: status-bar label on every screen
+  // NEW: one line per screen for the step list beside the phone (what to notice).
+  notes: [[string, string, string], [string, string, string], [string, string, string]];
   find: {
     heading: string;
-    events: { title: string; when: string; where: string; tappable?: boolean }[];
-    event: { title: string; meta: string; host: string; ride: string; cta: string };
+    events: { title: string; when: string; where: string; art: UberArt; open?: boolean }[];
+    event: { title: string; when: string; distance: string; price: string; host: string; going: string; ride: string; cta: string };
     going: { heading: string; pickupLabel: string; pickup: string; homeLabel: string; home: string };
   };
   host: {
-    post: { heading: string; title: string; when: string; categories: string[]; selected: string; cta: string }; // categories: NEW (from the one-pager image)
-    reach: { heading: string; rows: { label: string; value: string }[]; note: string }; // row labels: NEW (from the one-pager image)
-    event: { heading: string; going: string; goingLabel: string; riding: string; ridingLabel: string; plan: string }; // number labels split from the mockup
+    post: {
+      heading: string;
+      fields: { label: string; value: string }[]; // labels NEW
+      categoryLabel: string; // NEW
+      categories: string[]; // NEW (from the one-pager image)
+      selected: string;
+      cta: string;
+    };
+    reach: { heading: string; rows: { label: string; value: string }[]; note: string; cta: string }; // row labels, cta NEW
+    event: { heading: string; going: string; goingLabel: string; riding: string; ridingLabel: string; plan: string };
   };
   together: {
     choose: { heading: string; options: { key: "crew" | "solo"; title: string; detail: string }[] };
-    crew: { names: string; detail: string; cta: string; done: string }; // done: NEW
+    crew: { names: string; detail: string; cta: string; done: string }; // done NEW
     solo: {
       heading: string;
       people: { initial: string; name: string }[];
@@ -205,24 +213,38 @@ export type UberEventsSample = {
 
 export const uberEvents: UberEventsSample = {
   tabs: ["Rider: find it", "Host: post it", "Rider: get there together"],
-  hints: [
-    "Tap the jam session, then Go.",
-    "Post the event, then see who it reaches and who's going.",
-    "Pick With friends or Solo. Try both.",
+  sampleLabel: "Sample",
+  notes: [
+    [
+      "Big and small side by side: a movie, a happy hour, a free jam session. Open the jam session.",
+      "The ride there and back is part of the plan, so one Go covers it.",
+      "Pickup is set. The ride home waits until you tap.",
+    ],
+    [
+      "Title, time, price and a category. Then Post.",
+      "Who it reaches: people nearby who like this kind of thing.",
+      "How many are going, and how many are riding with Uber.",
+    ],
+    [
+      "Going with friends or alone: the rider picks.",
+      "One car picks the whole crew up on the way.",
+      "Who else is going alone, verified riders, and the rider's own ride preferences.",
+    ],
   ],
-  sampleChip: "Sample",
-  back: "Back",
   find: {
     heading: "Events near you",
     events: [
-      { title: "Avengers: Doomsday", when: "Fri 7pm", where: "Theater" },
-      { title: "Happy hour", when: "Today 5pm", where: "Bar" },
-      { title: "Jam session in the park", when: "Sat 4pm", where: "Free", tappable: true },
+      { title: "Avengers: Doomsday", when: "Fri 7pm", where: "Theater", art: "movie" },
+      { title: "Happy hour", when: "Today 5pm", where: "Bar", art: "bar" },
+      { title: "Jam session in the park", when: "Sat 4pm", where: "Free", art: "jam", open: true },
     ],
     event: {
       title: "Jam session in the park",
-      meta: "Sat 4pm · 0.8 mi · Free",
-      host: "Hosted by Leo · 18 going",
+      when: "Sat 4pm",
+      distance: "0.8 mi",
+      price: "Free",
+      host: "Hosted by Leo",
+      going: "18 going",
       ride: "Includes your ride there and back.",
       cta: "Go",
     },
@@ -231,8 +253,12 @@ export const uberEvents: UberEventsSample = {
   host: {
     post: {
       heading: "Post an event",
-      title: "Jam session in the park",
-      when: "Sat · 4pm · Free",
+      fields: [
+        { label: "Title", value: "Jam session in the park" },
+        { label: "When", value: "Sat · 4pm" },
+        { label: "Price", value: "Free" },
+      ],
+      categoryLabel: "Category",
       categories: ["Movies", "Music"],
       selected: "Music",
       cta: "Post",
@@ -244,6 +270,7 @@ export const uberEvents: UberEventsSample = {
         { label: "Likes", value: "Music" },
       ],
       note: "Shown in Events to people who match.",
+      cta: "Done",
     },
     event: { heading: "Your event", going: "18", goingLabel: "going", riding: "11", ridingLabel: "riding with Uber", plan: "Local host plan · monthly" },
   },
@@ -255,7 +282,7 @@ export const uberEvents: UberEventsSample = {
         { key: "solo", title: "Solo", detail: "Ride with others going" },
       ],
     },
-    crew: { names: "Alex and Sam are in", detail: "One car, 3 pickups", cta: "Book group ride", done: "Group ride booked (sample)" },
+    crew: { names: "Alex and Sam are in", detail: "One car, 3 pickups", cta: "Book group ride", done: "Group ride booked" },
     solo: {
       heading: "Also going solo",
       people: [
@@ -266,7 +293,7 @@ export const uberEvents: UberEventsSample = {
       verified: "Verified riders",
       toggle: "Ride with women",
       cta: "Ride together",
-      done: "Ride booked (sample)",
+      done: "Ride booked",
     },
   },
 };
