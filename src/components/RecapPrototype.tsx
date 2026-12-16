@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PhoneFit, phoneFrameClass } from "./Phone";
 import type { Concept } from "@/content/types";
 
 // A tap-through, story-style prototype of a year-in-review concept, built only
@@ -61,6 +62,7 @@ export function RecapPrototype({ concept }: { concept: Concept }) {
 
   return (
     <div className="flex flex-col items-center">
+      <PhoneFit>
       <div
         ref={rootRef}
         role="region"
@@ -71,7 +73,7 @@ export function RecapPrototype({ concept }: { concept: Concept }) {
           if (e.key === "ArrowRight") next();
           if (e.key === "ArrowLeft") prev();
         }}
-        className="relative aspect-[9/19] w-[min(300px,82vw)] md:w-[max(250px,min(280px,calc((100svh-300px)*9/19)))] select-none overflow-hidden rounded-[44px] border-[10px] border-[#111113] bg-[#0b0b0c] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]"
+        className={phoneFrameClass.replace(" text-white", "")}
       >
         {/* Progress */}
         <div className="absolute inset-x-4 top-4 z-20 flex gap-1" aria-hidden="true">
@@ -126,7 +128,12 @@ export function RecapPrototype({ concept }: { concept: Concept }) {
                   ))}
                 </ol>
               ) : (
-                <p className="proto-pop mt-3 text-[3.6rem] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ animationDelay: "90ms" }}>
+                <p
+                  className={`proto-pop mt-3 font-extrabold leading-[0.95] tracking-[-0.045em] ${
+                    Math.max(...String(slide.value).split(" ").map((w) => w.length)) > 6 ? "text-[2.6rem]" : "text-[3.6rem]"
+                  }`}
+                  style={{ animationDelay: "90ms" }}
+                >
                   {slide.value}
                 </p>
               )}
@@ -195,6 +202,7 @@ export function RecapPrototype({ concept }: { concept: Concept }) {
           </p>
         )}
       </div>
+      </PhoneFit>
       <p className="mt-5 text-center text-[0.85rem] text-steel">Tap the right side to go forward, the left to go back. Hold to pause.</p>
     </div>
   );

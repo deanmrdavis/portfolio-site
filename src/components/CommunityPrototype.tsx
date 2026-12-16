@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { CommunitySample } from "@/content/prototypes";
-import { phoneFrameClass, SampleLabel } from "./Phone";
+import { PhoneFit, phoneFrameClass, SampleLabel } from "./Phone";
 
 // Community: a discussion room per episode, unlocked once you've watched it,
 // plus opt-in taste matching. All content is labelled sample.
@@ -12,6 +12,7 @@ export function CommunityPrototype({ sample, title }: { sample: CommunitySample;
   const [matching, setMatching] = useState(false);
 
   return (
+    <PhoneFit>
     <div className={phoneFrameClass} role="region" aria-label={`${title} Community prototype`}>
       {view === "rooms" ? (
         <div key="rooms" className="proto-in absolute inset-0 overflow-y-auto px-5 pb-10 pt-8">
@@ -101,5 +102,6 @@ export function CommunityPrototype({ sample, title }: { sample: CommunitySample;
       )}
       <SampleLabel text="Sample content, not real people or posts." />
     </div>
+    </PhoneFit>
   );
 }

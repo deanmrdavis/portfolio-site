@@ -91,6 +91,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-16: Fixed prototype text spilling out of the phone (Dean saw it on a Windows PC). Cause: the frame width was in px while everything inside was in rem, so browsers set to larger text (common on Windows) and the 250px short-screen size overflowed; "The Finisher" also overflowed at any size. Now every phone is laid out at one design size (17.5rem) and `PhoneFit` in `Phone.tsx` scales it to its slot, so proportions hold at any screen and text size. Long single-word Recap values step down to 2.6rem. Checked: 3 prototypes x every tab x 4 viewports x 3 root font sizes, no overflow.
 - 2026-12-15: Uber Events LinkedIn post live; added to `linkedinPosts` ("Read the LinkedIn post" button on the concept page).
 - 2026-12-15: Uber Events published at Dean's request (draft removed, `postedOn` 2026-12-15) as the LinkedIn post goes out: now the newest concept on `/concepts` and the homepage. LinkedIn post link still to add.
 - 2026-12-14: Uber Events roadmap fix at Dean's request: when roadmap cards use `for` or `screens`, the roadmap and After launch render full width under the prototype (outside the side-nav column), and `screens` show at the bottom of each card under "Example screens" as links that open that tab and screen in the prototype (`ScreenLinks.tsx`, `concept-prototype:show` event). Recap and Netflix & Learn unchanged.

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Concept } from "@/content/types";
 import type { LearnSample } from "@/content/prototypes";
-import { phoneFrameClass } from "./Phone";
+import { PhoneFit, phoneFrameClass } from "./Phone";
 
 // Netflix & Learn ("learn-story"): one phone screen per roadmap feature, in roadmap
 // order, so each screen lines up with a roadmap card. Dark, cinematic frames in black
@@ -577,6 +577,7 @@ export function LearnPrototype({ concept, sample }: { concept: Concept; sample: 
         aria-labelledby={`learn-tab-${active}`}
         className="mt-6 flex flex-col items-center"
       >
+        <PhoneFit>
         <div
           key={active}
           role="region"
@@ -587,6 +588,7 @@ export function LearnPrototype({ concept, sample }: { concept: Concept; sample: 
         >
           <Screen sample={sample} />
         </div>
+        </PhoneFit>
         {phase.mockup && (
           <p id="learn-mockup" className="sr-only">
             Example screen: {phase.mockup}

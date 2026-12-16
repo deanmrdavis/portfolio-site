@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Concept } from "@/content/types";
 import type { UberEventsSample } from "@/content/prototypes";
-import { phoneFrameClass } from "./Phone";
+import { PhoneFit, phoneFrameClass } from "./Phone";
 import { SHOW_SCREEN_EVENT } from "./ScreenLinks";
 
 // Uber Events ("uber-events-story"): one sample event followed from all three sides.
@@ -403,7 +403,8 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
           {phase.phase}: <span className="font-medium text-ink">{phase.name}</span>
         </p>
 
-        <div className={`${phoneFrameClass} mt-4`}>
+        <PhoneFit className="mt-4">
+        <div className={phoneFrameClass}>
           <div
             ref={screenRef}
             tabIndex={-1}
@@ -418,6 +419,7 @@ export function UberEventsPrototype({ concept, sample }: { concept: Concept; sam
             <Screen s={sample} go={go} />
           </div>
         </div>
+        </PhoneFit>
         {screens[step] && (
           <p id="ue-mockup" className="sr-only" aria-live="polite">
             Example screen {step + 1} of {screens.length}: {screens[step].mockup}

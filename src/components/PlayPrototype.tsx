@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { PlaySample } from "@/content/prototypes";
-import { phoneFrameClass, SampleLabel } from "./Phone";
+import { PhoneFit, phoneFrameClass, SampleLabel } from "./Phone";
 
 // Play: a short "which character are you" quiz that ends in a shareable card.
 export function PlayPrototype({ sample, title }: { sample: PlaySample; title: string }) {
@@ -23,6 +23,7 @@ export function PlayPrototype({ sample, title }: { sample: PlaySample; title: st
   };
 
   return (
+    <PhoneFit>
     <div className={phoneFrameClass} role="region" aria-label={`${title} Play prototype`}>
       {step === -1 && (
         <div key="intro" className="absolute inset-0 flex flex-col justify-center px-7">
@@ -91,5 +92,6 @@ export function PlayPrototype({ sample, title }: { sample: PlaySample; title: st
       )}
       <SampleLabel text="Sample quiz, for illustration." />
     </div>
+    </PhoneFit>
   );
 }
