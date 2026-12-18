@@ -436,3 +436,105 @@ export const netflixRecapStage: RecapStage = {
     languages: 5,
   },
 };
+
+// ---------------------------------------------------------------------------
+// Uber DD ("uber-dd-story"), added 2026-12-18 on PrototypeStage, built to the Uber Events bar.
+// One sample night: Jordan, a DD, drives your 2019 CR-V home from Sam's.
+// Screen words for "Pick My car", "DD checks in", "Plan it sober", "Photos both ways" and
+// "Robotaxi to the job" come from the roadmap screens in concept.json. DRAFT for Dean's
+// review, not in concept.json yet: tab names, every step note, the captions and words of
+// Tonight screens 2, 4 and 5 ("On the way", "Driving home", "Home"), the Phase 2
+// confirmation, and the small Done / Scheduled labels. Mirror into concept.json once approved.
+
+export type UberDDSample = {
+  tabs: string[]; // one per roadmap phase
+  sampleLabel: string;
+  // Tonight has five screens; concept.json lists two of them (Pick My car, DD checks in).
+  // `fromConcept` points a step at that card's screen (its caption is used); the other three
+  // captions are drafts. `screenSteps` maps each roadmap card's example screens to the step
+  // they open in the prototype.
+  tonightSteps: { caption: string; fromConcept: number | null }[];
+  screenSteps: number[][];
+  notes: string[][]; // one line per step, per tab
+  pick: {
+    heading: string;
+    modes: [string, string]; // UberX, My car
+    car: string;
+    plate: string;
+    dd: string;
+    ddDetail: string;
+    vetted: string;
+    homeLabel: string;
+    home: string;
+    cta: string;
+  };
+  onTheWay: { heading: string; name: string; detail: string; eta: string; pickupLabel: string; pickup: string };
+  here: { heading: string; role: string; checks: string[]; cta: string };
+  driving: { heading: string; eta: string; shared: string; car: string };
+  home: { heading: string; detail: string; leaving: string; cta: string };
+  plan: {
+    heading: string;
+    at: string;
+    place: string;
+    times: string[];
+    selected: string;
+    toggle: string;
+    cta: string;
+    done: string; // {time} = chosen time
+  };
+  photos: { heading: string; pickup: string; sides: string[]; dropoff: string; cta: string; done: string };
+  robotaxi: { heading: string; byLabel: string; eta: string; carLabel: string; car: string; cta: string; done: string };
+};
+
+export const uberDD: UberDDSample = {
+  tabs: ["Tonight", "Plan it sober", "Photos both ways", "Robotaxi to the job"],
+  sampleLabel: "Sample",
+  tonightSteps: [
+    { caption: "Pick My car", fromConcept: 0 },
+    { caption: "DD on the way", fromConcept: null },
+    { caption: "DD checks in", fromConcept: 1 },
+    { caption: "Driving home", fromConcept: null },
+    { caption: "Home", fromConcept: null },
+  ],
+  screenSteps: [[0, 2], [0], [0], [0]],
+  notes: [
+    [
+      "One switch in the ride flow you already use: a ride for you, or a driver for your car.",
+      "The DD comes to you in an Uber, so there is no second car to park.",
+      "Two checks before the keys change hands: the PIN, and that the car is yours.",
+      "Your own car, with the trip shared live.",
+      "You and the car are both home. The DD leaves in an Uber.",
+    ],
+    ["Book the DD when you arrive, while you're sober, and add a friend to drop off on the way."],
+    ["Photos at pickup and again at drop-off, so you can see how the car left and how it came back."],
+    ["The DD gets to your car by robotaxi, where Uber already offers them."],
+  ],
+  pick: {
+    heading: "Heading home?",
+    modes: ["UberX", "My car"],
+    car: "Your 2019 CR-V",
+    plate: "Plate ending 4KD",
+    dd: "DD in 9 min",
+    ddDetail: "Arrives in an Uber",
+    vetted: "Vetted",
+    homeLabel: "Home",
+    home: "18 min drive",
+    cta: "Request DD",
+  },
+  onTheWay: { heading: "Your DD is on the way", name: "Jordan", detail: "Arriving in an Uber", eta: "9 min", pickupLabel: "Pickup", pickup: "Sam's" },
+  here: { heading: "Jordan is here", role: "Your DD", checks: ["PIN match", "Car is yours"], cta: "Hand over keys" },
+  driving: { heading: "Driving home", eta: "18 min", shared: "Trip shared live", car: "CR-V · 4KD" },
+  home: { heading: "You're home", detail: "Your car is home.", leaving: "Jordan leaves in an Uber.", cta: "Done" },
+  plan: {
+    heading: "Leaving later?",
+    at: "You're at",
+    place: "Sam's",
+    times: ["10:30", "11:00", "11:30"],
+    selected: "11:00",
+    toggle: "Drop Alex on the way",
+    cta: "Schedule DD",
+    done: "DD at {time} PM",
+  },
+  photos: { heading: "Car photos", pickup: "Pickup · 11:04", sides: ["Front", "Back", "Left", "Right"], dropoff: "Same at drop-off", cta: "Looks good", done: "Looks good" },
+  robotaxi: { heading: "Jordan is coming", byLabel: "By robotaxi", eta: "4 min", carLabel: "Your car", car: "CR-V · 4KD", cta: "Share trip", done: "Trip shared" },
+};

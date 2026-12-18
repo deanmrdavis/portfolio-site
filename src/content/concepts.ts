@@ -367,6 +367,180 @@ const all: Concept[] = [
       }
     ]
   },
+  // Posted on LinkedIn 2026-12-18.
+  {
+    "slug": "uber-dd",
+    "company": "Uber",
+    "title": "Uber DD",
+    "tagline": "What if Uber could drive you home in your own car?",
+    "summary": "You drove to the party. Pick \"My car\" instead of a ride, and a vetted designated driver arrives in an Uber, drives you home in your own car, then leaves in an Uber.",
+    "postedOn": "2026-12-18",
+    "prototype": "uber-dd-story",
+    "linkedinPosts": [],
+    "disclaimer": "A concept by Dean Davis. Not a real Uber feature. Not affiliated with Uber. Screens, names, cars and times are illustrative.",
+    "onePagers": [
+      {
+        "focus": "Uber DD",
+        "file": "onepager.png",
+        "pages": [
+          {
+            "file": "onepager.png",
+            "image": "/images/concepts/uber-dd/onepager.webp",
+            "full": "/images/concepts/uber-dd/onepager-full.webp"
+          },
+          {
+            "file": "onepager-p2.png",
+            "image": "/images/concepts/uber-dd/onepager-p2.webp",
+            "full": "/images/concepts/uber-dd/onepager-p2-full.webp"
+          }
+        ],
+        "pdf": "/images/concepts/uber-dd/onepager.pdf",
+        "alt": "Uber DD concept one-pager, two pages. Page 1: how it works in three steps, a phone screen choosing My car instead of UberX, the user problem, the business problem, the value for riders and for Uber, and how designated drivers already work in South Korea. Page 2: a four-phase product roadmap with example screens and build, problem, user value and how I'd know for each phase; why Uber; what I'd have to solve; what I wouldn't build; how I'd measure it; sources.",
+        "image": "/images/concepts/uber-dd/onepager.webp",
+        "full": "/images/concepts/uber-dd/onepager-full.webp",
+        "og": "/images/concepts/uber-dd/og-onepager.jpg"
+      }
+    ],
+    "howItWorks": "When you're ready to leave, pick My car instead of a ride. A vetted designated driver arrives in an Uber and confirms the car is yours. They drive you home in your car, with the trip shared live, then leave in an Uber.",
+    "gap": "Today, Uber gets you home after a night out. Your car stays wherever you parked it.",
+    "builtOn": "Vetted drivers, ID checks, scheduled rides (Uber Reserve), multi-stop trips and driverless partners.",
+    "whoItsFor": "Anyone who drove to a night out and wants themselves and their car home tonight.",
+    "problem": "11,904 people died in US alcohol-impaired-driving crashes in 2024, 30% of all traffic deaths (NHTSA). If you drove there, the night ends with two bad options: drive home after a few drinks, or leave your car behind and come back for it tomorrow.",
+    "businessProblem": "82% of Uber riders say they use Uber as their designated driver on a night out (Morning Consult poll for Uber, Mar 2025, via Uber and MADD, Apr 2026). That only works if you left your car at home. If you drove, Uber's best offer is a ride tonight, a ride back tomorrow and a car left overnight.",
+    "userValue": "You and your car both get home tonight. No ride back in the morning, no parking ticket or tow.",
+    "businessImpact": "Riders who drove either drive home anyway, which Uber never sees, or take two rides. DD wins the first group and turns the second into one bigger fare. Smaller services already charge from $39 an hour, with a 2-hour minimum (Dryver member rate, Dec 2026). The fare covers the DD's time and two short rides in and out, so launch starts in dense areas.",
+    "proof": {
+      "heading": "It already works in South Korea",
+      "stats": [
+        {
+          "value": "$2.3B",
+          "label": "designated-driver market in 2020 (2.77T won, Korea Transportation Safety Authority study, at 2020 rates)"
+        },
+        {
+          "value": "165K",
+          "label": "designated drivers, up from about 87,000"
+        },
+        {
+          "value": "150K",
+          "label": "Kakao T driver members, up from 50K at its 2016 launch"
+        }
+      ],
+      "text": "Calling a driver for your own car is a normal end to a night out there: a driver meets you, takes your keys and drives your car home with you in it. There is insurance made for designated drivers. US cities are less dense, so this starts in busy areas."
+    },
+    "roadmapIntro": "Phase 1 tests the big question: will people hand a stranger their keys? Each phase after it lowers the risk or the cost.",
+    "roadmap": [
+      {
+        "phase": "Phase 1 · Launch",
+        "name": "A DD for your car",
+        "highlight": true,
+        "screens": [
+          {
+            "caption": "Pick My car",
+            "mockup": "Heading home? UberX or My car (selected). Your 2019 CR-V, plate ending 4KD. DD in 9 min, arrives in an Uber, vetted. Home, 18 min drive. Request DD."
+          },
+          {
+            "caption": "DD checks in",
+            "mockup": "Jordan is here. Your DD. PIN match (checked). Car is yours (checked). Hand over keys."
+          }
+        ],
+        "build": "\"My car\" in the ride flow, with Uber's own insurance while a DD drives. The DD arrives in an Uber, matches your PIN, confirms the car is yours and drives you home. Trip shared live. Automatic cars only.",
+        "problem": "Your car is wherever you parked it, and so are you.",
+        "userValue": "Home tonight, car in the driveway tomorrow.",
+        "howIdKnow": "Share of requests that reach the key handoff, and riders who book again."
+      },
+      {
+        "phase": "Phase 2",
+        "name": "Book it before the first drink",
+        "screens": [
+          {
+            "caption": "Plan it sober",
+            "mockup": "Leaving later? You're at Sam's. 10:30, 11:00 (selected), 11:30. Drop Alex on the way (on). Schedule DD."
+          }
+        ],
+        "build": "Schedule a DD when you arrive, using Uber Reserve. Friends can be dropped off on the way.",
+        "problem": "At 11 PM, after a few drinks, \"I'm fine to drive\" is easy to say.",
+        "userValue": "The decision gets made while you're sober.",
+        "howIdKnow": "Share of DD trips booked ahead, and how many still happen."
+      },
+      {
+        "phase": "Phase 3",
+        "name": "Your car, looked after",
+        "screens": [
+          {
+            "caption": "Photos both ways",
+            "mockup": "Car photos, pickup 11:04. Front, Back, Left, Right (all checked). Same at drop-off (checked). Looks good."
+          }
+        ],
+        "build": "Before-and-after photos of the car, a car-care rating, and DDs with clean driving records.",
+        "problem": "Handing your keys to a stranger is the hardest part to trust.",
+        "userValue": "Proof of how your car left and how it came back.",
+        "howIdKnow": "Damage claims per 1,000 trips, and riders who come back."
+      },
+      {
+        "phase": "Phase 4",
+        "name": "Cheaper ways to move drivers",
+        "screens": [
+          {
+            "caption": "Robotaxi to the job",
+            "mockup": "Jordan is coming. By robotaxi, 4 min. Your car: CR-V, 4KD. Share trip."
+          }
+        ],
+        "build": "DDs move between jobs by e-bike in dense areas, and by robotaxi where Uber already offers them, like Waymo in Austin and Atlanta.",
+        "problem": "Getting a driver to every car, and back out, is the expensive part.",
+        "userValue": "Faster arrivals on the busiest nights.",
+        "howIdKnow": "DD wait time and cost per trip, robotaxi cities vs. others."
+      }
+    ],
+    "whyItWorks": "Why Uber: it already has the drivers, the ID checks and the app people open at the end of the night.",
+    "toSolve": [
+      "Insurance, the launch blocker. Personal policies may not cover a paid driver, so Uber's coverage comes first.",
+      "Bar-close timing. Demand peaks when Uber is busiest, so DDs need their own pool.",
+      "Rider safety with a stranger: PIN, live trip sharing, support.",
+      "Damage disputes (Phase 3) and state laws that differ.",
+      "Shelf life. Self-driving personal cars will shrink this over time, so it has to pay off on drivers Uber already has."
+    ],
+    "wouldntBuild": [
+      "Anything that judges how drunk you are, like a breathalyzer.",
+      "Manual cars at launch.",
+      "An all-day chauffeur service."
+    ],
+    "measure": {
+      "northStar": "DD trips completed.",
+      "guardrails": "Damage claims, DD wait time and safety reports.",
+      "businessCheck": "Margin per DD trip after the rides in and out."
+    },
+    "exampleNote": "Example screens follow one sample night: Jordan, a DD, drives a 2019 CR-V home from Sam's. Names, cars, places and times are illustrative.",
+    "sources": [
+      {
+        "label": "NHTSA, Traffic Safety Facts 2024: Alcohol-Impaired Driving (DOT HS 813 813)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813813"
+      },
+      {
+        "label": "Uber and MADD (Apr 2026), citing a Morning Consult poll for Uber (Mar 2025)",
+        "url": "https://www.uber.com/us/en/blog/madd-2026/"
+      },
+      {
+        "label": "Dryver, designated driver service and pricing",
+        "url": "https://www.dryver.com/designated-driver.html"
+      },
+      {
+        "label": "Asia Business Daily, Korea's designated-driver market (Jun 2020)",
+        "url": "https://www.asiae.co.kr/en/article/2020061910020837785"
+      },
+      {
+        "label": "Korea Financial Services Commission, insurance for designated drivers (Apr 2021)",
+        "url": "https://fsc.go.kr/eng/pr010101/75677"
+      },
+      {
+        "label": "Seoulz, a guide to Korea's daeri driving system (2026)",
+        "url": "https://www.seoulz.com/korean-business-nights-a-guide-to-the-daeri-driving-system/"
+      },
+      {
+        "label": "Uber, Waymo on Uber",
+        "url": "https://www.uber.com/us/en/autonomous/waymo/"
+      }
+    ]
+  },
 ];
 
 // Every concept, drafts included: each gets a page (drafts are noindex and unlisted).

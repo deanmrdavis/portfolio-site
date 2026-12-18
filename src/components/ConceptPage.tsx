@@ -55,21 +55,108 @@ function ForPills({ names, filled, onDark = false }: { names: string[]; filled?:
   );
 }
 
+const panelLabel = "text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel";
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3.5 leading-[1.6]">
+      {items.map((t) => (
+        <li key={t} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-steel/60">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The end of a concept page with "How I'd measure it" (since Uber DD): the Why line, three
+// columns, then sources, all full width like page 2 of the one-pager.
+function LowerWide({ concept: c }: { concept: Concept }) {
+  // whyItWorks may open with its own label ("Why Uber: ..."); set that label in bold.
+  const why = c.whyItWorks?.match(/^([^:]{2,30}):\s*(.*)$/);
+  const cols: { id: string; title: string; body: React.ReactNode }[] = [];
+  if (c.toSolve?.length) cols.push({ id: "to-solve", title: "What I'd have to solve", body: <Bullets items={c.toSolve} /> });
+  if (c.wouldntBuild?.length) cols.push({ id: "wouldnt-build", title: "What I wouldn't build", body: <Bullets items={c.wouldntBuild} /> });
+  if (c.measure)
+    cols.push({
+      id: "measure",
+      title: "How I'd measure it",
+      body: (
+        <dl className="space-y-3.5 leading-[1.6]">
+          {[
+            ["North star", c.measure.northStar],
+            ["Guardrails", c.measure.guardrails],
+            ["Business check", c.measure.businessCheck],
+          ].map(([label, text]) => (
+            <div key={label}>
+              <dt className="text-[0.8rem] font-semibold uppercase tracking-[0.04em] text-steel">{label}</dt>
+              <dd className="mt-1">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      ),
+    });
+  return (
+    <>
+      {c.whyItWorks && (
+        <section id="why-it-works" aria-label="Why it works" className="mt-24 scroll-mt-24">
+          <p className="display-md max-w-[48ch] text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.35]">
+            {why ? (
+              <>
+                <strong className="font-semibold">{why[1]}:</strong> <span className="text-steel">{why[2]}</span>
+              </>
+            ) : (
+              c.whyItWorks
+            )}
+          </p>
+        </section>
+      )}
+      {cols.length > 0 && (
+        <div className="mt-16 grid gap-12 border-t border-line pt-12 md:grid-cols-3 md:gap-10">
+          {cols.map((col) => (
+            <section key={col.id} id={col.id} aria-labelledby={`${col.id}-title`} className="scroll-mt-24">
+              <h2 id={`${col.id}-title`} className="display mb-6 text-[clamp(1.35rem,2.2vw,1.6rem)]">{col.title}</h2>
+              {col.body}
+            </section>
+          ))}
+        </div>
+      )}
+      {c.sources?.length ? (
+        <section id="sources" aria-labelledby="sources-title" className="mt-20 scroll-mt-24 border-t border-line pt-12">
+          <h2 id="sources-title" className="display mb-6 text-[clamp(1.35rem,2.2vw,1.6rem)]">Sources</h2>
+          <ul className="grid gap-x-10 gap-y-2.5 md:grid-cols-2">
+            {c.sources.map((s, i) => (
+              <li key={`${s.url}-${i}`}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="prose-link">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
 export function ConceptPage({ concept: c }: { concept: Concept }) {
   const more = moreFromCompany(c);
 
   const sections: { id: string; title: string; body: React.ReactNode }[] = [];
-  const hasPrototype = c.prototype === "learn-story" || c.prototype === "uber-events-story" || Boolean(c.prototype && c.sampleData?.items.length);
+  const hasPrototype = c.prototype === "learn-story" || c.prototype === "uber-events-story" || c.prototype === "uber-dd-story" || Boolean(c.prototype && c.sampleData?.items.length);
   // Problem / User value / Business impact render as one three-column block near the top.
   const triple = [
     { label: "Problem", text: c.problem },
     { label: "User value", text: c.userValue },
     { label: "Business impact", text: c.businessImpact },
   ].filter((t): t is { label: string; text: string } => Boolean(t.text));
-  const showTriple = Boolean(c.userValue || c.businessImpact);
+  // With a business problem (since Uber DD) the top block is four panels in a 2x2 grid
+  // instead of three columns. Older concepts keep the three columns.
+  const showFour = Boolean(c.businessProblem);
+  const showTriple = !showFour && Boolean(c.userValue || c.businessImpact);
   const roadmapCols = c.roadmap?.length === 4 ? "md:grid-cols-2" : "lg:grid-cols-3";
 
-  if (c.problem && !showTriple)
+  if (c.problem && !showTriple && !showFour)
     sections.push({
       id: "problem",
       title: "The problem",
@@ -164,14 +251,18 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       ),
     });
 
-  if (c.whyItWorks)
+  // Concepts with "How I'd measure it" (since Uber DD) end full width, like the one-pager:
+  // the Why line, then three columns (solve, wouldn't build, measure), then sources.
+  const lowerWide = Boolean(c.measure);
+
+  if (c.whyItWorks && !lowerWide)
     sections.push({
       id: "why-it-works",
       title: "Why it works",
       body: <p className="max-w-[66ch] text-[1.0625rem] leading-[1.65]">{c.whyItWorks}</p>,
     });
 
-  if (c.toSolve?.length)
+  if (c.toSolve?.length && !lowerWide)
     sections.push({
       id: "to-solve",
       title: "What I'd have to solve",
@@ -186,7 +277,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       ),
     });
 
-  if (c.wouldntBuild?.length)
+  if (c.wouldntBuild?.length && !lowerWide)
     sections.push({
       id: "wouldnt-build",
       title: "What I wouldn't build",
@@ -208,7 +299,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
       body: <p className="max-w-[66ch] text-[1.0625rem] leading-[1.65]">{c.whyTheyShouldCare}</p>,
     });
 
-  if (c.sources?.length)
+  if (c.sources?.length && !lowerWide)
     sections.push({
       id: "sources",
       title: "Sources",
@@ -233,6 +324,11 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
         </Link>
         <h1 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">{c.title}</h1>
         <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-steel">{c.tagline}</p>
+        {c.gap && (
+          <p className="mx-auto mt-7 w-fit max-w-[44ch] border-l-[3px] border-ink pl-4 text-left text-[1.05rem] font-semibold leading-[1.45] tracking-[-0.015em]">
+            {c.gap}
+          </p>
+        )}
         <p className="mx-auto mt-5 max-w-[60ch] text-[0.85rem] text-steel">
           {c.disclaimer}
           {c.postedOn ? ` Posted ${formatPostedOn(c.postedOn)}.` : ""}
@@ -258,6 +354,21 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
           <section aria-labelledby="how-it-works" className="mx-auto mt-20 max-w-3xl text-center">
             <h2 id="how-it-works" className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-steel">How it works</h2>
             <p className="display-md mt-4 text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.35]">{c.howItWorks}</p>
+            {(c.builtOn || c.whoItsFor) && (
+              <dl className="mx-auto mt-7 max-w-[60ch] space-y-2 text-[1rem] leading-[1.55] text-steel">
+                {c.builtOn && (
+                  <div>
+                    <dt className="inline font-semibold text-ink">Built on what {c.company} already has:</dt>{" "}
+                    <dd className="inline">{c.builtOn}</dd>
+                  </div>
+                )}
+                {c.whoItsFor && (
+                  <div>
+                    <dt className="inline font-semibold text-ink">Who it&apos;s for:</dt> <dd className="inline">{c.whoItsFor}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </section>
         )}
 
@@ -285,6 +396,52 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {showFour && (
+          <section aria-label="The problem, the value and the proof" className="mt-16 grid gap-4 md:grid-cols-2">
+            {c.problem && (
+              <div className="rounded-3xl bg-mist p-7 sm:p-8">
+                <h2 className={panelLabel}>The user problem</h2>
+                <p className="mt-3 text-[1.02rem] leading-[1.6]">{c.problem}</p>
+              </div>
+            )}
+            <div className="rounded-3xl bg-mist p-7 sm:p-8">
+              <h2 className={panelLabel}>The business problem</h2>
+              <p className="mt-3 text-[1.02rem] leading-[1.6]">{c.businessProblem}</p>
+            </div>
+            {(c.userValue || c.businessImpact) && (
+              <div className="rounded-3xl bg-mist p-7 sm:p-8">
+                <h2 className={panelLabel}>The value</h2>
+                <dl className="mt-3 space-y-3 text-[1.02rem] leading-[1.6]">
+                  {c.userValue && (
+                    <div>
+                      <dt className="inline font-semibold">For riders:</dt> <dd className="inline">{c.userValue}</dd>
+                    </div>
+                  )}
+                  {c.businessImpact && (
+                    <div>
+                      <dt className="inline font-semibold">For {c.company}:</dt> <dd className="inline">{c.businessImpact}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
+            {c.proof && (
+              <div className="rounded-3xl bg-ink p-7 text-white sm:p-8">
+                <h2 className={`${panelLabel} !text-white/60`}>{c.proof.heading}</h2>
+                <dl className="mt-4 grid gap-5 sm:grid-cols-3 sm:gap-4">
+                  {c.proof.stats.map((st) => (
+                    <div key={st.value} className="flex flex-col-reverse justify-end">
+                      <dt className="mt-1.5 text-[0.85rem] leading-[1.45] text-white/70">{st.label}</dt>
+                      <dd className="display text-[clamp(1.9rem,3.2vw,2.4rem)] leading-none">{st.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-6 text-[1.02rem] leading-[1.6]">{c.proof.text}</p>
+              </div>
+            )}
           </section>
         )}
 
@@ -322,8 +479,13 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             {s.body}
           </section>
         ))}
+
+        {lowerWide && <LowerWide concept={c} />}
       </div>
 
+      {sections.length === 0 ? (
+        <LinkedInButtons concept={c} className="mx-auto mt-16 max-w-6xl px-6" />
+      ) : (
       <div className="mx-auto mt-20 grid max-w-6xl gap-10 px-6 lg:grid-cols-12">
         <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-24 space-y-2.5 text-[0.9rem] text-steel">
@@ -346,6 +508,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
           <LinkedInButtons concept={c} className="!justify-start" />
         </div>
       </div>
+      )}
 
       <div className="mx-auto mt-28 max-w-6xl px-6">
         {more.length > 0 ? (

@@ -48,6 +48,9 @@ export type ConceptOnePager = {
   og: string; // 1200x630 jpg crop for link previews
   // Optional PDF of the one-pager, linked as "Download the one-pager (PDF)".
   pdf?: string;
+  // Optional: a one-pager with more than one page (Uber DD). Page 1 is the hero (`image`);
+  // every page shows, stacked, in the full-size view. `file` is the package PNG name.
+  pages?: { file: string; image: string; full: string }[];
 };
 
 // A screen in a roadmap card's example strip. The caption shows on the card; the mockup
@@ -73,6 +76,12 @@ export type ConceptRoadmapPhase = {
   screens?: ConceptScreen[];
 };
 
+// Inverted (black) panel in the four-panel block: three big numbers and a short text.
+export type ConceptProof = { heading: string; stats: { value: string; label: string }[]; text: string };
+
+// "How I'd measure it" column, next to "What I'd have to solve" and "What I wouldn't build".
+export type ConceptMeasure = { northStar: string; guardrails: string; businessCheck: string };
+
 export type ConceptAfterLaunch = { name: string; for: string[]; text: string; why: string };
 
 export type Concept = {
@@ -89,7 +98,15 @@ export type Concept = {
   disclaimer: string;
   onePagers: ConceptOnePager[];
   problem?: string;
+  gap?: string; // one bold line with a left rule under the tagline
   howItWorks?: string;
+  builtOn?: string; // "Built on what <company> already has:" line under How it works
+  whoItsFor?: string; // "Who it's for:" line under How it works
+  // With businessProblem, the top block is four panels (user problem, business problem,
+  // value, proof) instead of the three columns.
+  businessProblem?: string;
+  proof?: ConceptProof;
+  measure?: ConceptMeasure;
   userValue?: string; // shown with problem and businessImpact as three columns
   businessImpact?: string;
   whyItWorks?: string;
@@ -109,5 +126,5 @@ export type Concept = {
   sources?: { label: string; url: string }[];
   // Site-only, not from concept.json: show a tap-through prototype built from sampleData
   // in place of the sample data strip. Used for selected concepts, not every week.
-  prototype?: "recap-story" | "learn-story" | "uber-events-story";
+  prototype?: "recap-story" | "learn-story" | "uber-events-story" | "uber-dd-story";
 };
