@@ -45,6 +45,44 @@ function Sheet({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Status screens (the DD on the way, the drive home) change on their own in a real app.
+// Here the whole sheet is one button that moves to the next screen, with a quiet hint.
+function ContinueSheet({ onNext, hint, children }: { onNext: () => void; hint: string; children: React.ReactNode }) {
+  return (
+    <div className="proto-in absolute inset-x-0 bottom-0 z-20 rounded-t-[1.15rem] bg-white shadow-[0_-0.35rem_1.4rem_rgba(0,0,0,0.13)]">
+      <button type="button" onClick={onNext} className="block w-full rounded-t-[1.15rem] px-[1rem] pb-[1.35rem] pt-[0.45rem] text-left hover:bg-[#fafafa]">
+        <span aria-hidden="true" className="mx-auto mb-[0.7rem] block h-[0.22rem] w-[2.1rem] rounded-full bg-[#d9d9d9]" />
+        {children}
+        <span className={`mt-[0.7rem] flex items-center justify-center gap-[0.25rem] text-[0.62rem] font-medium ${MUTED}`}>
+          {hint}
+          <svg viewBox="0 0 16 16" className="h-[0.6rem] w-[0.6rem]" aria-hidden="true">
+            <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  );
+}
+
+// Radio group with arrow-key movement and one tab stop, as keyboard and screen-reader users expect.
+function useRadioKeys<T>(options: T[], value: T, set: (v: T) => void) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  return (i: number) => ({
+    ref: (el: HTMLButtonElement | null) => {
+      refs.current[i] = el;
+    },
+    tabIndex: options[i] === value ? 0 : -1,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      const n = options.length;
+      const to = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % n : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i - 1 + n) % n : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      set(options[to]);
+      refs.current[to]?.focus();
+    },
+  });
+}
+
 function Primary({ children, onClick, done = false }: { children: React.ReactNode; onClick?: () => void; done?: boolean }) {
   return (
     <button
@@ -288,28 +326,19 @@ function Row({ left, right, first = false }: { left: React.ReactNode; right?: Re
 
 function PickMyCar({ s, go }: ScreenProps) {
   const p = s.pick;
-  const [mode, setMode] = useState(1);
   return (
     <>
       <MapView kind="home-route" s={s} />
       <Sheet>
         <h4 className="text-[1.02rem] font-bold tracking-[-0.02em]">{p.heading}</h4>
-        <div role="radiogroup" aria-label={p.heading} className="mt-[0.55rem] grid grid-cols-2 rounded-full bg-[#eeeeee] p-[0.18rem]">
-          {p.modes.map((m, i) => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={mode === i}
-              onClick={() => setMode(i)}
-              className={`rounded-full py-[0.38rem] text-[0.74rem] font-semibold transition-colors motion-reduce:transition-none ${
-                mode === i ? "bg-black text-white" : "text-[#4b4b4b] hover:text-black"
-              }`}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
+        {/* The prototype follows the My car path only, so the switch is shown, not operated. */}
+        <p className="mt-[0.55rem] grid grid-cols-2 rounded-full bg-[#eeeeee] p-[0.18rem] text-center text-[0.74rem] font-semibold">
+          <span className="py-[0.38rem] text-[#5e5e5e]">{p.modes[0]}</span>
+          <span className="rounded-full bg-black py-[0.38rem] text-white">
+            {p.modes[1]}
+            <span className="sr-only"> (selected)</span>
+          </span>
+        </p>
         <div className="mt-[0.35rem]">
           <Row
             first
@@ -358,7 +387,7 @@ function OnTheWay({ s, go }: ScreenProps) {
     <>
       <MapView kind="coming" s={s} />
       <BackButton onClick={() => go(0)} />
-      <Sheet>
+      <ContinueSheet onNext={() => go(2)} hint={s.continueHint}>
         <h4 className="text-[1.02rem] font-bold tracking-[-0.02em]">{o.heading}</h4>
         <div className="mt-[0.4rem]">
           <Row
@@ -383,7 +412,7 @@ function OnTheWay({ s, go }: ScreenProps) {
             right={<span className="text-[0.74rem] font-semibold">{o.pickup}</span>}
           />
         </div>
-      </Sheet>
+      </ContinueSheet>
     </>
   );
 }
@@ -418,12 +447,12 @@ function DDHere({ s, go }: ScreenProps) {
   );
 }
 
-function DrivingHome({ s }: ScreenProps) {
+function DrivingHome({ s, go }: ScreenProps) {
   const d = s.driving;
   return (
     <>
       <MapView kind="driving" s={s} />
-      <Sheet>
+      <ContinueSheet onNext={() => go(4)} hint={s.continueHint}>
         <div className="flex items-baseline justify-between">
           <h4 className="text-[1.02rem] font-bold tracking-[-0.02em]">{d.heading}</h4>
           <span className="text-[1.15rem] font-bold tracking-[-0.03em]">{d.eta}</span>
@@ -455,14 +484,13 @@ function DrivingHome({ s }: ScreenProps) {
             }
           />
         </div>
-      </Sheet>
+      </ContinueSheet>
     </>
   );
 }
 
-function YoureHome({ s }: ScreenProps) {
+function YoureHome({ s, go }: ScreenProps) {
   const h = s.home;
-  const [done, setDone] = useState(false);
   return (
     <>
       <MapView kind="parked" s={s} />
@@ -474,9 +502,7 @@ function YoureHome({ s }: ScreenProps) {
         <p className="mt-[0.6rem] text-[0.82rem] font-semibold">{h.detail}</p>
         <p className={`mt-[0.2rem] text-[0.7rem] ${MUTED}`}>{h.leaving}</p>
         <div className="mt-[0.85rem]">
-          <Primary done={done} onClick={() => setDone(true)}>
-            {h.cta}
-          </Primary>
+          <Primary onClick={() => go(0)}>{h.cta}</Primary>
         </div>
       </Sheet>
     </>
@@ -490,6 +516,11 @@ function PlanItSober({ s }: ScreenProps) {
   const [time, setTime] = useState(p.selected);
   const [drop, setDrop] = useState(true);
   const [done, setDone] = useState(false);
+  const pickTime = (t: string) => {
+    setTime(t);
+    setDone(false);
+  };
+  const radio = useRadioKeys(p.times, time, pickTime);
   return (
     <>
       <MapView kind="sams" s={s} />
@@ -499,16 +530,14 @@ function PlanItSober({ s }: ScreenProps) {
           {p.at} {p.place}
         </p>
         <div role="radiogroup" aria-label={p.heading} className="mt-[0.6rem] flex gap-[0.35rem]">
-          {p.times.map((t) => (
+          {p.times.map((t, i) => (
             <button
               key={t}
+              {...radio(i)}
               type="button"
               role="radio"
               aria-checked={time === t}
-              onClick={() => {
-                setTime(t);
-                setDone(false);
-              }}
+              onClick={() => pickTime(t)}
               className={`flex-1 rounded-full py-[0.38rem] text-[0.74rem] font-semibold transition-colors motion-reduce:transition-none ${
                 time === t ? "bg-black text-white" : "bg-white text-black shadow-[inset_0_0_0_0.09rem_#d0d0d0] hover:shadow-[inset_0_0_0_0.09rem_#000]"
               }`}

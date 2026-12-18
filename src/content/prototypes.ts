@@ -444,11 +444,12 @@ export const netflixRecapStage: RecapStage = {
 // "Robotaxi to the job" come from the roadmap screens in concept.json. DRAFT for Dean's
 // review, not in concept.json yet: tab names, every step note, the captions and words of
 // Tonight screens 2, 4 and 5 ("On the way", "Driving home", "Home"), the Phase 2
-// confirmation, and the small Done / Scheduled labels. Mirror into concept.json once approved.
+// confirmation, the "Tap to continue" hint, and the small Done / Trip shared labels. Mirror into concept.json once approved.
 
 export type UberDDSample = {
   tabs: string[]; // one per roadmap phase
   sampleLabel: string;
+  continueHint: string; // on the status screens (on the way, driving home)
   // Tonight has five screens; concept.json lists two of them (Pick My car, DD checks in).
   // `fromConcept` points a step at that card's screen (its caption is used); the other three
   // captions are drafts. `screenSteps` maps each roadmap card's example screens to the step
@@ -489,6 +490,7 @@ export type UberDDSample = {
 export const uberDD: UberDDSample = {
   tabs: ["Tonight", "Plan it sober", "Photos both ways", "Robotaxi to the job"],
   sampleLabel: "Sample",
+  continueHint: "Tap to continue",
   tonightSteps: [
     { caption: "Pick My car", fromConcept: 0 },
     { caption: "DD on the way", fromConcept: null },
