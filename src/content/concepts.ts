@@ -376,7 +376,9 @@ const all: Concept[] = [
     "summary": "You drove to the party. Pick \"My car\" instead of a ride, and a vetted designated driver arrives in an Uber, drives you home in your own car, then leaves in an Uber.",
     "postedOn": "2026-12-18",
     "prototype": "uber-dd-story",
-    "linkedinPosts": [],
+    "linkedinPosts": [
+      { "label": "Uber DD on LinkedIn", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539762290976542722/" }
+    ],
     "disclaimer": "A concept by Dean Davis. Not a real Uber feature. Not affiliated with Uber. Screens, names, cars and times are illustrative.",
     "onePagers": [
       {
