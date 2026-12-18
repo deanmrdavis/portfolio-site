@@ -447,7 +447,9 @@ export const netflixRecapStage: RecapStage = {
 // confirmation, the "Tap to continue" hint, and the small Done / Trip shared labels. Mirror into concept.json once approved.
 
 export type UberDDSample = {
-  tabs: string[]; // one per roadmap phase
+  tabs: string[]; // one per roadmap phase, named like the roadmap cards ("Phase 1")
+  intro: string; // one line above the tabs saying what the tabs are
+  scenes: string[]; // per tab: when in the night this happens, shown under the phase name
   sampleLabel: string;
   continueHint: string; // on the status screens (on the way, driving home)
   // Tonight has five screens; concept.json lists two of them (Pick My car, DD checks in).
@@ -488,7 +490,14 @@ export type UberDDSample = {
 };
 
 export const uberDD: UberDDSample = {
-  tabs: ["Tonight", "Plan it sober", "Photos both ways", "Robotaxi to the job"],
+  tabs: ["Phase 1", "Phase 2", "Phase 3", "Phase 4"],
+  intro: "Each tab is one phase of the roadmap below, shown on the same night. Start with Phase 1, the launch.",
+  scenes: [
+    "11 PM at Sam's. You drove there, had a few drinks, and want to get home.",
+    "Earlier that evening, when you first get to Sam's, before the first drink.",
+    "When the DD takes your keys, and again when they hand them back.",
+    "Before pickup: how the DD gets to your car.",
+  ],
   sampleLabel: "Sample",
   continueHint: "Tap to continue",
   tonightSteps: [
@@ -496,7 +505,7 @@ export const uberDD: UberDDSample = {
     { caption: "DD on the way", fromConcept: null },
     { caption: "DD checks in", fromConcept: 1 },
     { caption: "Driving home", fromConcept: null },
-    { caption: "Home", fromConcept: null },
+    { caption: "You're home", fromConcept: null },
   ],
   screenSteps: [[0, 2], [0], [0], [0]],
   notes: [

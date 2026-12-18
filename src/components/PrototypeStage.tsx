@@ -29,6 +29,7 @@ export function PrototypeStage({
   description,
   dark = false,
   screenRef,
+  compactTabs = false,
   children,
 }: {
   id: string;
@@ -42,6 +43,7 @@ export function PrototypeStage({
   description?: string; // screen-reader description of the current screen
   dark?: boolean; // dark screen background
   screenRef?: React.RefObject<HTMLDivElement | null>;
+  compactTabs?: boolean; // tighter tab padding so short labels ("Phase 1" to "Phase 4") fit one row on phones
   children: React.ReactNode;
 }) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -79,7 +81,7 @@ export function PrototypeStage({
                 if (e.key === "Home") { e.preventDefault(); pick(0, true); }
                 if (e.key === "End") { e.preventDefault(); pick(n - 1, true); }
               }}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[0.82rem] transition-colors sm:px-4 sm:text-[0.9rem] ${
+              className={`whitespace-nowrap rounded-full ${compactTabs ? "px-2 py-1.5 text-[0.78rem]" : "px-3 py-1.5 text-[0.82rem]"} transition-colors sm:px-4 sm:text-[0.9rem] ${
                 i === tab ? "bg-ink text-white" : "text-steel hover:text-ink"
               }`}
             >

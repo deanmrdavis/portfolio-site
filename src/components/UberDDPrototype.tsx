@@ -712,7 +712,7 @@ export function UberDDPrototype({ concept, sample }: { concept: Concept; sample:
     label: sample.tabs[i],
     kicker: r.phase,
     name: r.name,
-    value: r.userValue,
+    value: sample.scenes[i],
     steps: stepsFor(i).map(({ caption, note }) => ({ caption, note })),
   }));
   const current = stepsFor(tab)[step];
@@ -725,6 +725,8 @@ export function UberDDPrototype({ concept, sample }: { concept: Concept; sample:
   const Screen = flows[tab][step] ?? flows[tab][0];
 
   return (
+    <>
+    <p className="mx-auto -mt-3 mb-6 max-w-[52ch] text-center text-[0.95rem] font-medium text-ink">{sample.intro}</p>
     <PrototypeStage
       id="dd"
       tabs={tabs}
@@ -735,7 +737,7 @@ export function UberDDPrototype({ concept, sample }: { concept: Concept; sample:
         setStep(0);
       }}
       onStep={setStep}
-      tablistLabel="Follow the sample night"
+      tablistLabel="Roadmap phases"
       screenLabel={current?.caption ?? roadmap[tab].name}
       description={
         current
@@ -743,10 +745,12 @@ export function UberDDPrototype({ concept, sample }: { concept: Concept; sample:
           : undefined
       }
       screenRef={screenRef}
+      compactTabs
     >
       <StatusBar label={sample.sampleLabel} />
       <Screen s={sample} go={go} />
       <HomeIndicator />
     </PrototypeStage>
+    </>
   );
 }
