@@ -21,7 +21,7 @@ export default function AboutPage() {
         ))}
       </div>
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/projects" className="btn btn-primary">See my projects</Link>
+        <Link href="/projects" className="btn btn-secondary">See my projects</Link>
         <Link href="/concepts" className="btn btn-secondary">See my concepts</Link>
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
           Find me on LinkedIn

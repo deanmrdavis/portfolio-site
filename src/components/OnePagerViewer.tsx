@@ -33,7 +33,7 @@ export function OnePagerViewer({ onePagers, title }: { onePagers: ConceptOnePage
     <div>
       {onePagers.length > 1 && (
         <div role="tablist" aria-label={`${title} one-pager versions`} className="mb-6 flex justify-center">
-          <div className="inline-flex rounded-full bg-mist p-1">
+          <div className="picker inline-flex">
             {onePagers.map((o, i) => (
               <button
                 key={o.file}
@@ -41,7 +41,7 @@ export function OnePagerViewer({ onePagers, title }: { onePagers: ConceptOnePage
                 role="tab"
                 aria-selected={i === active}
                 onClick={() => setActive(i)}
-                className={`rounded-full px-4 py-1.5 text-[0.9rem] transition-colors ${i === active ? "bg-ink text-white" : "text-steel hover:text-ink"}`}
+                className={`rounded-full px-4 py-1.5 text-[0.9rem] transition-colors ${i === active ? "picker-on" : "text-[#55555a] hover:text-ink"}`}
               >
                 {o.focus}
               </button>

@@ -31,7 +31,7 @@ export function ImageTabs({ label, items }: { label: string; items: Item[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="picker inline-flex max-w-full flex-wrap max-sm:grid max-sm:grid-cols-2 max-sm:rounded-3xl">
         {items.map((i, n) => (
           <button
             key={i.label}
@@ -43,7 +43,7 @@ export function ImageTabs({ label, items }: { label: string; items: Item[] }) {
             aria-controls={`${id}-p`}
             tabIndex={n === on ? 0 : -1}
             onClick={() => setOn(n)}
-            className={`rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${n === on ? "bg-ink text-white" : "bg-mist text-ink hover:bg-line"}`}
+            className={`whitespace-nowrap rounded-full px-2 py-2 text-[0.9rem] font-medium sm:px-4 sm:text-[0.95rem] transition-colors ${n === on ? "picker-on" : "text-[#55555a] hover:text-ink"}`}
           >
             {i.label}
           </button>

@@ -18,7 +18,7 @@ export function ProjectTile({ project, size = "md", headingLevel = 3 }: { projec
         </H>
         <p className={`mx-auto mt-3 max-w-[40ch] text-steel ${lg ? "text-[1.2rem]" : "text-[1.05rem] sm:text-[1.15rem]"}`}>{project.tagline}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href={`/${project.slug}`} className="btn btn-primary" aria-label={`Read the ${project.shortTitle} case study`}>
+          <Link href={`/${project.slug}`} className="btn btn-secondary" aria-label={`Read the ${project.shortTitle} case study`}>
             Read the case study
           </Link>
           {hasVideo(project) && (

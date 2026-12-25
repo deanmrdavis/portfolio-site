@@ -10,7 +10,7 @@ export function Footer() {
             <p className="display-md text-[1.75rem]">Hiring for product or program management?</p>
             <p className="mt-2 text-steel">I&apos;d like to hear about it.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`mailto:${site.email}`} className="btn btn-primary">Email me</a>
+              <a href={`mailto:${site.email}`} className="btn btn-secondary">Email me</a>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">LinkedIn</a>
             </div>
           </div>

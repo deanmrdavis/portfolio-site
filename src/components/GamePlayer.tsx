@@ -85,7 +85,7 @@ export function GamePlayer({ src, title, image, imageAlt }: { src: string; title
         className="block h-[min(640px,calc(100svh-10rem))] min-h-[460px] w-full rounded-[28px] bg-mist"
       />
       <div className="mt-4 flex justify-center gap-3">
-        <button type="button" onClick={fullScreen} className="btn btn-primary">Full screen</button>
+        <button type="button" onClick={fullScreen} className="btn btn-secondary">Full screen</button>
         <button type="button" onClick={() => setPlaying(false)} className="btn btn-secondary">Close the game</button>
       </div>
     </div>

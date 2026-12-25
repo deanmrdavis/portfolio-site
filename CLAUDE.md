@@ -94,6 +94,7 @@ Later roadmap phases can get their own screens as Next / Later tabs above the ph
 
 ## Status log
 Append a dated line here whenever a milestone lands.
+- 2026-12-25: Button rule (Dean found one black button among outlined ones confusing): `btn-primary` (black) only for the one main action on a page (homepage hero, Play the game, a case study's first link, Try the prototype, Send message). Equal choices, tiles, About and the footer are all `btn-secondary`. Tabs use `.picker` / `.picker-on` (white on a gray track), so black never means "selected". About links to both Projects and Concepts.
 - 2026-12-25: Bigger tiles (Dean found them too small): browsing pages, header and footer use `max-w-site` (84rem, `--container-site` in `globals.css`); case studies stay at 6xl. Project tiles are 16:9 with clean 16:9 `tileImage` crops. If a tile image is replaced, bump its `?v=N` (images are cached for a year).
 - 2026-12-25: The Drop's pictures all fill one column width; bosses and skill games switch in one large frame (`imageTabs` block, `ImageTabs.tsx`). Blocks take `wide` on pages with a game.
 - 2026-12-25: `/projects` changed from one column of large tiles to the homepage's two-across grid (Dean found six stacked tiles ugly). Tiles are 2:1, aligned left, and use `tileImage` (clean `-tile.webp` crops) when the main image has its own margins or shadow. Homepage order is now Selected work, Product concepts, The Drop, How I work, with a "New: Play The Drop" line under the hero buttons (`home.game.heroLink`).

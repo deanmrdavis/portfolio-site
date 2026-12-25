@@ -68,6 +68,18 @@
 .btn-primary:hover {
   background: #424245;
 }
+/* Pickers (tabs): a gray track with the chosen option raised in white. Black is kept for
+   .btn-primary, the one main action, so it never also means "selected". */
+.picker {
+  border-radius: 999px;
+  background: #e8e8ed;
+  padding: 0.25rem;
+}
+.picker-on {
+  background: white;
+  color: var(--color-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
 .btn-secondary {
   box-shadow: inset 0 0 0 1px var(--color-ink);
   color: var(--color-ink);

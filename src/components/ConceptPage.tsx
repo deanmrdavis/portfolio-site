@@ -6,7 +6,8 @@ import { OnePagerViewer } from "./OnePagerViewer";
 import { ConceptPrototype } from "./ConceptPrototype";
 import { ScreenLinks } from "./ScreenLinks";
 
-function LinkedInButtons({ concept, className = "" }: { concept: Concept; className?: string }) {
+// `main`: the first link is the page's main action (black). Off at the foot of the page.
+function LinkedInButtons({ concept, className = "", main = false }: { concept: Concept; className?: string; main?: boolean }) {
   if (!concept.linkedinPosts.length) return null;
   return (
     <div className={`flex flex-wrap justify-center gap-3 ${className}`}>
@@ -16,7 +17,7 @@ function LinkedInButtons({ concept, className = "" }: { concept: Concept; classN
           href={p.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`btn ${i === 0 ? "btn-primary" : "btn-secondary"}`}
+          className={`btn ${main && i === 0 ? "btn-primary" : "btn-secondary"}`}
           aria-label={concept.linkedinPosts.length > 1 ? `Read the LinkedIn post: ${p.label}` : undefined}
         >
           {concept.linkedinPosts.length > 1 ? p.label : "Read the LinkedIn post"}
@@ -343,7 +344,7 @@ export function ConceptPage({ concept: c }: { concept: Concept }) {
             )}
           </div>
         ) : (
-          <LinkedInButtons concept={c} className="mt-8" />
+          <LinkedInButtons concept={c} main className="mt-8" />
         )}
       </header>
 

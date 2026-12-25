@@ -59,7 +59,7 @@ export function PrototypeStage({
         <div
           role="tablist"
           aria-label={tablistLabel}
-          className="flex max-w-full flex-wrap justify-center gap-1 rounded-[22px] bg-white p-1 shadow-[inset_0_0_0_1px_var(--color-line)] sm:rounded-full"
+          className="flex max-w-full flex-wrap justify-center gap-1 bg-[#e8e8ed] p-1 rounded-[22px] sm:rounded-full"
         >
           {tabs.map((x, i) => (
             <button
@@ -82,7 +82,7 @@ export function PrototypeStage({
                 if (e.key === "End") { e.preventDefault(); pick(n - 1, true); }
               }}
               className={`whitespace-nowrap rounded-full ${compactTabs ? "px-2 py-1.5 text-[0.78rem]" : "px-3 py-1.5 text-[0.82rem]"} transition-colors sm:px-4 sm:text-[0.9rem] ${
-                i === tab ? "bg-ink text-white" : "text-steel hover:text-ink"
+                i === tab ? "picker-on" : "text-[#55555a] hover:text-ink"
               }`}
             >
               {x.label}

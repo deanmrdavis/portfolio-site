@@ -28,7 +28,7 @@ export function ConceptTile({
         </H>
         <p className={`mx-auto mt-3 max-w-[40ch] text-steel ${lg ? "text-[1.2rem]" : "text-[1.05rem] sm:text-[1.15rem]"}`}>{concept.tagline}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href={href} className="btn btn-primary" aria-label={`View the ${concept.title} concept`}>
+          <Link href={href} className="btn btn-secondary" aria-label={`View the ${concept.title} concept`}>
             View concept
           </Link>
         </div>
