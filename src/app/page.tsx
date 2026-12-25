@@ -29,7 +29,8 @@ export default function Home() {
           <h1 className="display text-[clamp(2.4rem,4.6vw,3.75rem)]">{home.headline}</h1>
           <p className="mt-6 max-w-[50ch] text-[1.08rem] leading-relaxed text-steel sm:text-[1.2rem]">{home.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary">See my work</Link>
+            <Link href="/projects" className="btn btn-primary">See my projects</Link>
+            <Link href="/concepts" className="btn btn-secondary">See my concepts</Link>
             <Link href="/contact" className="btn btn-secondary">Get in touch</Link>
           </div>
           {game && (
