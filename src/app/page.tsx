@@ -32,6 +32,12 @@ export default function Home() {
             <Link href="/projects" className="btn btn-primary">See my work</Link>
             <Link href="/contact" className="btn btn-secondary">Get in touch</Link>
           </div>
+          {game && (
+            <p className="mt-7 text-[0.98rem] text-steel">
+              New:{" "}
+              <Link href={`/${game.slug}`} className="prose-link text-ink">{home.game.heroLink}</Link>
+            </p>
+          )}
         </div>
         <div className="hidden md:col-span-5 md:col-start-8 md:block">
           <div className="overflow-hidden rounded-[28px] bg-mist">
@@ -61,8 +67,6 @@ export default function Home() {
           <Link href="/projects" className="btn btn-secondary">See all projects</Link>
         </div>
       </section>
-
-      {game && <GameFeature project={game} label={home.game.label} title={home.game.title} text={home.game.text} />}
 
       {latestConcepts.length > 0 && (
         <section aria-labelledby="concepts" className="mx-auto mt-32 max-w-6xl px-6">
@@ -95,6 +99,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {game && <GameFeature project={game} label={home.game.label} title={home.game.title} text={home.game.text} />}
 
       <section aria-labelledby="approach" className="mx-auto mt-32 max-w-4xl px-6 text-center">
         <h2 id="approach" className="text-[1.05rem] text-steel">How I work</h2>

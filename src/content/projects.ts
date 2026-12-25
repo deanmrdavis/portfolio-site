@@ -15,6 +15,7 @@ export const projects: Project[] = [
     summary:
       "A visualization platform that brings data from multiple sources into one unified calendar, so people can find the dates and details that matter in one place instead of jumping between tools.",
     image: "/images/calendarcloud.webp",
+    tileImage: "/images/calendarcloud-tile.webp",
     imageAlt: "Calendar Cloud month view showing marketing activities from connected data sources, with a filter panel on the right.",
     kind: "B2B",
     spec: [
@@ -161,6 +162,7 @@ export const projects: Project[] = [
     summary:
       "An all-in-one platform that centralizes budgeting and planning and automates the busywork around it, so teams spend their time on results instead of spreadsheets and tickets.",
     image: "/images/smartplanner.webp",
+    tileImage: "/images/smartplanner-tile.webp",
     imageAlt: "Smart Planner's spreadsheet-style planning grid with campaign rows, picklists, and budget columns.",
     kind: "B2B",
     spec: [
@@ -307,6 +309,7 @@ export const projects: Project[] = [
     summary:
       "A lightweight two-sided platform that helps people discover and connect with the right local service provider based on their goals, preferences, and style. Smart matchmaking, built-in messaging, appointment tracking, and a provider dashboard for managing clients and analytics.",
     image: "/images/tandem.webp",
+    tileImage: "/images/tandem-tile.webp",
     imageAlt: "Tandem homepage with the headline \"Find a Service Provider That Gets You\" and a provider search bar.",
     kind: "Consumer",
     spec: [

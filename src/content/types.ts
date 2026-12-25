@@ -29,6 +29,8 @@ export type Project = {
   summary: string;
   image: string;
   imageAlt: string;
+  // Clean crop for tiles, when the main image has margins or a shadow of its own.
+  tileImage?: string;
   kind: "Consumer" | "B2B";
   // Optional override for the small label above the title on project tiles.
   tileLabel?: string;

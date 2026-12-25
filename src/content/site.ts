@@ -13,8 +13,9 @@ export const home = {
     "For nearly ten years I worked in marketing operations at B2B software companies, where the everyday pain points of the marketers I supported kept turning into products. I scoped, designed, and rolled out platforms that teams ran their work on, and that were later sold to outside customers. Now I'm moving into consumer products, to build the kind of things I and the people I love use every day.",
   belief:
     "I believe the foundation of great products is trust. By listening to people and solving their real pain points, I build things that meet their needs and turn them into advocates.",
-  // The playable project between Selected work and Product concepts.
+  // The playable project: a line under the hero buttons, and a section after Product concepts.
   game: {
+    heroLink: "Play The Drop, a product launch game",
     label: "Play something I made",
     title: "The Drop: A Product Launch Game",
     text: "Run a sneaker launch, and learn how product, program, and project managers work as you play.",

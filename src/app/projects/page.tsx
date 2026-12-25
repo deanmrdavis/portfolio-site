@@ -16,9 +16,9 @@ export default function ProjectsPage() {
           Platforms I helped take from research to production, my first launched consumer product, and concepts I&apos;ve researched and prototyped on my own.
         </p>
       </div>
-      <div className="mt-16 space-y-5">
+      <div className="mt-14 grid gap-5 md:grid-cols-2">
         {projects.map((p) => (
-          <ProjectTile key={p.slug} project={p} size="lg" headingLevel={2} />
+          <ProjectTile key={p.slug} project={p} headingLevel={2} />
         ))}
       </div>
     </div>

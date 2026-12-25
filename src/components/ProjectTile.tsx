@@ -37,10 +37,10 @@ export function ProjectTile({ project, size = "md", headingLevel = 3 }: { projec
       <Link href={`/${project.slug}`} tabIndex={-1} aria-hidden="true" className={`mt-auto block ${lg ? "px-8 pt-14 sm:px-16" : "px-8 pt-10"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={project.image}
+          src={project.tileImage ?? project.image}
           alt=""
           loading="lazy"
-          className="aspect-[16/10] w-full rounded-t-xl object-cover object-top shadow-[0_-1px_0_rgba(0,0,0,0.04),0_20px_50px_-20px_rgba(0,0,0,0.25)] transition-transform duration-700 group-hover:-translate-y-1 motion-reduce:transition-none"
+          className="aspect-[2/1] w-full rounded-t-xl object-cover object-left-top shadow-[0_-1px_0_rgba(0,0,0,0.04),0_20px_50px_-20px_rgba(0,0,0,0.25)] transition-transform duration-700 group-hover:-translate-y-1 motion-reduce:transition-none"
         />
       </Link>
     </article>

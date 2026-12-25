@@ -11,6 +11,7 @@ export const visionpro: Project = {
   summary:
     "A product strategy for driving Apple Vision Pro adoption through education: from auditing the problems in formal education, to prioritizing solutions with RICE, to validating an AI-powered tutor with parents and prototyping it.",
   image: "/images/visionpro.webp",
+  tileImage: "/images/visionpro-tile.webp",
   imageAlt: "Project Ed concept: a student wearing Apple Vision Pro with floating subject tiles for Language, Science, History, and Math.",
   kind: "Consumer",
   spec: [
