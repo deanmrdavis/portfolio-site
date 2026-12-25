@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ConceptsPage() {
   const groups = conceptsByCompany();
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-16 sm:pt-24">
+    <div className="mx-auto max-w-site px-6 pt-16 sm:pt-24">
       <div className="text-center">
         <h1 className="display text-[clamp(2.5rem,6vw,4.5rem)]">Product concepts.</h1>
         <p className="mx-auto mt-4 max-w-[52ch] text-[1.2rem] leading-relaxed text-steel">{conceptsIntro}</p>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function CertificationsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-16 sm:pt-24">
+    <div className="mx-auto max-w-site px-6 pt-16 sm:pt-24">
       <h1 className="display text-center text-[clamp(2.5rem,6vw,4.5rem)]">Certifications.</h1>
       <div className="mt-16 space-y-20">
         {certifications.map((g) => (

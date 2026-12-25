@@ -29,7 +29,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-1.5 focus:text-white">
         Skip to content
       </a>
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-site items-center justify-between px-6">
         <Link href="/" className="text-[1.05rem] font-semibold tracking-[-0.02em]" aria-label="Dean Davis, home">
           Dean Davis
         </Link>
@@ -63,7 +63,7 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-black/[0.06] sm:hidden">
-          <ul className="mx-auto max-w-6xl px-6 py-4">
+          <ul className="mx-auto max-w-site px-6 py-4">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link

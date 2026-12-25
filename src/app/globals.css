@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+  /* Page width for the header, footer and browsing pages. Case studies stay at 6xl for reading. */
+  --container-site: 84rem;
   --color-paper: #ffffff;
   --color-mist: #f5f5f7;
   --color-ink: #1d1d1f;

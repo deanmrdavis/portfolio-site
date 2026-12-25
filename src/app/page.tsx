@@ -17,7 +17,7 @@ export default function Home() {
   const game = getProject("the-drop");
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
+      <section className="mx-auto grid max-w-site items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
         <div className="settle md:col-span-7">
           {/* Phones: a small portrait instead of the full photo, so the work is closer to the top. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -51,7 +51,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="work" className="mx-auto mt-20 max-w-6xl px-6 sm:mt-32">
+      <section aria-labelledby="work" className="mx-auto mt-20 max-w-site px-6 sm:mt-32">
         <div className="text-center">
           <h2 id="work" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Selected work.</h2>
           <p className="mx-auto mt-3 max-w-[48ch] text-[1.15rem] text-steel">
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       {latestConcepts.length > 0 && (
-        <section aria-labelledby="concepts" className="mx-auto mt-32 max-w-6xl px-6">
+        <section aria-labelledby="concepts" className="mx-auto mt-32 max-w-site px-6">
           <div className="text-center">
             <h2 id="concepts" className="display text-[clamp(2.25rem,4.5vw,3.5rem)]">Product concepts.</h2>
             <p className="mx-auto mt-3 max-w-[48ch] text-[1.15rem] text-steel">{conceptsIntro}</p>

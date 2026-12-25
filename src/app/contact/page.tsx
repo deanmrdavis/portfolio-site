@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-16 sm:pt-24">
+    <div className="mx-auto max-w-site px-6 pt-16 sm:pt-24">
       <div className="text-center">
         <h1 className="display mx-auto max-w-[18ch] text-[clamp(2.5rem,5.5vw,4.25rem)]">{contact.heading}</h1>
         <p className="mx-auto mt-4 max-w-[48ch] text-[1.2rem] leading-relaxed text-steel">{contact.intro}</p>

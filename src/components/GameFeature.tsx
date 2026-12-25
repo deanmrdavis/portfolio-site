@@ -6,7 +6,7 @@ import { PlayButton } from "./GamePlayer";
 export function GameFeature({ project, label, title, text }: { project: Project; label: string; title: string; text: string }) {
   if (!project.game) return null;
   return (
-    <section aria-labelledby="play" className="mx-auto mt-32 max-w-6xl px-6">
+    <section aria-labelledby="play" className="mx-auto mt-32 max-w-site px-6">
       <div className="group overflow-hidden rounded-[28px] bg-mist text-center">
         <div className="px-8 pt-14 sm:pt-20">
           <p className="text-[0.95rem] text-steel">{label}</p>

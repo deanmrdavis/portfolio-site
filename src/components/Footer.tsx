@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 export function Footer() {
   return (
     <footer className="mt-32 bg-mist">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-site px-6 py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="display-md text-[1.75rem]">Hiring for product or program management?</p>

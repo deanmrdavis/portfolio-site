@@ -11,6 +11,7 @@ export const nick: Project = {
   summary:
     "A return-reminder app that reads your order emails, works out when each return window closes, and emails you before it does. Built for shoppers who can't afford to miss a refund, and just launched in beta to a small first group of testers.",
   image: "/images/nick.webp",
+  tileImage: "/images/nick-tile.webp",
   imageAlt:
     "Nick's Home and Purchases screens in phone frames, shown with an example account and made-up purchases.",
   kind: "Consumer",
