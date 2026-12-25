@@ -11,6 +11,8 @@ export type Block =
   | { type: "embed"; src: string; title: string; href: string; linkLabel: string; aspect?: string }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "note"; text: string }
+  // Several pictures in one full-width frame, with a button for each.
+  | { type: "imageTabs"; label: string; items: { label: string; src: string; alt: string; caption: string }[] }
   // A repeating process: numbered steps joined by arrows, with a line saying how it loops.
   | { type: "loop"; label: string; items: { title: string; text: string }[]; back: string }
   | { type: "gallery"; items: { src: string; alt: string; caption?: string }[] }

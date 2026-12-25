@@ -61,10 +61,10 @@ export function GamePlayer({ src, title, image, imageAlt }: { src: string; title
 
   if (!playing) {
     return (
-      <PlayButton href={src} className="group relative block overflow-hidden rounded-[28px] bg-mist px-6 pt-10 sm:px-14 sm:pt-16">
+      <PlayButton href={src} className="group relative block overflow-hidden rounded-[28px] bg-mist">
         <span className="sr-only">Play the game</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt={imageAlt} className="w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]" />
+        <img src={image} alt={imageAlt} className="aspect-[16/10] w-full object-cover object-top md:aspect-[1104/640]" />
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.5)] transition-transform group-hover:scale-105 motion-reduce:transition-none sm:h-20 sm:w-20">
             <svg viewBox="0 0 24 24" fill="currentColor" className="ml-[8%] h-1/2 w-1/2"><path d="M7 4.5v15l12-7.5z" /></svg>

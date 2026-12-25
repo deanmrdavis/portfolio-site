@@ -1,7 +1,12 @@
+import { ImageTabs } from "./ImageTabs";
 import type { Block } from "@/content/types";
 import { RichText } from "./RichText";
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+// `wide`: boxes and pictures fill the whole column so their edges line up. Paragraphs and lists keep a
+// comfortable reading width.
+export function Blocks({ blocks, wide = false }: { blocks: Block[]; wide?: boolean }) {
+  const box = wide ? "" : "max-w-[46.5rem]";
+  const text = wide ? "" : "max-w-[66ch]";
   return (
     <div className="space-y-6">
       {blocks.map((b, i) => {
@@ -20,7 +25,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "note":
             return (
-              <p key={i} className="max-w-[66ch] rounded-2xl bg-mist px-5 py-4 text-[0.95rem] text-steel">
+              <p key={i} className={`${text} rounded-2xl bg-mist px-5 py-4 text-[0.95rem] text-steel`}>
                 {b.text}
               </p>
             );
@@ -37,7 +42,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "facts":
             return (
-              <dl key={i} className="max-w-[66ch] divide-y divide-line border-y border-line">
+              <dl key={i} className={`${text} divide-y divide-line border-y border-line`}>
                 {b.items.map((it, j) => (
                   <div key={j} className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
                     <dt className="font-semibold tracking-[-0.015em]">{it.label}</dt>
@@ -50,7 +55,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "results":
             return (
-              <div key={i} className="grid max-w-[46.5rem] gap-4 sm:grid-cols-2">
+              <div key={i} className={`grid ${box} gap-4 sm:grid-cols-2`}>
                 {b.items.map((r, j) => (
                   <div key={j} className="rounded-3xl bg-mist p-7">
                     <p className="text-[0.85rem] text-steel">{r.label}</p>
@@ -75,7 +80,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "gallery":
             return (
-              <div key={i} className={`grid max-w-[46.5rem] gap-4 ${b.items.length === 3 ? "sm:grid-cols-3" : b.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              <div key={i} className={`grid max-w-[46.5rem] gap-4 ${b.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {b.items.map((g, j) => (
                   <figure key={j}>
                     <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-mist">
@@ -89,7 +94,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "stats":
             return (
-              <div key={i} className="grid max-w-[46.5rem] gap-4 sm:grid-cols-2">
+              <div key={i} className={`grid ${box} gap-4 sm:grid-cols-2`}>
                 {b.items.map((s, j) => (
                   <div key={j} className="rounded-3xl bg-mist p-7">
                     <p className="display text-[2.75rem]">{s.value}</p>
@@ -98,9 +103,11 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 ))}
               </div>
             );
+          case "imageTabs":
+            return <ImageTabs key={i} label={b.label} items={b.items} />;
           case "loop":
             return (
-              <figure key={i} aria-label={b.label} className="max-w-[46.5rem] rounded-3xl bg-mist p-6 sm:p-8">
+              <figure key={i} aria-label={b.label} className={`${box} rounded-3xl bg-mist p-6 sm:p-8`}>
                 <ol className="grid gap-9 sm:grid-cols-4 sm:gap-7">
                   {b.items.map((s, j) => (
                     <li key={j} className="relative rounded-2xl bg-white p-4">

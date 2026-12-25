@@ -71,7 +71,7 @@ export function CaseStudy({ project }: { project: Project }) {
           {project.sections.map((s) => (
             <section key={s.id} id={s.id} className="scroll-mt-24">
               <h2 className="display mb-7 text-[clamp(1.75rem,3vw,2.25rem)]">{s.title}</h2>
-              <Blocks blocks={s.blocks} />
+              <Blocks blocks={s.blocks} wide={Boolean(project.game)} />
             </section>
           ))}
         </div>
