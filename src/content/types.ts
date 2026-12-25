@@ -11,6 +11,8 @@ export type Block =
   | { type: "embed"; src: string; title: string; href: string; linkLabel: string; aspect?: string }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "note"; text: string }
+  // A repeating process: numbered steps joined by arrows, with a line saying how it loops.
+  | { type: "loop"; label: string; items: { title: string; text: string }[]; back: string }
   | { type: "gallery"; items: { src: string; alt: string; caption?: string }[] }
   | { type: "stats"; items: { value: string; label: string }[] }
   | { type: "video"; src: string; poster: string; title: string; caption?: string };
@@ -32,6 +34,9 @@ export type Project = {
   tileLabel?: string;
   spec: Spec[];
   links?: { label: string; href: string }[];
+  // A browser game to play in a window in place of the hero image. The link with the same
+  // address starts it on laptops and opens a new tab on phones.
+  game?: { src: string; title: string };
   sections: Section[];
 };
 

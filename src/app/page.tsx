@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { home } from "@/content/site";
-import { featuredProjects } from "@/content/projects";
+import { featuredProjects, getProject } from "@/content/projects";
 import { ProjectTile } from "@/components/ProjectTile";
 import { concepts, conceptsByCompany, conceptsIntro } from "@/content/concepts";
+import { GameFeature } from "@/components/GameFeature";
 import { ConceptTile } from "@/components/ConceptTile";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
   const companyGroups = conceptsByCompany();
   const shownCompanies = new Set(latestConcepts.map((c) => c.company));
   const otherCompanies = companyGroups.length >= 3 ? companyGroups.filter((g) => !shownCompanies.has(g.company)) : [];
+  const game = getProject("the-drop");
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 sm:pt-24 md:grid-cols-12 md:gap-8">
@@ -59,6 +61,8 @@ export default function Home() {
           <Link href="/projects" className="btn btn-secondary">See all projects</Link>
         </div>
       </section>
+
+      {game && <GameFeature project={game} label={home.game.label} title={home.game.title} text={home.game.text} />}
 
       {latestConcepts.length > 0 && (
         <section aria-labelledby="concepts" className="mx-auto mt-32 max-w-6xl px-6">

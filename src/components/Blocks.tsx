@@ -75,7 +75,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "gallery":
             return (
-              <div key={i} className={`grid max-w-[46.5rem] gap-4 ${b.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              <div key={i} className={`grid max-w-[46.5rem] gap-4 ${b.items.length === 3 ? "sm:grid-cols-3" : b.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {b.items.map((g, j) => (
                   <figure key={j}>
                     <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-mist">
@@ -97,6 +97,30 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                   </div>
                 ))}
               </div>
+            );
+          case "loop":
+            return (
+              <figure key={i} aria-label={b.label} className="max-w-[46.5rem] rounded-3xl bg-mist p-6 sm:p-8">
+                <ol className="grid gap-9 sm:grid-cols-4 sm:gap-7">
+                  {b.items.map((s, j) => (
+                    <li key={j} className="relative rounded-2xl bg-white p-4">
+                      <span className="text-[0.85rem] text-steel">{j + 1}</span>
+                      <p className="mt-1 font-semibold leading-snug tracking-[-0.015em]">{s.title}</p>
+                      <p className="mt-1.5 text-[0.9rem] leading-snug text-steel">{s.text}</p>
+                      {j < b.items.length - 1 && (
+                        <span aria-hidden="true" className="absolute -bottom-8 left-1/2 -translate-x-1/2 sm:-right-[1.4rem] sm:bottom-auto sm:left-auto sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0">
+                          <span className="sm:hidden">↓</span>
+                          <span className="hidden sm:inline">→</span>
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <figcaption className="mt-6 text-center text-[0.9rem] text-steel">
+                  <span aria-hidden="true">↺ </span>
+                  {b.back}
+                </figcaption>
+              </figure>
             );
           case "video":
             return (

@@ -3,6 +3,7 @@ import type { Project } from "@/content/types";
 import { projects } from "@/content/projects";
 import { SpecTag } from "./SpecTag";
 import { Blocks } from "./Blocks";
+import { GamePlayer, PlayButton } from "./GamePlayer";
 
 export function CaseStudy({ project }: { project: Project }) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
@@ -22,24 +23,35 @@ export function CaseStudy({ project }: { project: Project }) {
             {hasVideo && (
               <a href="#demo" className="btn btn-primary">Watch the demo</a>
             )}
-            {project.links?.map((l, i) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`btn ${i === 0 && !hasVideo ? "btn-primary" : "btn-secondary"}`}>
-                {l.label}
-              </a>
-            ))}
+            {project.links?.map((l, i) => {
+              const className = `btn ${i === 0 && !hasVideo ? "btn-primary" : "btn-secondary"}`;
+              return l.href === project.game?.src ? (
+                <PlayButton key={l.href} href={l.href} className={className}>
+                  {l.label}
+                </PlayButton>
+              ) : (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={className}>
+                  {l.label}
+                </a>
+              );
+            })}
           </div>
         )}
       </header>
 
       <div className="mx-auto mt-14 max-w-6xl px-6">
-        <div className="overflow-hidden rounded-[28px] bg-mist px-6 pt-10 sm:px-14 sm:pt-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            className="w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
-          />
-        </div>
+        {project.game ? (
+          <GamePlayer src={project.game.src} title={project.game.title} image={project.image} imageAlt={project.imageAlt} />
+        ) : (
+          <div className="overflow-hidden rounded-[28px] bg-mist px-6 pt-10 sm:px-14 sm:pt-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              className="w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
+            />
+          </div>
+        )}
         <SpecTag project={project} className="mt-12" />
       </div>
 

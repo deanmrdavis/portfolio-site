@@ -1,6 +1,7 @@
 import type { Project } from "./types";
 import { visionpro } from "./visionpro";
 import { nick } from "./nick";
+import { thedrop } from "./thedrop";
 
 export const projects: Project[] = [
   nick,
@@ -294,6 +295,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  thedrop,
   visionpro,
 
   // ───────────────────────────── Tandem ─────────────────────────────

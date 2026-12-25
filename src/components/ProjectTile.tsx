@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/content/types";
+import { PlayButton } from "./GamePlayer";
 
 const hasVideo = (p: Project) => p.sections.some((s) => s.blocks.some((b) => b.type === "video"));
 
@@ -23,7 +24,10 @@ export function ProjectTile({ project, size = "md", headingLevel = 3 }: { projec
           {hasVideo(project) && (
             <Link href={`/${project.slug}#demo`} className="btn btn-secondary">Watch the demo</Link>
           )}
-          {!hasVideo(project) && project.links?.[0] && (
+          {project.game && (
+            <PlayButton href={project.game.src} page={`/${project.slug}`} className="btn btn-secondary">Play the game</PlayButton>
+          )}
+          {!hasVideo(project) && !project.game && project.links?.[0] && (
             <a href={project.links[0].href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               {project.links[0].label}
             </a>
